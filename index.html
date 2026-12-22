@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1533">
+<meta name="referrer" content="no-referrer">
+<title>مُروا · فال نیک</title>
+<link rel="icon" href="avatar.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
+  --gold:#d4af37;--gold2:#f5d98b;--gold3:#fff3cf;--txt:#f3ecdc;--mut:#9aa6c7;--bad:#ff9b9b;--ok:#9fe3b5;
+  --r:20px;--ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif;background:var(--ink);overscroll-behavior:none}
+body{min-height:100vh;background:
+  radial-gradient(90% 55% at 50% -5%,rgba(64,96,200,.55),transparent 70%),
+  radial-gradient(60% 40% at 100% 100%,rgba(212,175,55,.10),transparent 70%),
+  linear-gradient(180deg,#0d1a45 0%,var(--navy) 45%,var(--ink) 100%);background-attachment:fixed}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 62% 34%,#f5d98bcc 50%,transparent 51%),radial-gradient(1px 1px at 30% 64%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 88% 72%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 18% 86%,#f5d98baa 50%,transparent 51%),
+  radial-gradient(1px 1px at 48% 92%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 92% 44%,#fff6 50%,transparent 51%);
+  animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+main{position:relative;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+.hidden{display:none!important}
+
+/* سربرگ */
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.top img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 4px 18px rgba(212,175,55,.25)}
+.brand{flex:1}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:.3px;background:linear-gradient(180deg,var(--gold3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:var(--mut);font-size:12px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);font-size:18px}
+
+/* صفحه‌ها */
+.screen{animation:enter .45s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 14px;line-height:1.9;font-size:14.5px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.small{font-size:12.5px;color:var(--mut);line-height:1.8}
+
+/* دکمه‌ها: طلای حکاکی‌شده با درخشش، و شیشه با قاب طلایی */
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;
+  font-weight:800;font-size:16.5px;letter-spacing:.2px;color:#2a1d02;text-shadow:0 1px 0 rgba(255,246,214,.7);
+  background:linear-gradient(180deg,#fff4d0 0%,#f3d483 28%,#d9b04a 62%,#b98a24 100%);
+  box-shadow:0 10px 26px rgba(212,175,55,.30),0 2px 0 #8a6414,inset 0 1px 0 #fffbe9,inset 0 -2px 6px rgba(120,80,10,.35);
+  transition:transform .12s var(--ease),box-shadow .2s,filter .2s}
+.btn::before{content:"";position:absolute;inset:3px;border-radius:15px;border:1px solid rgba(255,250,230,.55);pointer-events:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 4px 12px rgba(212,175,55,.25),0 0 0 #8a6414,inset 0 2px 6px rgba(120,80,10,.4)}
+.btn:disabled{filter:grayscale(.5) brightness(.75)}.btn:disabled::after{display:none}
+.btn .bi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(138,100,20,.35);font-size:15px;text-shadow:none}
+.btn.ghost{color:var(--gold2);text-shadow:none;background:linear-gradient(var(--navy),var(--navy)) padding-box,linear-gradient(135deg,rgba(245,217,139,.85),rgba(212,175,55,.15) 45%,rgba(245,217,139,.7)) border-box;
+  border:1.5px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 22px rgba(212,175,55,.08)}
+.btn.ghost::before{border-color:rgba(245,217,139,.12)}.btn.ghost::after{display:none}
+.btn.ghost .bi{background:rgba(245,217,139,.12);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.oracle{min-height:62px;font-size:18px;background:linear-gradient(180deg,#fff6da 0%,#f5d98b 30%,#e3bd5c 60%,#c4932c 100%)}
+.btn.oracle .bi{width:36px;height:36px;font-size:18px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 0 0 1px rgba(138,100,20,.35),0 0 18px rgba(255,240,190,.9)}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.spin-dot{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* خانه */
+.hero{text-align:center;padding:8px 0 18px}
+.emblem{width:132px;height:132px;margin:6px auto 12px;border-radius:50%;position:relative}
+.emblem img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 10px 50px rgba(212,175,55,.35)}
+.emblem::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(245,217,139,.35);animation:rot 40s linear infinite}
+.hero h1{margin:0;font-size:34px;font-weight:800;background:linear-gradient(180deg,var(--gold3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:6px 0 0;line-height:1.9}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;text-align:right;padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);transition:transform .15s,border-color .2s,box-shadow .2s}
+.tile:active{transform:scale(.985)}
+.tile .ic{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 30% 25%,rgba(245,217,139,.35),rgba(28,50,121,.6));border:1px solid var(--line)}
+.tile .tx b{display:block;font-size:17px}
+.tile .tx span{color:var(--mut);font-size:13px;line-height:1.7}
+.tile.main{background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(28,50,121,.55));border-color:rgba(245,217,139,.55);box-shadow:0 10px 30px rgba(212,175,55,.16)}
+.tile.sel{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 8px 26px rgba(212,175,55,.22)}
+.tile .ck{margin-inline-start:auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent}
+.tile.sel .ck{background:var(--gold2);color:#1a1405;border-color:var(--gold2)}
+.foot{text-align:center;margin-top:22px}
+.linkbtn{color:var(--mut);font-size:12.5px;text-decoration:underline;padding:6px}
+
+/* مراحل */
+.steps{display:flex;gap:6px;margin:2px 0 16px}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.steps i.on{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.steplbl{font-size:12px;color:var(--gold2);margin-bottom:2px;letter-spacing:.3px}
+
+/* گزینه‌های دسته */
+.seg{display:flex;padding:4px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);margin-top:8px}
+.seg button{flex:1;padding:10px 6px;border-radius:11px;font-size:14.5px;color:var(--mut);transition:all .2s}
+#spread-list{display:grid;grid-template-columns:repeat(3,1fr)}
+.seg button.sel{background:linear-gradient(180deg,var(--gold3),var(--gold2));color:#1a1405;font-weight:800}
+.opt-h{margin:16px 0 2px;font-weight:600}
+.switch{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.switch .tx{flex:1;font-size:14px}.switch .tx span{display:block;color:var(--mut);font-size:12px}
+.tg{width:50px;height:30px;border-radius:30px;background:rgba(255,255,255,.18);position:relative;transition:background .2s;flex:0 0 50px}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.tg[aria-checked="true"]{background:var(--gold)}.tg[aria-checked="true"]::after{transform:translateX(-20px)}
+
+/* عدد */
+.coins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 10px}
+.coin{aspect-ratio:1;border-radius:50%;font-size:30px;font-weight:800;color:var(--gold2);
+  background:radial-gradient(circle at 35% 30%,rgba(245,217,139,.25),rgba(28,50,121,.65) 60%);border:1px solid var(--line);box-shadow:inset 0 0 18px rgba(212,175,55,.15);transition:transform .15s,box-shadow .2s}
+.coin:active,.coin.sel{transform:scale(.94);box-shadow:0 0 0 2px var(--gold2),0 0 28px rgba(245,217,139,.45);color:var(--gold3)}
+
+/* نیت */
+details.intent{margin-top:14px;border-radius:14px;border:1px dashed var(--line);padding:10px 12px;background:rgba(0,0,0,.15)}
+details.intent summary{cursor:pointer;color:var(--gold2);font-size:14px;list-style:none}
+details.intent summary::-webkit-details-marker{display:none}
+textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,38,.6);color:var(--txt);font:inherit;padding:10px;resize:vertical}
+
+/* میز گردش */
+.stage{position:relative;height:330px;margin:4px 0 6px}
+.wheel{position:absolute;left:50%;top:50%;width:290px;height:290px;margin:-145px 0 0 -145px;--dur:10s}
+.wheel.spin{animation:rot var(--dur) linear infinite}
+.cb{position:absolute;left:50%;top:50%;width:44px;height:70px;margin:-35px 0 0 -22px;border-radius:7px;
+  background:linear-gradient(135deg,#223d93,#0c1a49);border:1px solid var(--gold);box-shadow:0 0 10px rgba(212,175,55,.35);transition:transform .6s var(--ease)}
+.cb::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2);font-size:15px;opacity:.85}
+.wheel.shuffle .cb{transform:rotate(var(--a)) translateY(-40px) rotate(180deg)!important}
+.wheel.cut .cb:nth-child(-n+6){transform:rotate(var(--a)) translateY(-150px)!important}
+.halo{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle,rgba(245,217,139,.22),transparent 70%)}
+.orb{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;font-weight:800;font-size:16px;line-height:1.5;color:#1a1405;
+  background:radial-gradient(circle at 35% 30%,var(--gold3),var(--gold2) 45%,var(--gold));box-shadow:0 0 0 6px rgba(245,217,139,.12),0 0 50px rgba(245,217,139,.45);z-index:2}
+.orb::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(245,217,139,.55);animation:rot 24s linear infinite;pointer-events:none}
+.orb::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(120,80,10,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.6);pointer-events:none}
+.orb:not(:disabled){animation:breathe 2.6s ease-in-out infinite}
+.orb:active{transform:scale(.96)}
+@keyframes breathe{50%{box-shadow:0 0 0 12px rgba(245,217,139,.06),0 0 70px rgba(245,217,139,.6)}}
+.orb:disabled{filter:brightness(.65)}
+.orb small{display:block;font-weight:600;font-size:12px;opacity:.8}
+#ctrl-start,#ctrl-resume,#ctrl-draw{position:absolute;inset:0;pointer-events:none;z-index:2}#ctrl-start .orb,#ctrl-resume .orb,#ctrl-draw .orb{pointer-events:auto}
+.moves{display:flex;gap:10px;margin-top:4px}
+.mv{flex:1;padding:12px 8px 10px;border-radius:18px;text-align:center;
+  background:linear-gradient(rgba(16,30,78,.92),rgba(10,20,54,.92)) padding-box,linear-gradient(160deg,rgba(245,217,139,.9),rgba(212,175,55,.12) 50%,rgba(245,217,139,.6)) border-box;border:1.5px solid transparent;
+  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s}
+.mv i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;font-style:normal;font-size:20px;
+  background:radial-gradient(circle at 35% 30%,rgba(245,217,139,.45),rgba(28,50,121,.8));box-shadow:inset 0 0 0 1px var(--line),0 0 14px rgba(212,175,55,.2)}
+.mv b{display:block;font-size:15.5px;color:var(--gold3)}.mv span{display:block;color:var(--mut);font-size:11.5px;margin-top:2px;line-height:1.6}
+.mv:disabled{opacity:.45}
+.mv:active{transform:scale(.97)}
+.status{text-align:center;color:var(--mut);min-height:1.8em;margin:4px 0 2px;font-size:14px;line-height:1.8}
+.err{text-align:center;color:var(--bad);min-height:1.2em;font-size:13.5px}
+.counter{text-align:center;font-size:13px;color:var(--gold2);margin-top:-2px}
+.help{margin-top:10px}.help summary{color:var(--mut);font-size:12.5px;text-align:center;cursor:pointer;list-style:none}
+.help p{font-size:12.5px;color:var(--mut);line-height:1.9;margin:8px 0 0}
+
+/* کارت‌ها */
+.drawn{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.tc{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:var(--r);background:linear-gradient(160deg,rgba(28,50,121,.55),rgba(6,13,38,.6));border:1px solid var(--line);animation:enter .5s var(--ease) both}
+.tc.big{flex-direction:column;align-items:center;text-align:center}
+.flip{flex:0 0 112px;width:112px;aspect-ratio:.558;perspective:900px}
+.tc.big .flip{width:190px;flex-basis:auto}
+.flip .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--gold)}
+.face.back{background:linear-gradient(135deg,#223d93,#0c1a49);display:grid;place-items:center;color:var(--gold2);font-size:28px}
+.face.front{transform:rotateY(180deg);background:#f3ead2}
+.face.front img{width:100%;height:100%;object-fit:cover;display:block}
+.face.front.rev img{transform:rotate(180deg)}
+.face.front .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;color:#3a2a08;font-weight:800;font-size:14px;background:radial-gradient(circle,#fff6dc,#e9d6a4)}
+.meta{flex:1;min-width:0}
+.chip{display:inline-block;font-size:11.5px;color:var(--gold2);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:4px}
+.meta h3{margin:2px 0;font-size:19px;font-weight:800}
+.meta .en{color:var(--mut);font-size:12px;direction:ltr;text-align:right}
+.tc.big .meta .en{text-align:center}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tc.big .kws{justify-content:center}
+.kws span{font-size:12.5px;padding:3px 10px;border-radius:20px;background:rgba(245,217,139,.1);border:1px solid rgba(245,217,139,.22)}
+.revb{display:inline-block;font-size:11px;color:#1a1405;background:var(--gold2);border-radius:8px;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
+
+/* حافظ */
+.tc.hz{display:block;padding:18px 16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(245,217,139,.10),rgba(6,13,38,.55));border:1px solid rgba(245,217,139,.45);text-align:center;animation:enter .6s var(--ease) both}
+.hz .chip{margin:0 auto 4px}
+.hz h3{margin:2px 0 0;font-size:24px;color:var(--gold2)}
+.hz .credit{font-size:12px;color:var(--mut);margin-top:2px}
+.player{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:10px 12px;border-radius:40px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.pp{flex:0 0 44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--gold3),var(--gold));color:#1a1405;font-size:16px;display:grid;place-items:center}
+.bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.15);position:relative;cursor:pointer}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+[dir=rtl] .bar i{inset:0 0 0 auto}
+.tm{font-size:12px;color:var(--mut);min-width:78px;direction:ltr;text-align:center}
+.voice{font-size:12.5px;color:var(--gold2);min-height:1.5em}
+.poem{white-space:pre-line;line-height:2.25;font-size:17.5px;margin:12px 0 2px}
+.poem-audio{display:none}
+
+/* روایت */
+.done{margin-top:14px}
+.reading{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.rd{padding:14px;border-radius:16px;background:rgba(6,13,38,.55);border:1px solid var(--line);line-height:2;font-size:15px;animation:enter .5s var(--ease) both}
+.rd h4{margin:0 0 4px;font-size:14px;color:var(--gold2)}
+.rd.sum{background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(6,13,38,.55))}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gold2);padding:3px 10px;border-radius:20px;border:1px solid var(--line);align-self:flex-start}
+.skel{height:72px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.actions{display:grid;gap:10px;margin-top:14px}
+
+/* تاریخچه */
+.hist{display:flex;flex-direction:column;gap:10px}
+.hi{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:right;width:100%}
+.hi .th{display:flex}.hi .th img{width:34px;height:56px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-inline-start:-10px;background:#f3ead2}
+.hi .th .hzic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(245,217,139,.15);font-size:20px}
+.hi .tx{flex:1;min-width:0}.hi .tx b{display:block;font-size:15px}.hi .tx span{color:var(--mut);font-size:12.5px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;line-height:2}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;transition:all .3s var(--ease);
+  background:#1a2453;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:14px;font-size:14px;max-width:90%;z-index:9;box-shadow:0 10px 30px #0008}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main id="app">
+  <header class="top">
+    <button id="b-back" class="icon-btn hidden" type="button" aria-label="برگشت">→</button>
+    <img src="avatar.jpg" alt="">
+    <div class="brand"><b>مُروا</b><small id="top-sub">فال نیک</small></div>
+    <button id="b-hist-top" class="icon-btn" type="button" aria-label="فال‌های پیشین">🕮</button>
+  </header>
+
+  <!-- ورود نامعتبر -->
+  <section id="s-noauth" class="screen hidden">
+    <div class="panel">
+      <h2>مُروا را از تلگرام باز کن</h2>
+      <p class="lead">این صفحه فقط از داخل ربات کار می‌کند. در تلگرام به <b>@MorvaFalBot</b> برو و دکمهٔ «مُروا» پایین صفحه یا «✨ آغاز فال» را بزن.</p>
+    </div>
+  </section>
+
+  <!-- بارگذاری -->
+  <section id="s-load" class="screen">
+    <div class="hero"><div class="emblem"><img src="avatar.jpg" alt=""></div><div class="skel" style="height:22px;width:60%;margin:10px auto"></div></div>
+  </section>
+
+  <!-- خانه -->
+  <section id="s-home" class="screen hidden">
+    <div class="hero">
+      <div class="emblem"><img src="avatar.jpg" alt=""></div>
+      <h1>مُروا</h1>
+      <p>تو نیت می‌کنی، تو لحظه را انتخاب می‌کنی،<br>مُروا روایت می‌کند.</p>
+    </div>
+    <div class="tiles">
+      <button id="b-begin" class="tile main" type="button"><span class="ic">✨</span><span class="tx"><b>فال با مُروا</b><span>تاروت یا حافظ؛ لحظهٔ کشیدن کارت با توست</span></span></button>
+      <button id="b-daily" class="tile" type="button"><span class="ic">☀️</span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
+      <button id="b-history" class="tile" type="button"><span class="ic">🕮</span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
+    </div>
+    <div class="foot">
+      <p class="small" id="disc1"></p>
+      <button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>
+    </div>
+  </section>
+
+  <!-- ۱. دسته -->
+  <section id="s-deck" class="screen hidden">
+    <div class="steplbl">گام ۱ از ۴</div><div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+    <h2>کدام فال؟</h2>
+    <p class="lead">دسته‌ای را برگزین که امروز به دلت نزدیک‌تر است.</p>
+    <div class="tiles" id="deck-list" role="radiogroup" aria-label="دسته"></div>
+    <div id="deck-opts">
+      <div class="opt-h">چند کارت؟</div>
+      <div class="seg" id="spread-list" role="radiogroup" aria-label="چیدمان"></div>
+      <p class="small" id="spread-help"></p>
+      <div class="switch"><div class="tx">کارت برعکس هم بیاید<span>کارت وارونه معنای سایه‌دار همان کارت را می‌گوید</span></div>
+        <button id="c-rev" class="tg" type="button" role="switch" aria-checked="false" aria-label="کارت برعکس"></button></div>
+    </div>
+    <div style="margin-top:18px"><button id="b-deck-next" class="btn" type="button">ادامه <span class="bi">←</span></button></div>
+  </section>
+
+  <!-- ۲. عدد -->
+  <section id="s-num" class="screen hidden">
+    <div class="steplbl">گام ۲ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <h2>عدد دلت</h2>
+    <p class="lead">نخستین عددی را که به دلت می‌نشیند انتخاب کن. این عدد نقطهٔ آغاز گردش دسته است.</p>
+    <div class="coins" id="num-grid"></div>
+    <div style="margin-top:16px"><button id="b-num-auto" class="btn ghost" type="button"><span class="bi">✨</span>به مُروا می‌سپارم</button></div>
+  </section>
+
+  <!-- ۳. آهنگ -->
+  <section id="s-tempo" class="screen hidden">
+    <div class="steplbl">گام ۳ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <h2>آهنگ گردش</h2>
+    <p class="lead">امروز دلت با کدام آهنگ همراه است؟ آهنگ، ضرباهنگِ گردش پنهان کارت‌هاست.</p>
+    <div class="tiles" id="tempo-list" role="radiogroup" aria-label="آهنگ">
+      <button type="button" class="tile" data-tempo="moon"><span class="ic">🌙</span><span class="tx"><b>آهنگ ماه</b><span>آرام و آهسته</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile sel" data-tempo="homa"><span class="ic">🪶</span><span class="tx"><b>آهنگ هما</b><span>متعادل</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="sun"><span class="ic">☀️</span><span class="tx"><b>آهنگ خورشید</b><span>تند و پرشور</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="auto"><span class="ic">✨</span><span class="tx"><b>انتخاب مُروا</b><span>یکی از سه آهنگ، به تصادف</span></span><span class="ck">✓</span></button>
+    </div>
+    <details class="intent"><summary>✍️ نیت داری؟ (اختیاری)</summary>
+      <textarea id="intent" maxlength="300" placeholder="مثلاً: دربارهٔ کار تازه‌ام…"></textarea>
+      <p class="small">نیت ذخیره نمی‌شود؛ فقط برای روایت همین فال به Gemini گوگل فرستاده می‌شود.</p>
+    </details>
+    <div style="margin-top:16px"><button id="b-tempo-next" class="btn" type="button"><span class="bi">✦</span>آماده کن</button></div>
+  </section>
+
+  <!-- ۴. گردش -->
+  <section id="s-play" class="screen hidden">
+    <div id="play-head"><div class="steplbl">گام ۴ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div id="table">
+      <div class="counter" id="counter"></div>
+      <div class="stage" id="stage">
+        <div class="halo"></div>
+        <div id="ring" class="wheel" aria-hidden="true"></div>
+        <div id="ctrl-start"><button id="b-start" class="orb" type="button" data-op="start">آغاز<br>گردش</button></div>
+        <div id="ctrl-resume" class="hidden"><button id="b-resume" class="orb" type="button" data-op="resume">ادامهٔ<br>گردش<small>کارت بعد</small></button></div>
+        <div id="ctrl-draw" class="hidden"><button id="b-draw" class="orb" type="button" data-op="draw">🃏<br>کارتم را بکش</button></div>
+      </div>
+      <p id="play-msg" class="status" aria-live="polite"></p>
+      <div id="ctrl-run" class="moves hidden" role="group" aria-label="حرکت‌ها">
+        <button id="b-mix" class="mv" type="button" data-op="mix"><i>🔀</i><b>درهم بریز</b><span>ترتیب پنهان کارت‌ها به‌هم می‌ریزد</span></button>
+        <button id="b-cut" class="mv" type="button" data-op="cut"><i>✂️</i><b>بُر بزن</b><span>دسته از جایی که لحظه‌ات تعیین می‌کند دو نیم می‌شود</span></button>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+      <details class="help"><summary>این‌ها چه می‌کنند؟</summary>
+        <p>کارت‌ها پنهان و پیوسته در گردش‌اند. هر لمس تو در همان لحظه روی سرور ثبت می‌شود: «درهم بریز» و «بُر بزن» ترتیب دسته را تغییر می‌دهند و «کارتم را بکش» کارتی را برمی‌دارد که در آن لحظه در جایگاه انتخاب است. هیچ‌کس، حتی مُروا، کارت را پیش از لمس تو نمی‌داند.</p>
+      </details>
+    </div>
+    <div id="drawn" class="drawn" aria-live="polite"></div>
+    <div id="s-done" class="done hidden">
+      <div id="reading" class="reading" aria-live="polite"></div>
+      <p id="err2" class="err" role="alert"></p>
+      <div class="actions">
+        <button id="b-read" class="btn oracle" type="button"><span class="bi">🔮</span>تفسیر فال</button>
+        <button id="b-share" class="btn ghost hidden" type="button">📨 فرستادن در چت</button>
+        <div class="row"><button id="b-new" class="btn" type="button"><span class="bi">✨</span>فال تازه</button><button id="b-home" class="btn ghost" type="button"><span class="bi">⌂</span>خانه</button></div>
+      </div>
+      <p class="small" style="text-align:center;margin-top:12px" id="disc2"></p>
+    </div>
+  </section>
+
+  <!-- فال امروز -->
+  <section id="s-daily" class="screen hidden">
+    <h2>فال امروز</h2>
+    <p class="lead" id="daily-date"></p>
+    <div id="daily-card"></div>
+    <p class="status" id="daily-msg"></p>
+    <div id="daily-reading" class="reading"></div>
+    <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button"><span class="bi">🔮</span>تفسیر فال امروز</button>
+      <button id="b-daily-home" class="btn ghost" type="button"><span class="bi">⌂</span>خانه</button></div>
+  </section>
+
+  <!-- تاریخچه -->
+  <section id="s-history" class="screen hidden">
+    <h2>فال‌های پیشین</h2>
+    <p class="lead">ده فال آخرت. روی هر کدام بزن تا دوباره ببینی.</p>
+    <div id="hist" class="hist"></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec';
+</script>
+<script>
+/*CLOCK-BEGIN*/
+/** ساعت زمان فعال: فقط event.timeStamp همین سند؛ میکروثانیهٔ صحیح؛ بدون Date.now. */
+function MorvaClock(maxUs) {
+  this.max = maxUs; this.confirmed = 0; this.segStart = null; this.running = false; this.last = 0;
+}
+MorvaClock.prototype.start = function (ts) {
+  if (!isFinite(ts)) return false;
+  this.confirmed = 0; this.segStart = ts; this.running = true; this.last = 0; return true;
+};
+/** زمان فعال یک رویداد؛ null = نامعتبر، 'budget' = سقف. */
+MorvaClock.prototype.at = function (ts) {
+  if (!this.running || !isFinite(ts)) return null;
+  var d = ts - this.segStart;
+  if (!(d >= 0)) return null;
+  var us = this.confirmed + Math.round(1000 * d);
+  if (!Number.isSafeInteger(us) || us < this.last) return null;
+  if (us > this.max) return 'budget';
+  return us;
+};
+MorvaClock.prototype.accept = function (us) { this.last = us; };
+/** توقف در پنهان شدن صفحه یا پس از کشش. hold=us یعنی ساعت در زمان همان لمس می‌ایستد. */
+MorvaClock.prototype.pause = function (ts, holdUs) {
+  if (!this.running) return;
+  if (typeof holdUs === 'number') this.confirmed = holdUs;
+  else { var d = ts - this.segStart; if (isFinite(d) && d > 0) this.confirmed += Math.round(1000 * d); }
+  if (this.confirmed < this.last) this.confirmed = this.last;
+  this.running = false; this.segStart = null;
+};
+MorvaClock.prototype.resume = function (ts) {
+  if (this.running || !isFinite(ts)) return false;
+  this.segStart = ts; this.running = true; return true;
+};
+
+/**
+ * دروازهٔ لمس: pointerdown اصلی = زمان نامزد؛ فقط pointerup همان اشاره روی همان کنترل تأیید می‌کند.
+ * pointercancel/خروج لغو می‌کند؛ click پس از لمس نادیده؛ keydown بی‌تکرار و فعال‌سازی دسترس‌پذیر (click با detail=0) مستقل.
+ */
+function TapGate(onCommit) {
+  this.onCommit = onCommit; this.cand = null; this.locked = false; this.keyArmed = null; this.lastDown = null;
+}
+TapGate.prototype.down = function (ctrl, e) {
+  this.lastDown = e.timeStamp;
+  if (this.locked || this.cand || !e.isPrimary || (e.button != null && e.button !== 0)) return false;
+  this.cand = { ctrl: ctrl, id: e.pointerId, ts: e.timeStamp }; return true;
+};
+TapGate.prototype.up = function (ctrl, e) {
+  var c = this.cand; if (!c) return false;
+  this.cand = null;
+  if (c.ctrl !== ctrl || c.id !== e.pointerId) return false;
+  return this.fire(ctrl, c.ts, 'pointer');
+};
+TapGate.prototype.cancel = function (e) { if (this.cand && (!e || e.pointerId === this.cand.id)) this.cand = null; };
+TapGate.prototype.key = function (ctrl, e) {
+  if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return false;
+  if (this.locked || this.cand) return true;          // مصرف شد، بی‌اثر
+  this.keyArmed = ctrl;
+  this.fire(ctrl, e.timeStamp, 'key'); return true;
+};
+/** click: اگر از لمس یا کلید آمده (detail>0 یا keyArmed) نادیده؛ وگرنه فعال‌سازی دسترس‌پذیر. */
+TapGate.prototype.click = function (ctrl, e) {
+  if (this.keyArmed === ctrl) { this.keyArmed = null; return false; }
+  if (this.locked || this.cand) return false;
+  if (e.detail > 0 && this.lastDown != null && e.timeStamp - this.lastDown < 1500) return false;   // click پس از لمس
+  // click بدون مسیر لمس/کلید = فعال‌سازی دسترس‌پذیر (TalkBack/VoiceOver، Switch Access)
+  return this.fire(ctrl, e.timeStamp, 'a11y');
+};
+TapGate.prototype.fire = function (ctrl, ts, via) {
+  if (this.locked) return false;
+  this.locked = true;
+  this.onCommit(ctrl, ts, via);
+  return true;
+};
+TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; this.keyArmed = null; };
+/*CLOCK-END*/
+</script>
+<script>
+(function () {
+  var MAX_US = 1800000000;
+  var $ = function (id) { return document.getElementById(id); };
+  var TG = (window.Telegram && Telegram.WebApp) || null;
+  var qs = (function () { var o = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); }); return o; })();
+  var AUTH = TG && TG.initData ? { init: TG.initData } : (qs.t ? { t: qs.t } : null);
+  var CATALOG = null;
+  var state = { deck: 'tarot', spread: 'one', reverse: false, p: null, tempo: 'homa', session: null, seq: 1, pending: null, createKey: null, intent: '', readonly: false };
+  var clock = new MorvaClock(MAX_US);
+  var gate = new TapGate(onCommit);
+  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history'];
+  var current = 's-load', stack = [];
+  var FA = function (n) { return Number(n).toLocaleString('fa-IR'); };
+
+  /* ── تلگرام ── */
+  function hap(kind) { try { if (!TG || !TG.HapticFeedback) return; if (kind === 'ok') TG.HapticFeedback.notificationOccurred('success'); else if (kind === 'sel') TG.HapticFeedback.selectionChanged(); else TG.HapticFeedback.impactOccurred(kind || 'light'); } catch (x) {} }
+  try {
+    if (TG) {
+      TG.ready(); TG.expand();
+      if (TG.setHeaderColor) TG.setHeaderColor('#0b1533');
+      if (TG.setBackgroundColor) TG.setBackgroundColor('#060d26');
+      if (TG.setBottomBarColor) TG.setBottomBarColor('#060d26');
+      if (TG.disableVerticalSwipes) TG.disableVerticalSwipes();
+      if (TG.BackButton) TG.BackButton.onClick(back);
+    }
+  } catch (x) {}
+
+  /* ── ناوبری ── */
+  function show(id, push) {
+    if (push && current && current !== id) stack.push(current);
+    current = id;
+    SCREENS.forEach(function (s) { var el = $(s); var on = s === id; el.classList.toggle('hidden', !on); if (on) { el.classList.remove('screen'); void el.offsetWidth; el.classList.add('screen'); } });
+    window.scrollTo(0, 0);
+    syncBack();
+  }
+  function canBack() {
+    if (['s-load', 's-noauth', 's-home'].indexOf(current) >= 0) return false;
+    if (current === 's-play' && state.session && !state.readonly && state.session.status !== 'COMPLETE' && state.mode !== 'start') return false;   // در گردش: برگشت نه
+    return true;
+  }
+  function syncBack() {
+    var on = canBack();
+    $('b-back').classList.toggle('hidden', !on || !!(TG && TG.BackButton && TG.initData));
+    try { if (TG && TG.BackButton) { if (on) TG.BackButton.show(); else TG.BackButton.hide(); } } catch (x) {}
+  }
+  function back() {
+    if (!canBack()) return;
+    hap('light');
+    if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { resetSession(); }   // پیش از آغاز: جلسهٔ آماده رها می‌شود
+    if (current === 's-play' && state.session && state.session.status === 'COMPLETE' && !state.readonly) { resetSession(); stack = []; show('s-home'); return; }
+    var prev = stack.pop() || 's-home';
+    if (prev === 's-play' || prev === 's-load') prev = 's-home';
+    show(prev);
+  }
+  $('b-back').onclick = back;
+
+  function rid(n) {
+    var a = new Uint8Array(n), s = '', al = 'abcdefghijkmnopqrstuvwxyz23456789';
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    for (var i = 0; i < n; i++) s += al[a[i] % al.length]; return s;   // فقط شناسه، نه تصادف بازی
+  }
+  function txt(el, s) { el.textContent = s; }
+  function err(s) { txt($('err'), s || ''); }
+  var toastT = null;
+  function toast(s) { var t = $('toast'); txt(t, s); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+
+  /* ── سرور ── */
+  function call(req, ok, bad) {
+    if (!AUTH) { bad({ ok: false, error: 'auth', msg: 'ورود تأیید نشد.' }); return; }
+    var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 45000) : null;
+    fetch(API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: AUTH, req: req }), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (r) { if (timer) clearTimeout(timer); (r && r.ok ? ok : bad)(r || { ok: false, error: 'server', msg: 'پاسخ خالی.' }); })
+      .catch(function () { if (timer) clearTimeout(timer); bad({ ok: false, error: 'network', msg: 'اتصال برقرار نشد. دوباره تلاش کن.' }); });
+  }
+
+  /* ── راه‌اندازی ── */
+  try { if (localStorage.getItem('morva-reduce') === '1') document.body.classList.add('reduce'); } catch (x) {}
+  $('b-motion').onclick = function () { var on = document.body.classList.toggle('reduce'); try { localStorage.setItem('morva-reduce', on ? '1' : '0'); } catch (x) {} toast(on ? 'حرکت‌ها کم شد.' : 'حرکت‌ها روشن شد.'); };
+  if (!AUTH) { show('s-noauth'); $('b-hist-top').classList.add('hidden'); return; }
+  call({ action: 'boot' }, function (r) {
+    CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
+    buildDecks(); buildSpreads(); buildNums();
+    show('s-home');
+    var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
+    if (sp === 'daily') openDaily(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
+  }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
+
+  $('b-begin').onclick = begin;
+  $('b-daily').onclick = openDaily;
+  $('b-history').onclick = openHistory;
+  $('b-hist-top').onclick = openHistory;
+  $('b-home').onclick = function () { resetSession(); stack = []; show('s-home'); };
+  $('b-daily-home').onclick = function () { stack = []; show('s-home'); };
+
+  function begin() { hap('light'); resetSession(); refreshDeckSel(); show('s-deck', true); }
+
+  /* ── گام ۱: دسته ── */
+  function buildDecks() {
+    var icons = { tarot: '🃏', major: '👑', minor: '⚔️', hafez: '📜' };
+    var subs = { tarot: 'هر ۷۸ کارت Rider-Waite', major: '۲۲ کارت؛ درس‌های بزرگ زندگی', minor: '۵۶ کارت؛ رویدادهای روزمره' };
+    var box = $('deck-list'); box.innerHTML = '';
+    Object.keys(CATALOG.decks).forEach(function (k) {
+      var d = CATALOG.decks[k], b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.k = k;
+      b.setAttribute('role', 'radio');
+      var name = d.hafez ? 'فال حافظ' : d.fa;
+      var sub = d.hafez ? FA(d.n) + ' غزل با صدای فریدون فرح‌اندوز' : (subs[k] || FA(d.n) + ' کارت');
+      b.innerHTML = '<span class="ic"></span><span class="tx"><b></b><span></span></span><span class="ck">✓</span>';
+      b.querySelector('.ic').textContent = icons[k] || '✦'; b.querySelector('b').textContent = name; b.querySelector('.tx span').textContent = sub;
+      b.onclick = function () { state.deck = k; refreshDeckSel(); hap('sel'); };
+      box.appendChild(b);
+    });
+  }
+  function refreshDeckSel() {
+    Array.prototype.forEach.call($('deck-list').children, function (b) { var on = b.dataset.k === state.deck; b.classList.toggle('sel', on); b.setAttribute('aria-checked', String(on)); });
+    $('deck-opts').classList.toggle('hidden', state.deck === 'hafez');
+  }
+  function buildSpreads() {
+    var box = $('spread-list'); box.innerHTML = '';
+    Object.keys(CATALOG.spreads).forEach(function (k) {
+      var sp = CATALOG.spreads[k], b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio');
+      b.textContent = sp.fa;
+      b.onclick = function () { state.spread = k; refreshSpread(); hap('sel'); };
+      box.appendChild(b);
+    });
+    refreshSpread();
+  }
+  function refreshSpread() {
+    Array.prototype.forEach.call($('spread-list').children, function (b) { var on = b.dataset.k === state.spread; b.classList.toggle('sel', on); b.setAttribute('aria-checked', String(on)); });
+    var sp = CATALOG.spreads[state.spread]; txt($('spread-help'), sp.k > 1 ? (sp.about ? sp.about + ' · ' + FA(sp.k) + ' کارت · ' : '') + 'جایگاه‌ها: ' + sp.pos.join('، ') : 'یک کارت: ' + sp.pos[0]);
+  }
+  $('c-rev').onclick = function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', String(on)); hap('sel'); };
+  $('b-deck-next').onclick = function () {
+    state.reverse = state.deck === 'hafez' ? false : $('c-rev').getAttribute('aria-checked') === 'true';
+    if (state.deck === 'hafez') state.spread = 'one';
+    hap('light'); show('s-num', true);
+  };
+
+  /* ── گام ۲: عدد ── */
+  function buildNums() {
+    var box = $('num-grid'); box.innerHTML = '';
+    for (var n = 1; n <= 9; n++) (function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'coin'; b.textContent = FA(n); b.setAttribute('aria-label', 'عدد ' + n);
+      b.onclick = function () { state.p = n; Array.prototype.forEach.call(box.children, function (x) { x.classList.toggle('sel', x === b); }); hap('medium'); setTimeout(function () { show('s-tempo', true); }, 220); };
+      box.appendChild(b);
+    })(n);
+  }
+  $('b-num-auto').onclick = function () { state.p = 'auto'; hap('medium'); show('s-tempo', true); };
+
+  /* ── گام ۳: آهنگ ── */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tempo]'), function (b) {
+    b.onclick = function () { state.tempo = b.dataset.tempo; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', String(x === b)); }); hap('sel'); };
+  });
+  $('b-tempo-next').onclick = createSession;
+
+  function createSession() {
+    var btn = $('b-tempo-next'); btn.disabled = true; btn.innerHTML = '<span class="spin-dot"></span> مُروا دسته را آماده می‌کند…';
+    state.intent = $('intent').value.trim();
+    if (!state.createKey) state.createKey = 'c' + rid(14);
+    call({ action: 'create', deck: state.deck, spread: state.spread, p: state.p, tempo: state.tempo, reverse: state.reverse, create_key: state.createKey },
+      function (r) {
+        btn.disabled = false; btn.innerHTML = '<span class="bi">✦</span>آماده کن';
+        state.session = r.session; state.seq = r.session.next_seq; state.readonly = false;
+        buildRing(); renderDrawn(); $('s-done').classList.add('hidden'); $('reading').innerHTML = ''; $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
+        show('s-play', true); hap('ok');
+        setMode('start'); updateCounter();
+        txt($('play-msg'), 'دسته آماده است. نفسی بکش و هر وقت آماده بودی «آغاز گردش» را بزن.');
+      },
+      function (r) { btn.disabled = false; txt(btn, 'دوباره تلاش کن'); toast(r.msg || 'خطا.'); });
+  }
+
+  /* ── گام ۴: گردش ── */
+  var DUR = { moon: '16s', homa: '11s', sun: '6.5s', auto: '11s' };
+  function buildRing() {
+    var ring = $('ring'); ring.innerHTML = ''; ring.style.setProperty('--dur', DUR[state.tempo] || '11s');
+    for (var i = 0; i < 12; i++) {
+      var d = document.createElement('div'); d.className = 'cb'; var a = (i * 30) + 'deg';
+      d.style.setProperty('--a', a); d.style.transform = 'rotate(' + a + ') translateY(-118px)'; ring.appendChild(d);
+    }
+  }
+  function pulse(cls) { var r = $('ring'); r.classList.remove('shuffle', 'cut'); void r.offsetWidth; r.classList.add(cls); setTimeout(function () { r.classList.remove(cls); }, 650); }
+  function updateCounter() {
+    var s = state.session; if (!s) return;
+    var done = s.draws.length, k = s.k, pos = s.deck === 'hafez' ? null : (CATALOG.spreads[s.spread] || { pos: [] }).pos[done];
+    txt($('counter'), s.status === 'COMPLETE' ? '' : (s.deck === 'hafez' ? 'یک غزل از ' + FA(s.remaining) + ' غزل' : 'کارت ' + FA(done + 1) + ' از ' + FA(k) + (pos ? ' · ' + pos : '')));
+  }
+  function setMode(m) {
+    state.mode = m;
+    $('ctrl-start').classList.toggle('hidden', m !== 'start');
+    $('ctrl-run').classList.toggle('hidden', m !== 'run');
+    $('ctrl-draw').classList.toggle('hidden', m !== 'run');
+    $('ctrl-resume').classList.toggle('hidden', m !== 'resume');
+    $('ring').classList.toggle('spin', m === 'run');
+    setDisabled(false); syncBack();
+  }
+  function setDisabled(on) { ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) { $(id).disabled = on; }); }
+
+  ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) {
+    var b = $(id);
+    b.addEventListener('pointerdown', function (e) { if (gate.down(b, e)) { lockOthers(b); } });
+    b.addEventListener('pointerup', function (e) { if (!gate.up(b, e)) unlockOthersIfIdle(); });
+    b.addEventListener('pointercancel', function (e) { gate.cancel(e); unlockOthersIfIdle(); });
+    b.addEventListener('pointerleave', function (e) { gate.cancel(e); unlockOthersIfIdle(); });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    b.addEventListener('keydown', function (e) { if (gate.key(b, e)) e.preventDefault(); });
+    b.addEventListener('click', function (e) { e.preventDefault(); gate.click(b, e); });
+  });
+  function lockOthers(b) { ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) { if ($(id) !== b) $(id).disabled = true; }); }
+  function unlockOthersIfIdle() { if (!gate.locked && !gate.cand) setDisabled(false); }
+
+  function onCommit(btn, ts, via) {
+    setDisabled(true); err('');
+    var op = btn.dataset.op;
+    if (op === 'start') {
+      clock.start(ts); setMode('run'); gate.unlock(); hap('medium');
+      txt($('play-msg'), 'کارت‌ها در گردش‌اند. هر زمان خواستی درهم بریز، بُر بزن یا کارتت را بکش. لحظهٔ انتخاب با توست.');
+      return;
+    }
+    if (op === 'resume') { clock.resume(ts); setMode('run'); gate.unlock(); hap('light'); txt($('play-msg'), 'گردش ادامه دارد. کارت بعدی‌ات را هر وقت خواستی بکش.'); return; }
+    if (op === 'draw' && state.deck === 'hafez') unlockAudio();
+    if (op === 'mix') { pulse('shuffle'); hap('medium'); } else if (op === 'cut') { pulse('cut'); hap('medium'); } else hap('heavy');
+    var us = clock.at(ts);
+    if (us === 'budget') { err('زمان این جلسه تمام شد. کارت‌های قبلی محفوظ‌اند؛ فال تازه بگیر.'); setMode('none'); setDisabled(true); return; }
+    if (us === null) { err('زمان این لمس پذیرفته نشد. دوباره بزن.'); gate.unlock(); setDisabled(false); return; }
+    var body = { action: 'event', session_id: state.session.id, event_id: 'e' + state.seq + '-' + rid(8), seq: state.seq,
+      expected_version: state.session.version, op: op, active_us: us };
+    state.pending = body;
+    send(body, 0);
+  }
+
+  /** همان شناسه و همان بدنه تا روشن شدن وضعیت؛ حرکت تازه قفل. */
+  function send(body, tries) {
+    txt($('play-msg'), body.op === 'draw' ? 'مُروا کارتت را برمی‌دارد…' : (body.op === 'cut' ? 'بُر می‌خورد…' : 'درهم می‌ریزد…'));
+    call(body, function (r) {
+      state.pending = null; clock.accept(body.active_us);
+      var before = state.session.draws.length;
+      state.session = r.session; state.seq = r.session.next_seq;
+      if (r.session.draws.length > before) {
+        clock.pause(null, body.active_us);
+        renderDrawn(true); hap('ok');
+        var last = r.session.draws[r.session.draws.length - 1];
+        if (last && last.hafez) loadAudio(last.hafez.n);
+        if (r.session.status === 'COMPLETE') { finish(); return; }
+        setMode('resume'); gate.unlock(); updateCounter();
+        txt($('play-msg'), 'کارتت ثبت شد و دیگر عوض نمی‌شود. برای کارت بعد «ادامهٔ گردش» را بزن.');
+      } else { gate.unlock(); setDisabled(false); txt($('play-msg'), body.op === 'cut' ? '✂️ بُر خورد. گردش ادامه دارد.' : '🔀 درهم ریخت. گردش ادامه دارد.'); }
+    }, function (r) {
+      if ((r.error === 'network' || r.error === 'busy' || r.error === 'server') && tries < 5) {
+        txt($('play-msg'), 'اتصال کند است؛ همان حرکت دوباره فرستاده می‌شود…');
+        setTimeout(function () { send(body, tries + 1); }, 800 * (tries + 1)); return;
+      }
+      state.pending = null;
+      if (r.error === 'stale' && r.session) { state.session = r.session; state.seq = r.session.next_seq; renderDrawn(); }
+      err(r.msg || 'خطا.');
+      if (r.error === 'expired' || r.error === 'time' || r.error === 'auth' || r.error === 'state' && state.session.status === 'COMPLETE') { setMode('none'); setDisabled(true); return; }
+      if (r.error === 'network' || r.error === 'busy' || r.error === 'server') {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'تلاش دوباره'; b.className = 'btn ghost'; b.style.marginTop = '8px';
+        b.onclick = function () { b.remove(); state.pending = body; send(body, 0); }; $('err').appendChild(b);
+        return;
+      }
+      gate.unlock(); setDisabled(false);
+    });
+  }
+
+  document.addEventListener('visibilitychange', function (e) {
+    if (document.visibilityState === 'hidden' && clock.running) {
+      gate.cancel();
+      clock.pause(e.timeStamp);
+      if (!state.pending) { gate.unlock(); setMode('resume'); txt($('play-msg'), 'گردش متوقف شد. هر وقت برگشتی «ادامهٔ گردش» را بزن.'); }
+    }
+  });
+
+  /* ── صدای حافظ ── */
+  var AUD = null, SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function audioEl() {
+    if (!AUD) {
+      AUD = document.createElement('audio'); AUD.className = 'poem-audio'; AUD.preload = 'auto'; AUD.setAttribute('playsinline', '');
+      AUD.addEventListener('timeupdate', paint); AUD.addEventListener('play', paint); AUD.addEventListener('pause', paint); AUD.addEventListener('ended', paint); AUD.addEventListener('loadedmetadata', paint);
+    }
+    return AUD;
+  }
+  function mmss(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function paint() {
+    var a = AUD; if (!a) return;
+    var pp = document.querySelector('.pp'), fill = document.querySelector('.bar i'), tm = document.querySelector('.tm');
+    if (pp) pp.textContent = a.paused ? '▶' : '❚❚';
+    if (fill && a.duration) fill.style.width = (100 * a.currentTime / a.duration) + '%';
+    if (tm) tm.textContent = a.duration && isFinite(a.duration) ? mmss(a.currentTime) + ' / ' + mmss(a.duration) : '';
+  }
+  function unlockAudio() { try { var a = audioEl(); a.src = SILENT; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
+  function loadAudio(n, sid) {
+    var a = audioEl(), note = $('voice-note');
+    if (note) txt(note, '🎧 صدای فریدون فرح‌اندوز آماده می‌شود…');
+    call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
+      try {
+        var bin = atob(r.b64), buf = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+        var url = URL.createObjectURL(new Blob([buf], { type: r.mime || 'audio/mpeg' }));
+        a.dataset.url = url; a.src = url;
+        var p = a.play();
+        if (note) txt(note, '🎧 با صدای فریدون فرح‌اندوز');
+        if (p && p.catch) p.catch(function () { if (note) txt(note, '🎧 برای شنیدن صدای فریدون فرح‌اندوز ▶ را بزن'); paint(); });
+      } catch (x) { if (note) txt(note, 'پخش صدا ممکن نشد.'); }
+    }, function (r) { if (note) txt(note, r.msg || 'صدای این غزل در دسترس نیست.'); });
+  }
+
+  /* ── کارت‌ها ── */
+  /** تصویر کارت از پوشهٔ cards/ همین میزبان (کم‌حجم، سریع)؛ وگرنه نشانی سرور. */
+  function cardSrc(d) { return isFinite(d.card_id) && d.card_id >= 0 && d.card_id < 78 ? 'cards/' + ('0' + d.card_id).slice(-2) + '.webp' : (d.img || ''); }
+  function kwChips(s) { var w = document.createElement('div'); w.className = 'kws'; String(s || '').split(/[،,]\s*/).filter(Boolean).forEach(function (k) { var c = document.createElement('span'); c.textContent = k.trim(); w.appendChild(c); }); return w; }
+  function flipCard(d, open) {
+    var f = document.createElement('div'); f.className = 'flip' + (open ? ' open' : '');
+    var inner = document.createElement('div'); inner.className = 'inner';
+    var back = document.createElement('div'); back.className = 'face back'; back.textContent = '✦';
+    var front = document.createElement('div'); front.className = 'face front' + (d.reversed ? ' rev' : '');
+    var fb = document.createElement('div'); fb.className = 'fb'; fb.textContent = d.fa;
+    front.appendChild(fb);
+    var src = cardSrc(d);
+    if (src) { var im = document.createElement('img'); im.alt = d.fa + ' — ' + d.en; im.loading = 'eager'; im.referrerPolicy = 'no-referrer'; im.src = src;
+      im.onload = function () { fb.remove(); }; im.onerror = function () { im.remove(); }; front.appendChild(im); }
+    inner.appendChild(back); inner.appendChild(front); f.appendChild(inner);
+    return f;
+  }
+  function cardEl(d, big, animate) {
+    if (d.hafez) return hafezEl(d);
+    var el = document.createElement('div'); el.className = 'tc' + (big ? ' big' : '');
+    var f = flipCard(d, !animate); el.appendChild(f);
+    var m = document.createElement('div'); m.className = 'meta';
+    var chip = document.createElement('span'); chip.className = 'chip pos'; chip.textContent = d.position;
+    var h = document.createElement('h3'); h.className = 'name'; h.textContent = d.fa;
+    if (d.reversed) { var rv = document.createElement('span'); rv.className = 'revb'; rv.textContent = 'وارونه'; h.appendChild(rv); }
+    var en = document.createElement('div'); en.className = 'en'; en.textContent = d.en;
+    m.appendChild(chip); m.appendChild(h); m.appendChild(en); m.appendChild(kwChips(d.keywords));
+    el.appendChild(m);
+    if (animate) setTimeout(function () { f.classList.add('open'); }, 120);
+    return el;
+  }
+  function hafezEl(d) {
+    var el = document.createElement('div'); el.className = 'hz tc';
+    el.innerHTML = '<span class="chip pos"></span><h3 class="name"></h3><div class="credit"></div>' +
+      '<div class="player"><button class="pp" type="button" aria-label="پخش و توقف">▶</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span></div>' +
+      '<div class="voice" id="voice-note"></div><div class="poem"></div>';
+    el.querySelector('.pos').textContent = 'فال حافظ'; el.querySelector('.name').textContent = d.fa;
+    el.querySelector('.credit').textContent = 'با صدای فریدون فرح‌اندوز · متن از گنجور';
+    el.querySelector('.poem').textContent = d.hafez.text || 'متن این غزل در دسترس نیست.';
+    var a = audioEl(); el.appendChild(a);
+    el.querySelector('.pp').onclick = function () { hap('light'); if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
+    el.querySelector('.bar').onclick = function (e) { if (!a.duration) return; var r = this.getBoundingClientRect(), x = (r.right - e.clientX) / r.width; a.currentTime = Math.max(0, Math.min(1, x)) * a.duration; };
+    setTimeout(paint, 0);
+    return el;
+  }
+  function renderDrawn(animateLast) {
+    var box = $('drawn'); box.innerHTML = '';
+    var ds = (state.session && state.session.draws) || [], big = state.session && state.session.k === 1;
+    ds.forEach(function (d, i) { box.appendChild(cardEl(d, big, animateLast && i === ds.length - 1)); });
+  }
+  function finish() {
+    setMode('none'); setDisabled(true); $('ring').classList.remove('spin');
+    $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
+    $('s-done').classList.remove('hidden'); syncBack();
+    $('b-read').classList.remove('hidden'); $('reading').innerHTML = '';
+  }
+  $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
+
+  /* ── روایت (خودکار) ── */
+  function readingSkeleton(box) { box.innerHTML = ''; var b = document.createElement('span'); b.className = 'badge'; b.innerHTML = '<span class="spin-dot"></span> مُروا فالت را تفسیر می‌کند…'; box.appendChild(b); for (var i = 0; i < 2; i++) { var s = document.createElement('div'); s.className = 'skel'; box.appendChild(s); } }
+  function renderReading(box, rd, draws) {
+    box.innerHTML = '';
+    var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? '🔮 تفسیر مُروا' : '✦ تفسیر کوتاه'; box.appendChild(badge);
+    rd.readings.forEach(function (x) {
+      var d = draws[x.draw_no - 1] || {}, c = document.createElement('div'); c.className = 'rd';
+      var h = document.createElement('h4'); h.textContent = (d.hafez ? d.fa : (d.position + ' · ' + d.fa)); c.appendChild(h);
+      var p = document.createElement('div'); p.textContent = x.text; c.appendChild(p); box.appendChild(c);
+    });
+    [['✦ جمع‌بندی', rd.synthesis, 'rd sum'], ['❔ برای تأمل', rd.reflection, 'rd'], ['🌱 گامی کوچک', rd.optional_step, 'rd']].forEach(function (x) {
+      if (!x[1]) return; var c = document.createElement('div'); c.className = x[2];
+      var h = document.createElement('h4'); h.textContent = x[0]; c.appendChild(h); var p = document.createElement('div'); p.textContent = x[1]; c.appendChild(p); box.appendChild(c);
+    });
+    if (rd.source === 'local') { var n = document.createElement('p'); n.className = 'small'; n.textContent = 'تفسیر هوشمند در دسترس نبود؛ این تفسیر کوتاه از معنای ثبت‌شدهٔ کارت‌هاست.'; box.appendChild(n); }
+  }
+  function loadReading(intent) {
+    var box = $('reading'); readingSkeleton(box); txt($('err2'), '');
+    var sid = state.session.id;
+    call({ action: 'interpret', session_id: sid, intent: intent || '' }, function (r) {
+      if (!state.session || state.session.id !== sid) return;
+      renderReading(box, r.reading, state.session.draws);
+      $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false;
+    }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'تفسیر آماده نشد.'); $('b-read').classList.remove('hidden'); });
+  }
+  $('b-share').onclick = function () {
+    var b = this; b.disabled = true; hap('light');
+    call({ action: 'share', session_id: state.session.id }, function () { txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.'); },
+      function (r) { b.disabled = false; txt($('err2'), r.msg || 'خطا'); });
+  };
+  function resetSession() {
+    state.session = null; state.createKey = null; state.pending = null; state.readonly = false; state.mode = null;
+    $('reading').innerHTML = ''; $('b-share').classList.add('hidden'); $('b-read').classList.add('hidden');
+    $('drawn').innerHTML = ''; err(''); if (AUD) { try { AUD.pause(); } catch (x) {} } txt($('err2'), ''); gate.unlock(); clock = new MorvaClock(MAX_US);
+    $('s-done').classList.add('hidden'); $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
+  }
+  $('b-new').onclick = function () { resetSession(); stack = ['s-home']; refreshDeckSel(); show('s-deck'); hap('light'); };
+
+  /* ── فال امروز ── */
+  function faDate(day) {
+    try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z')); } catch (x) { return day; }
+  }
+  function openDaily() {
+    hap('light'); show('s-daily', true);
+    $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
+    call({ action: 'daily' }, function (r) {
+      var v = r.daily, d = v.draws[0];
+      txt($('daily-date'), faDate(v.day) + ' · کارت امروزِ تو تا فردا همین می‌ماند.');
+      var el = cardEl(d, true, false), f = el.querySelector('.flip'); f.classList.remove('open');
+      $('daily-card').innerHTML = ''; $('daily-card').appendChild(el);
+      var meta = el.querySelector('.meta'); meta.style.visibility = 'hidden';
+      var go = function () {
+        if (f.classList.contains('open')) return;
+        f.classList.add('open'); hap('ok'); setTimeout(function () { meta.style.visibility = ''; }, 500); txt($('daily-msg'), '');
+        var box = $('daily-reading');
+        if (r.reading) { renderReading(box, r.reading, v.draws); return; }
+        var rb = $('b-daily-read'); rb.classList.remove('hidden');
+        rb.onclick = function () { hap('medium'); rb.classList.add('hidden'); readingSkeleton(box);
+          call({ action: 'daily_read' }, function (x) { renderReading(box, x.reading, v.draws); }, function (x) { box.innerHTML = ''; rb.classList.remove('hidden'); txt($('daily-msg'), x.msg || 'تفسیر آماده نشد.'); }); };
+      };
+      f.style.cursor = 'pointer'; f.onclick = go; txt($('daily-msg'), 'برای دیدن کارت امروز، رویش بزن.');
+      if (r.reading) go();
+    }, function (r) { $('daily-card').innerHTML = ''; txt($('daily-msg'), r.msg || 'خطا.'); });
+  }
+
+  /* ── تاریخچه ── */
+  function faWhen(s) {
+    var m = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d)$/.exec(s || ''); if (!m) return s;
+    try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) + ' · ' + m[2].replace(/\d/g, function (x) { return '۰۱۲۳۴۵۶۷۸۹'[x]; }); } catch (x) { return s; }
+  }
+  function openHistory() {
+    if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { toast('اول فال جاری را تمام کن.'); return; }
+    hap('light'); show('s-history', true);
+    var box = $('hist'); box.innerHTML = '<div class="skel"></div><div class="skel"></div>';
+    call({ action: 'history' }, function (r) {
+      box.innerHTML = '';
+      if (!r.items.length) { box.innerHTML = '<div class="empty">هنوز فالی نگرفته‌ای.<br>نخستین فالت اینجا می‌ماند.</div>'; return; }
+      r.items.forEach(function (it) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hi';
+        var th = document.createElement('div'); th.className = 'th';
+        if (it.deck === 'hafez') { var hz = document.createElement('div'); hz.className = 'hzic'; hz.textContent = '📜'; th.appendChild(hz); }
+        else it.cards.forEach(function (c) { var src = cardSrc(c); if (!src) return; var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; if (c.reversed) im.style.transform = 'rotate(180deg)'; th.appendChild(im); });
+        var tx = document.createElement('div'); tx.className = 'tx';
+        var t1 = document.createElement('b'); t1.textContent = it.cards.map(function (c) { return c.fa; }).join('، ');
+        var t2 = document.createElement('span'); t2.textContent = (it.deck === 'hafez' ? 'فال حافظ' : it.deck_fa) + ' · ' + faWhen(it.when);
+        tx.appendChild(t1); tx.appendChild(t2); b.appendChild(th); b.appendChild(tx);
+        b.onclick = function () { openPast(it.id, it.has_reading); };
+        box.appendChild(b);
+      });
+    }, function (r) { box.innerHTML = ''; toast(r.msg || 'خطا.'); });
+  }
+  function openPast(id, has) {
+    hap('light');
+    call({ action: 'view', session_id: id }, function (r) {
+      resetSession(); state.session = r.session; state.readonly = true; state.deck = r.session.deck;
+      $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
+      renderDrawn(false); show('s-play', true);
+      $('s-done').classList.remove('hidden');
+      var d0 = r.session.draws[0]; if (d0 && d0.hafez) loadAudio(d0.hafez.n, r.session.id);
+      if (has) { $('b-read').classList.add('hidden'); loadReading(''); } else $('b-read').classList.remove('hidden');
+    }, function (r) { toast(r.msg || 'خطا.'); });
+  }
+
+  window.__morva = { state: state, clock: function () { return clock; }, gate: gate };
+})();
+</script>
+</body>
+</html>
