@@ -17,6 +17,9 @@ var MorvaStage = (function () {
   /** ضربهٔ کوتاه برای کوپ، برداشتن کارت و … */
   function tap(I, pan) { unlock(); H.fire(I, performance.now()); swish(2, I, pan || 0); }
 
+  /** فقط تپش، بی‌صدا */
+  function pulse(I) { H.fire(I, performance.now()); }
+
   function onPass(op, side, I) { var now = performance.now(); H.fire(I, now); swish(op.p.length, I, side === 'R' ? 0.7 : -0.7);
     flying = flying.filter(function (f) { return f.side !== side; }); flying.push({ side: side, p: op.p, c: op.p.reduce(function (a, b) { return a + b; }, 0), t0: now, dur: Math.max(110, Math.min(420, 850 / F.rate(I))) }); }
   function off(k) { ids[k] = null; S[k].up(); pads[k].classList.remove('on'); refresh(); }
@@ -77,5 +80,5 @@ var MorvaStage = (function () {
   function open(n, title, done) { if (!root) build(); N = n; cb = done; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
     var c = store(); if (c) { S.L.cal = c.L; S.R.cal = c.R; H.use(c.hap); play(); } else { mode = 'ask'; card('گوشی را در دو دست بگیرید، بهتر است افقی. اول چهار ثانیه دستِ شما را می‌شناسم: دو ثانیه آرام، دو ثانیه محکم.', [['شروع', startCal], ['بدون تنظیم', play]]); }
     prev = performance.now(); requestAnimationFrame(loop); }
-  var api = { open: open, tap: tap, tgReady: tgReady, S: null }; return api;
+  var api = { open: open, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
 })();
