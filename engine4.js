@@ -8,6 +8,10 @@ var MV4 = (function () {
   var PILES = ['H2', 'V', 'H1', 'I'];            // چپ → راست، ص ۸۰۰
   var AREA = { I: 'work', H1: 'love', V: 'society', H2: 'money' };
   var MAX_OPS = 4000;                              // دو نوبت بُر، هر کدام حداکثر ۱۵۰۰
+  function suit(c) { return c < 22 ? 'M' : 'WCSP'.charAt(Math.floor((c - 22) / 14)); }
+  function isAce(c) { return c >= 22 && (c - 22) % 14 === 0; }
+  var CLASS = { major: function (c) { return c < 22; }, minor: function (c) { return c >= 22; } };
+  'WCSP'.split('').forEach(function (x) { CLASS[x] = function (c) { return suit(c) === x; }; CLASS['not' + x] = function (c) { return c >= 22 && suit(c) !== x; }; });
   function isInt(x) { return typeof x === 'number' && Math.floor(x) === x && isFinite(x); }
   function fail(code) { var e = new Error(code); e.code = code; throw e; }
   function mix(deck, rb) { for (var i = deck.length - 1; i > 0; i--) { var j = rb(i + 1), t = deck[i]; deck[i] = deck[j]; deck[j] = t; } }
@@ -64,6 +68,15 @@ var MV4 = (function () {
       var i = op.t === 'top' ? 0 : op.i; if (!(isInt(i) && i >= 0 && i < n)) fail('range');
       var card = st.deck.splice(i, 1)[0]; out = [card, st.rev[card]]; st.draws.push(out);
       if (st.draws.length >= st.k) st.phase = 'done';
+    } else if (op.t === 'find' || op.t === 'heap') {
+      // find: از رو تا نخستین کارتِ دستهٔ خواسته (گل سرخ، واکاوی، تریکترا)؛ heap: از رو تا آس یا کارت سیزدهم (سه آس، ص ۳۸۲)
+      if (st.phase !== 'draw' || st.draws.length >= st.k) fail('state');
+      var hit = -1, u2;
+      if (op.t === 'heap') { for (u2 = 0; u2 < n && u2 < 13; u2++) { hit = u2; if (isAce(st.deck[u2])) break; } }
+      else { if (!CLASS.hasOwnProperty(op.f)) fail('range'); for (u2 = 0; u2 < n; u2++) if (CLASS[op.f](st.deck[u2])) { hit = u2; break; } }
+      if (hit < 0) fail('range');
+      var got = op.t === 'heap' ? st.deck.splice(0, hit + 1)[hit] : st.deck.splice(hit, 1)[0];
+      out = [got, st.rev[got]]; st.draws.push(out); if (st.draws.length >= st.k) st.phase = 'done';
     } else fail('action');
     st.nops++;
     return out;

@@ -27,9 +27,12 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
 .ch button small{display:block;color:var(--mut);font-size:12.5px}
 .ch button[aria-pressed=true]{background:linear-gradient(var(--gold3),var(--gold2));color:#1a1405;border-color:var(--gold2);font-weight:700}.ch button[aria-pressed=true] small{color:#4b3a10}
 .lb{font-weight:700;margin:0}
-.gs h2{font-size:14px;color:var(--mut);margin:18px 0 6px;font-weight:600}.gs button{display:block;width:100%;text-align:right;padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.6}.gs button b{display:block;font-weight:700}.gs button small{color:var(--mut);font-size:13.5px}.gs button:active{background:rgba(245,217,139,.12)}
-.gs .lost{border:1px solid var(--gold);border-radius:16px;background:rgba(212,175,55,.12)}
-.ps{list-style:none;margin:0 0 14px;padding:0}.ps li{padding:7px 0;border-bottom:1px solid rgba(226,190,104,.15);line-height:1.6}.ps b{color:var(--gold2)}
+textarea{width:100%;min-height:128px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(6,13,38,.6);color:var(--txt);font:inherit;font-size:17px;resize:none}
+textarea:focus{outline:2px solid var(--gold2)}textarea::placeholder{color:#8792b8}
+.ln2{display:block;margin:14px auto 0;min-height:44px;padding:6px 12px;color:var(--mut);text-decoration:underline;font-size:14.5px}
+.pt{margin:0 0 8px;padding:0;list-style:none}.pt li{padding:9px 0;border-bottom:1px solid var(--line)}
+.mini{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.mini img{width:44px;height:75px;border-radius:5px;border:1px solid var(--gold);background:#f3ead2;flex:none}.mini img.v{transform:rotate(180deg)}.mini div{line-height:1.6}
+details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--gold2);font-weight:700}
 .sig{display:flex;gap:16px;align-items:center;min-height:150px;margin:4px 0}
 .sig img,.gr img{border-radius:8px;border:1px solid var(--gold);background:#f3ead2;display:block}.sig img{width:86px;height:148px}
 .gr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:46vh;overflow:auto;margin-top:10px}.gr img{width:100%;aspect-ratio:.58}
@@ -69,7 +72,7 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><button type="button" id="back" hidden>برگشت</button></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="stage4.js"></script>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="stage4.js"></script>
 <script>
 (function () {
 'use strict';
@@ -80,15 +83,15 @@ var WHO = [['زن جوان', 10], ['مرد جوان', 11], ['زن پخته', 12]
 var TEMPER = [['خلاق و پرانرژی', 'عصا'], ['حساس و عاطفی', 'جام'], ['تیزاندیش و جنگاور', 'شمشیر'], ['کوشا و عملی', 'سکه']];
 var TRAIT = { 32: 'خلاق، پویا', 33: 'بی‌پروا، رقابت‌جو', 34: 'جذاب، خاکی', 35: 'پرشور، اقتدارگرا', 46: 'احساسی، خیال‌پرداز', 47: 'حساس، خوش‌برخورد', 48: 'پرورنده، مهربان', 49: 'دلسوز، دیپلمات', 60: 'جاه‌طلب، سنجیده', 61: 'سلطه‌جو، پرخاشگر', 62: 'چشمگیر، باهوش', 63: 'تحلیلگر، سختگیر', 74: 'کوشا، عملی', 75: 'روشمند، منطقی', 76: 'چاره‌جو، سربلند', 77: 'کارآفرین، قابل اعتماد' };
 var s, SRV = window.__MORVA_SERVER__ || null;
-function fresh() { s = { goal: null, term: null, spread: null, reverse: false, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
+function fresh() { s = { aim: null, term: null, spread: null, text: '', guard: null, yesno: false, reverse: true, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
 function rid() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join(''); }
 
 /* ── سرور: واقعی یا همین‌جا (پیش‌نمایش) با همان موتور و همان شکل پاسخ ── */
 var local = (function () {
   var rec, rb = function (n) { var a = new Uint32Array(1), l = 4294967296 - 4294967296 % n; do crypto.getRandomValues(a); while (a[0] >= l); return a[0] % n; };
   return function (q, ok, bad) { setTimeout(function () { try {
-    if (q.action === 'begin4') rec = { st: MV4.newRound(78, SPREADS4[q.spread].k, q.reverse, null, rb), sp: SPREADS4[q.spread], sig: null, fo: null, d: [], m: 0 };
-    else MV4.applyAll(rec.st, q.ops, rb).forEach(function (o, i) { var p = q.ops[i]; if (p.t === 'sig') rec.sig = p.id; else if (p.t === 'first') rec.fo = o.area; else if (p.t === 'pass') rec.m++; else if (p.t === 'pick' || p.t === 'top') rec.d.push(o); });
+    if (q.action === 'begin4') rec = { st: MV4.newRound(78, SPREADS4[aim4_(q.aim).spread].k, q.reverse, null, rb), sp: SPREADS4[aim4_(q.aim).spread], sig: null, fo: null, d: [], m: 0 };
+    else MV4.applyAll(rec.st, q.ops, rb).forEach(function (o, i) { var p = q.ops[i]; if (p.t === 'sig') rec.sig = p.id; else if (p.t === 'first') rec.fo = o.area; else if (p.t === 'pass') rec.m++; else if (p.t === 'pick' || p.t === 'top' || p.t === 'find' || p.t === 'heap') rec.d.push(o); });
     ok({ ok: true, session: { id: 'demo', status: rec.st.phase === 'done' ? 'COMPLETE' : 'RUNNING', ritual: { moves: rec.m, first: rec.fo ? { area: rec.fo } : null },
       draws: rec.d.map(function (x, i) { var c = CARDS[x[0]]; return { draw_no: i + 1, position: rec.sp.pos[i], card_id: c.id, fa: c.fa, en: c.en, reversed: !!x[1], keywords: x[1] ? c.rev : c.up }; }) } });
   } catch (e) { bad({ error: e.code || 'server', msg: 'خطا در پیش‌نمایش.' }); } }, 250); };
@@ -97,8 +100,8 @@ function call(q, ok, bad) { (SRV || local)(q, ok, bad); }
 /** همان بسته با همان شناسه تا سه بار؛ بعد دکمهٔ تلاش دوباره. */
 function send(q, ok) { var n = 0; err(''); (function go() { call(q, function (r) { err(''); ok(r); }, function (r) {
   if (/^(network|busy|server)$/.test(r.error) && n++ < 3) return void setTimeout(go, 700 * n);
-  err(r.msg || 'خطا.'); if (/^(network|busy|server)$/.test(r.error)) { var b = el('button', 'go q', 'تلاش دوباره'); b.onclick = function () { n = 0; err(''); go(); }; document.getElementById('err').appendChild(b); } else { var h = el('button', 'go q', 'فال تازه'); h.onclick = home; document.getElementById('err').appendChild(h); } }); })(); }
-function begin() { var w = s.ready = { ok: false, cb: null }; send({ action: 'begin4', goal: s.goal.id, term: s.term || undefined, spread: s.spread, reverse: s.reverse, create_key: 'k' + rid() }, function (r) { if (s.ready !== w) return; s.ses = r.session; w.ok = true; if (w.cb) w.cb(); }); }
+  err(r.msg || 'خطا.'); if (/^(network|busy|server)$/.test(r.error)) { var b = el('button', 'go q', 'تلاش دوباره'); b.onclick = function () { n = 0; err(''); go(); }; document.getElementById('err').appendChild(b); } else { var h = el('button', 'go q', 'فال تازه'); h.onclick = function () { home(); }; document.getElementById('err').appendChild(h); } }); })(); }
+function begin() { var w = s.ready = { ok: false, cb: null }; send({ action: 'begin4', aim: s.aim.id, term: s.term || undefined, reverse: s.reverse, create_key: 'k' + rid() }, function (r) { if (s.ready !== w) return; s.ses = r.session; w.ok = true; if (w.cb) w.cb(); }); }
 function batch(ops, ok) { var w = s.ready, me = s, q = { action: 'batch4', batch_id: 'b' + rid(), ops: ops }; function go() { q.session_id = me.ses.id; send(q, function (r) { if (s !== me) return; s.ses = r.session; ok(r.session); }); } if (w.ok) go(); else w.cb = go; }
 
 /* ── ابزار صفحه ── */
@@ -110,44 +113,47 @@ function go(x, f, q) { var b = add(el('button', 'go' + (q ? ' q' : ''), x)); b.o
 function chips(items, cur, f) { var w = add(el('div', 'ch')); items.forEach(function (it) { var b = el('button', '', it[1]); if (it[2]) b.appendChild(el('small', '', it[2])); b.setAttribute('aria-pressed', String(it[0] === cur)); b.onclick = function () { Array.prototype.forEach.call(w.children, function (c) { c.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); MorvaStage.tap(0.2); f(it[0]); }; w.appendChild(b); }); return w; }
 function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + '.webp'; i.alt = CARDS[id].fa; i.loading = 'lazy'; return i; }
 
-/* ── ۱. هدف؛ چیدمان را مُروا برمی‌گزیند ── */
-function home() { fresh(); err(''); goals(); }
-function goals() {
-  page('برای چه آمده‌ای؟', 'هدفت را بگو؛ شیوهٔ چیدن کارت‌ها با مُروا.'); var w = add(el('div', 'gs')), last = '';
-  GOALS4.forEach(function (g) { if (g.group && g.group !== last) { last = g.group; w.appendChild(el('h2', '', last)); } var b = el('button', g.group ? '' : 'lost'); b.appendChild(el('b', '', g.fa)); b.appendChild(el('small', '', g.sub)); b.onclick = function () { MorvaStage.tap(0.3); s.goal = g; s.spread = g.plan[0]; s.topic = g.topic || null; s.term = g.terms ? g.terms[0] : null; plan(); }; w.appendChild(b); });
+/* ── ۱. یک جمله؛ بقیه با کتاب ── */
+function home(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
+  page('چه در دلت است؟', 'همان‌طور که به یک دوست می‌گویی، در یک جمله بنویس.');
+  var a = add(el('textarea')); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
+  var b = go('بپرس', function () { a.blur(); s.text = a.value; read(route4_(a.value)); }); b.disabled = !t.trim(); a.oninput = function () { b.disabled = !a.value.trim(); };
+  go('در دلم می‌ماند', function () { s.text = ''; read(route4_('')); }, true);
+  add(el('p', 'mut', 'نوشته‌ات از این گوشی بیرون نمی‌رود.')).style.cssText = 'text-align:center;margin-top:16px';
 }
-function plan() {
-  var g = s.goal, x = SPREADS4[s.spread], y = scrollY; page(g.fa, 'این فال می‌گوید: ' + x.about + '.', goals);
-  if (g.terms) { add(el('p', 'lb', 'برای چه مدتی؟')); chips(g.terms.map(function (t) { return [t, t]; }), s.term, function (t) { s.term = t; }); }
-  add(el('p', 'lb', FA(x.k) + (x.k === 1 ? ' کارت، یک پرسش' : ' کارت، هر کدام به یک پرسش جواب می‌دهد')));
-  var u = add(el('ul', 'ps')); x.pos.forEach(function (p, i) { if (s.spread === 'w_six' && i) return; var li = el('li'); li.appendChild(el('b', '', s.spread === 'w_six' ? 'شش گره' : p)); li.appendChild(document.createTextNode(' · ' + x.mean[i])); u.appendChild(li); });
-  g.plan.forEach(function (k) { if (k === s.spread) return; var o = SPREADS4[k]; go((o.k < x.k ? 'کوتاه‌تر: ' : 'کامل‌تر: ') + FA(o.k) + ' کارت', function () { s.spread = k; plan(); }, true); });
-  add(el('p', 'lb', 'کارت وارونه هم بیاید؟')).style.marginTop = '18px'; chips([[false, 'نه', 'همه راست'], [true, 'بله', 'هر کارت به بختِ خودش']], s.reverse, function (v) { s.reverse = v; });
-  go('ادامه', focus); add(el('p', 'mut', 'چیدمان «' + x.fa + '»، Holistic Tarot، ص ' + x.src)).style.margin = '14px 0 0';
+function read(r) { if (r.stop) return stop(r.stop); s.topic = r.topic; s.term = r.term; s.guard = r.guard; s.yesno = r.yesno; aim(r.aim); confirm(); }
+function aim(id) { s.aim = aim4_(id); s.spread = s.aim.spread; }
+function q4() { return s.guard ? GUARD_Q4_[s.guard] : s.topic ? s.aim.q.replace('این موضوع', AREA[s.topic][0]) : s.aim.q; }
+/* ── ۲. پرسشِ بازنوشته و مکث (ص ۲۷۷، ۵۴۱–۵۵۶) ── */
+function confirm() {
+  var x = SPREADS4[s.spread], must = s.aim.id === 'lost'; s.reverse = s.aim.id !== 'triq'; begin();
+  page(must ? 'لازم نیست بگویی' : q4(), must ? 'کارت‌ها خودشان نشان می‌دهند موضوع اصلی کجاست.' : s.guard ? GUARD_FA4_[s.guard] : (s.term ? 'برای ' + s.term + '. ' : '') + FA(x.k) + ' کارت می‌گوید: ' + x.about + '.', function () { home(true); });
+  add(el('p', 'mut', 'نفسی بکش و پرسش را در دل نگه دار. پاسخی را نخواه و از پاسخی نترس.'));
+  go('آماده‌ام', function () { if (x.sig !== 'yes') { s.sig = null; s.ops = []; return shuffle1(); } var c = mine(); if (c == null) return signifier(); s.sig = c; s.ops = [{ t: 'sig', id: c }]; shuffle1(); });
+  if (s.yesno && s.aim.id !== 'aces') link('فقط آری یا نه می‌خواهم', function () { aim('aces'); confirm(); });
+  else if (!must && s.aim.id !== 'triq') link('منظورم چیز دیگری بود', function () { home(true); });
+  if (x.sig === 'yes' && mine() != null) link('کارتِ من: ' + CARDS[mine()].fa + ' · عوض کن', signifier);
 }
-/* ── ۲. مکث (ص ۲۷۷–۲۷۸) ── */
-function focus() {
-  if (!s.ready || s.key !== [s.goal.id, s.term, s.spread, s.reverse].join()) { s.key = [s.goal.id, s.term, s.spread, s.reverse].join(); begin(); }    // دسته در پس‌زمینه آماده می‌شود
-  page('یک لحظه مکث کن', 'پرسشت را در دل نگه دار. پاسخی را نخواه و از پاسخی نترس.', plan);
-  if (s.goal.id !== 'lost' && s.goal.id !== 'love' && sig4() !== 'no') { add(el('p', 'lb', 'پرسش دربارهٔ چیست؟ (اختیاری)'));
-  chips(Object.keys(AREA).map(function (k) { return [k, AREA[k][0]]; }).concat([[null, 'در دلم می‌ماند']]), s.topic, function (v) { s.topic = v; }); }
-  add(el('p', 'mut', 'اگر همین پرسش را پیش‌تر پرسیده‌ای، اول کاری را که گفته شد انجام بده. پرسشِ پیگیری آزاد است.'));
-  go('آماده‌ام', function () { if (sig4() === 'no') { s.sig = null; s.ops = []; shuffle1(); } else signifier(); });
+function link(t, f) { var b = add(el('button', 'ln2', t)); b.onclick = f; return b; }
+function mine(v) { try { if (v !== undefined) localStorage.setItem('morva_sig4', String(v)); var x = localStorage.getItem('morva_sig4'); return x !== null && /^\d+$/.test(x) && +x < 78 ? +x : null; } catch (e) { return v === undefined ? null : v; } }
+function stop(k) {
+  page(k === 'crisis' ? 'این را با کارت جواب نمی‌دهم' : 'اول امنیتِ تو', k === 'crisis' ? 'آنچه نوشتی مهم است و تنها ماندن با آن سخت است. همین حالا به کسی که به او اعتماد داری زنگ بزن و همین جمله را بگو.' : 'آنچه برایت پیش آمده تقصیر تو نیست. اگر همین حالا در خطری، به جای امن برو و با پلیس یا اورژانس تماس بگیر.');
+  var u = add(el('ul', 'pt')); [['خطر فوری', 'اورژانسِ کشوری که در آن هستی'], ['ایران', 'اورژانس اجتماعی ۱۲۳'], ['سوئیس', k === 'crisis' ? 'گفت‌وگوی شبانه‌روزی ۱۴۳، اورژانس ۱۴۴' : 'پلیس ۱۱۷، اورژانس ۱۴۴']].concat([['کشورهای دیگر', 'findahelpline.com']]).forEach(function (x) { var l = el('li'); l.appendChild(el('b', '', x[0])); l.appendChild(document.createTextNode(' · ' + x[1])); u.appendChild(l); });
+  link('برگشت', function () { home(); });
 }
-function sig4() { return SPREADS4[s.spread].sig; }
 /* ── ۳. نشانگر (ص ۲۳۶–۲۴۲) ── */
 function signifier() {
-  page('کارتِ «من»', 'یک کارت به نشانهٔ خودت برگزین. در دسته گم می‌شود و بعد جایش موضوع اصلی را نشان می‌دهد.', focus);
+  page('تو کدامی؟', 'فقط یک بار می‌پرسم. این کارت نشانهٔ توست و در دسته گم می‌شود.', confirm);
   var bx, ok;
   function court() { if (s.who != null && s.tem != null) { s.sig = 22 + 14 * s.tem + s.who; paint(); } }
-  function paint() { bx.textContent = ''; if (s.sig == null) bx.appendChild(el('p', 'mut', 'از دو سطر بالا یکی یکی برگزین، یا با شهود از میان همهٔ کارت‌ها.')); else { bx.appendChild(img(s.sig)); var d = el('div'); d.appendChild(el('b', '', CARDS[s.sig].fa)); d.appendChild(el('div', 'mut', TRAIT[s.sig] || 'به گزینش شهود تو')); bx.appendChild(d); } if (ok) ok.disabled = s.sig == null; }
+  function paint() { bx.textContent = ''; if (s.sig == null) bx.appendChild(el('p', 'mut', 'از هر بخش یکی را لمس کن.')); else { bx.appendChild(img(s.sig)); var d = el('div'); d.appendChild(el('b', '', CARDS[s.sig].fa)); d.appendChild(el('div', 'mut', TRAIT[s.sig] || 'به گزینش شهود تو')); bx.appendChild(d); } if (ok) ok.disabled = s.sig == null; }
   chips(WHO.map(function (w) { return [w[1], w[0]]; }), s.who, function (v) { s.who = v; court(); });
   chips(TEMPER.map(function (t, i) { return [i, t[0], t[1]]; }), s.tem, function (v) { s.tem = v; court(); });
   bx = add(el('div', 'sig')); paint();
-  var gr = el('div', 'gr'); gr.hidden = true; var tg = add(el('button', 'go q', 'با شهود، از همهٔ کارت‌ها')); app.appendChild(gr);
-  tg.onclick = function () { gr.hidden = !gr.hidden; if (!gr.children.length) CARDS.forEach(function (c) { var b = el('button'); b.setAttribute('aria-label', c.fa); b.appendChild(img(c.id)); b.onclick = function () { s.sig = c.id; gr.hidden = true; MorvaStage.tap(0.3); paint(); bx.scrollIntoView({ block: 'center' }); }; gr.appendChild(b); }); };
-  ok = go('همین کارتِ من است', function () { s.ops = [{ t: 'sig', id: s.sig }]; shuffle1(); }); ok.disabled = s.sig == null;
-  if (!s.goal.must) go('بی‌نشانگر ادامه بده', function () { s.sig = null; s.ops = []; shuffle1(); }, true);
+  var gr = el('div', 'gr'); gr.hidden = true; 
+  function all() { gr.hidden = !gr.hidden; if (!gr.children.length) CARDS.forEach(function (c) { var b = el('button'); b.setAttribute('aria-label', c.fa); b.appendChild(img(c.id)); b.onclick = function () { s.sig = c.id; gr.hidden = true; MorvaStage.tap(0.3); paint(); bx.scrollIntoView({ block: 'center' }); }; gr.appendChild(b); }); }
+  ok = go('همین کارتِ من است', function () { mine(s.sig); s.ops = [{ t: 'sig', id: s.sig }]; shuffle1(); }); ok.disabled = s.sig == null;
+  link('یا با شهود از میان همهٔ کارت‌ها', all); app.appendChild(gr);
 }
 /* ── ۴. بُر و کوپ ── */
 function shuffle1() { app.textContent = ''; document.getElementById('back').hidden = true; MorvaStage.open(78, 'بُر بزن', function (o) { s.n = 78; s.ops = s.ops.concat(o); cut(function (c) { s.ops.push(c); if (s.sig == null) gather(c); else first(c); }); }); }
@@ -175,8 +181,8 @@ function first(c) {
   batch(s.ops.concat([{ t: 'first' }]), function (r) { ses = r; show(); });
   function show() { if (!ses || !asked) return; var k = ses.ritual.first.area, i = PILE.indexOf(k), a = AREA[k]; s.area = k; t.p.forEach(function (p, j) { p.classList.add(j === i ? 'lit' : 'dim'); }); lb[i].classList.add('on'); MorvaStage.tap(1); b.remove();
     app.querySelector('h1').textContent = a[0]; app.querySelector('p').textContent = CARDS[s.sig].fa + ' در این دسته بود: ' + a[2] + '. راهِ حل از ' + a[1] + ' می‌گذرد.';
-    add(el('p', '', s.topic && s.topic !== k ? 'پرسشت دربارهٔ «' + AREA[s.topic][0] + '» بود، اما نشانگر در «' + a[0] + '» افتاد. شاید گرهِ کار همین‌جاست. راضی هستی از این دریچه ادامه بدهیم؟' : s.topic ? 'با پرسشت می‌خواند. ادامه بدهیم؟' : 'فال از این دریچه خوانده می‌شود. راضی هستی ادامه بدهیم؟'));
-    go('ادامه بدهیم', shuffle2); go('نه، همین‌جا بس است', function () { page('فال همین‌جا بسته شد', 'کارتی کشیده نشد. هر وقت پرسش روشن‌تر شد برگرد.'); go('فال تازه', home); }, true); }
+    add(el('p', '', s.topic && s.topic !== k ? 'پرسشت دربارهٔ «' + AREA[s.topic][0] + '» بود، اما نشانگر در «' + a[0] + '» افتاد. شاید گرهِ کار همین‌جاست. راضی هستی از این دریچه ادامه بدهیم؟' : s.topic ? 'با پرسشت می‌خواند. ادامه بدهیم؟' : 'موضوع اصلی همین‌جاست. راضی هستی از این دریچه ادامه بدهیم؟'));
+    go('ادامه بدهیم', shuffle2); go('نه، همین‌جا بس است', function () { page('فال همین‌جا بسته شد', 'کارتی کشیده نشد. هر وقت پرسش روشن‌تر شد برگرد.'); go('پرسشی دیگر', function () { home(); }); }, true); }
 }
 /* ── ۶. جمع‌کردن دسته‌ها (ص ۲۸۰) ── */
 function gather(c) {
@@ -187,23 +193,32 @@ function gather(c) {
 }
 /* ── ۷. کشیدن: کمتر از پنج کارت از بادبزن، وگرنه از رو (ص ۲۸۰–۲۸۱) ── */
 function pick() {
-  var sp = SPREADS4[s.spread], k = sp.k, fan = k < 5, got = 0, t, sl; page(fan ? 'کارتت را بیرون بکش' : 'از روی دسته بکش', fan ? 'انگشتت را روی بادبزن بلغزان و روی کارتی که صدایت می‌کند بردار.' : 'هر لمس، یک کارت.');
-  sl = el('div', 'slots'); sp.pos.forEach(function (p) { sl.appendChild(el('span', '', p)); });
+  var sp = SPREADS4[s.spread], k = sp.k, fan = k < 5 && !sp.deal, got = 0, t, sl; page(fan ? (k === 1 ? 'کارتت را بیرون بکش' : FA(k) + ' کارت بیرون بکش') : 'دسته را لمس کن', fan ? 'انگشتت را روی بادبزن بلغزان و روی کارتی که صدایت می‌کند بردار.' : 'کارت‌ها از روی دسته چیده می‌شوند.');
+  sl = el('div', 'slots'); sp.pos.forEach(function (p) { sl.appendChild(el('span', '', k > 7 ? '•' : p)); });
   function took(op) { s.ops.push(op); sl.children[got++].className = 'f'; MorvaStage.tap(0.8); if (got === k) { t.onpointerdown = t.onpointermove = t.onpointerup = t.onclick = null; app.querySelector('p').textContent = 'کارت‌ها رو می‌شوند…'; batch(s.ops, result); } }
   if (fan) { t = add(el('div', 'table fan')); app.appendChild(sl); var cs = [], up = -1; for (var i = 0; i < s.n; i++) { var c = el('div', 'fc'); t.appendChild(c); cs.push(c); }
     var W = Math.min(t.clientWidth, 520), A = Math.asin(Math.min(.95, (W / 2 - 34) / 330)); function ang(i) { return (cs.length < 2 ? 0 : (i / (cs.length - 1) * 2 - 1)) * A; } function lay() { cs.forEach(function (c, i) { c.style.transform = 'rotate(' + ang(i) + 'rad)' + (i === up ? ' translateY(-22px)' : ''); c.classList.toggle('up', i === up); }); }
     function at(e) { var r = t.getBoundingClientRect(), y = 26 + 330 - (e.clientY - r.top), th = Math.atan2(e.clientX - r.left - r.width / 2, Math.max(60, y)); if (e.clientY < r.top - 30 || e.clientY > r.bottom + 30) return -1; return Math.max(0, Math.min(cs.length - 1, Math.round((th / A + 1) / 2 * (cs.length - 1)))); }
     lay(); t.onpointerdown = function (e) { t.setPointerCapture(e.pointerId); up = at(e); lay(); }; t.onpointermove = function (e) { if (up < 0 && !e.buttons) return; var n = at(e); if (n !== up) { up = n; lay(); if (n >= 0) MorvaStage.tap(0.05); } }; t.onpointercancel = function () { up = -1; lay(); };
     t.onpointerup = function (e) { var i = at(e); up = -1; if (i >= 0) { cs[i].remove(); cs.splice(i, 1); took({ t: 'pick', i: i }); } lay(); };
-  } else { t = add(packs([0, s.n, 0, 0])); t.p[0].remove(); t.p[2].remove(); t.p[3].remove(); t.p[1].style.left = '39%'; app.appendChild(sl); var b = el('button'); b.setAttribute('aria-label', 'کشیدن کارت رو'); b.style.cssText = 'position:absolute;inset:0;width:100%'; t.appendChild(b); t.onclick = function () { t.p[1].style.height = px(s.n - got - 1) + 'px'; took({ t: 'top' }); }; }
+  } else { t = add(packs([0, s.n, 0, 0])); t.p[0].remove(); t.p[2].remove(); t.p[3].remove(); t.p[1].style.left = '39%'; app.appendChild(sl); var b = el('button'); b.setAttribute('aria-label', 'کشیدن کارت رو'); b.style.cssText = 'position:absolute;inset:0;width:100%'; t.appendChild(b); t.onclick = function () { t.onclick = null; (function deal() { t.p[1].style.height = px(s.n - got - 1) + 'px'; took(dealOp(sp, got)); if (got < k) setTimeout(deal, k > 9 ? 110 : 190); })(); }; }
 }
+function dealOp(sp, i) { var f = sp.deal && sp.deal[i], a = AREASUIT4_[s.area || s.topic || 'work']; return !f ? { t: 'top' } : f === 'heap' ? { t: 'heap' } : { t: 'find', f: f === 'topic' ? a : f === 'other' ? 'not' + a : f }; }
 /* ── ۸. کارت‌ها ── */
 function result(ses) {
-  var sp = SPREADS4[s.spread], od = (sp.read || sp.pos.map(function (_, i) { return i + 1; })); page('فالِ تو', s.goal.fa + (s.term ? ' · ' + s.term : '') + ': ' + sp.about + '.'); if (ses.ritual.first) { var a = AREA[ses.ritual.first.area], l = add(el('div', 'lens')); l.appendChild(el('b', '', 'دریچهٔ فال: ' + a[0])); l.appendChild(el('div', 'mut', 'همهٔ کارت‌ها را از این حوزه بخوان؛ راهِ حل از ' + a[1] + ' می‌گذرد.')); }
-  add(el('p', 'mut', 'شیوهٔ خواندن: ' + sp.flow));
-  od.map(function (n) { return ses.draws[n - 1]; }).forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('div', 'mut', sp.mean[d.draw_no - 1])); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.en)); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
+  var sp = SPREADS4[s.spread], D = ses.draws, k = sp.k, od = (sp.read || sp.pos.map(function (_, i) { return i + 1; })).map(function (n) { return D[n - 1]; }), area = ses.ritual.first && ses.ritual.first.area, ld = landscape4_(D, area || s.topic);
+  page(s.aim.id === 'aces' ? aces4_(D) : s.aim.id === 'lost' ? 'فالِ تو' : q4());
+  if (area) { var a = AREA[area], l = add(el('div', 'lens')); l.appendChild(el('b', '', 'دریچهٔ فال: ' + a[0])); l.appendChild(el('div', 'mut', 'همه را از این حوزه بخوان؛ راهِ حل از ' + a[1] + ' می‌گذرد.')); }
+  if (ld.length) { add(el('p', 'lb', 'کلِ فال چه می‌گوید')); var u = add(el('ul', 'pt')); ld.slice(0, 3).forEach(function (x) { u.appendChild(el('li', '', x.t)); }); }
+  if (D.some(hard4_)) add(el('p', 'mut', 'کارتِ تلخ هم آمده است. رویدادِ قطعی نیست؛ جایی را نشان می‌دهد که مراقبت می‌خواهد.'));
+  add(el('p', 'mut', sp.flow));
+  var big = k <= 5 ? od : [od[0], od[1], od[k - 1]], rest = od.filter(function (d) { return big.indexOf(d) < 0; });
+  big.forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('div', 'mut', sp.mean[d.draw_no - 1])); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
     setTimeout(function () { f.classList.add('o'); r.classList.add('o'); MorvaStage.tap(0.6); }, 500 + 700 * i); });
-  go('فال تازه', home);
+  if (rest.length) { var dt = add(el('details')); dt.appendChild(el('summary', '', FA(rest.length) + ' کارتِ دیگر')); rest.forEach(function (d) { var m = el('div', 'mini'), i = img(d.card_id); if (d.reversed) i.className = 'v'; m.appendChild(i); var x = el('div'); x.appendChild(el('div', 'pos', d.position + ' · ' + sp.mean[d.draw_no - 1])); x.appendChild(el('b', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.keywords)); m.appendChild(x); dt.appendChild(m); }); }
+  add(el('p', '', 'حالا یک کارِ کوچک را که در دست خودت است نام ببر. تا انجامش نداده‌ای، همین را دوباره نپرس.')).style.marginTop = '16px';
+  if (s.aim.id !== 'triq' && dark4_(D)) go('نیرویی برای گذر از این', function () { fresh(); aim('triq'); confirm(); });
+  go('پرسشی دیگر', function () { home(); }, s.aim.id !== 'triq' && dark4_(D)); add(el('p', 'mut', 'چیدمان «' + sp.fa + '»، Holistic Tarot، ص ' + sp.src)).style.cssText = 'margin:14px 0 0;text-align:center';
 }
 (function () { var x = document.createElement('script'); x.src = 'https://telegram.org/js/telegram-web-app.js'; x.async = true; x.onload = function () { try { MorvaStage.tgReady(); var T = Telegram.WebApp; T.ready(); T.expand(); T.isVersionAtLeast('7.7') && T.disableVerticalSwipes(); } catch (e) {} }; document.head.appendChild(x); })();
 window.__r = { get s() { return s; } }; home();
