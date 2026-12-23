@@ -255,6 +255,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       <p>تو نیت می‌کنی، تو لحظه را انتخاب می‌کنی،<br>مُروا روایت می‌کند.</p>
     </div>
     <div class="tiles">
+      <button id="b-ritual" class="tile main hidden" type="button"><span class="ic">🕯️</span><span class="tx"><b>آیین تازهٔ تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
       <button id="b-begin" class="tile main" type="button"><span class="ic">✨</span><span class="tx"><b>فال با مُروا</b><span>تاروت یا حافظ؛ لحظهٔ کشیدن کارت با توست</span></span></button>
       <button id="b-daily" class="tile" type="button"><span class="ic">☀️</span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
       <button id="b-history" class="tile" type="button"><span class="ic">🕮</span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
@@ -526,12 +527,14 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   call({ action: 'boot' }, function (r) {
     CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
     buildDecks(); buildSpreads(); buildNums();
+    $('b-ritual').classList.toggle('hidden', !(r.owner && TG && TG.initData));   // نسخهٔ آزمایشی: فقط صاحب ربات
     show('s-home');
     var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
     if (sp === 'daily') openDaily(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
   $('b-begin').onclick = begin;
+  $('b-ritual').onclick = function () { hap('light'); location.href = 'ritual.html?v=3#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); };
   $('b-daily').onclick = openDaily;
   $('b-history').onclick = openHistory;
   $('b-hist-top').onclick = openHistory;
@@ -827,7 +830,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function loadReading(intent) {
     var box = $('reading'); readingSkeleton(box); txt($('err2'), '');
     var sid = state.session.id;
-    call({ action: 'interpret', session_id: sid, intent: intent || '' }, function (r) {
+    call(state.session.ritual ? { action: 'interpret4', session_id: sid } : { action: 'interpret', session_id: sid, intent: intent || '' }, function (r) {
       if (!state.session || state.session.id !== sid) return;
       renderReading(box, r.reading, state.session.draws);
       $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false;

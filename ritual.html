@@ -171,6 +171,8 @@ async function prelude(first) {
 }
 function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { opened = true; MorvaGuide.unlock(); prelude(true); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
+/** برگشت به صفحهٔ اصلی: فال قدیمی، حافظ، فال امروز و تاریخچه همان‌جاست. */
+function toMain() { if (INIT) link('خانهٔ مُروا: حافظ، فال امروز، فال‌های پیشین', function () { MorvaGuide.hush(); location.href = 'index.html?v=3' + location.hash; }); }
 function home(keep) { if (keep !== true) { fresh(); err(''); return opened ? prelude(false) : gate(); } ask(true); }
 function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
   page('چی توی دلته؟'); var h0 = app.firstChild, ob = MorvaOrb.mount(app, 'sm ask'); app.insertBefore(ob, h0); if (MorvaGuide.voice() !== 'off') h0.className = 'sr'; MorvaOrb.breath(0.4); MorvaOrb.warm(0.9); MorvaOrb.level(MorvaGuide.level); if (!keep) { MorvaGuide.say('ask').then(function (d) { if (d) MorvaStage.pulse(0.6); }); }
@@ -182,6 +184,7 @@ function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; e
   if (!t) { wr = go('می‌نویسم', function () { mic.end(); open(); a.focus(); }, true); }
   a.onpointerdown = function () { if (mic.busy()) { mic.end(); a.focus(); } };
   link('در دلم می‌ماند', function () { mic.end(); s.text = ''; read(route4_('')); });
+  toMain();
   add(el('p', 'mut', 'اگر حرف بزنی، صدایت فقط برای نوشته‌شدن به سرویس گفتار می‌رود و نگه داشته نمی‌شود.')).style.cssText = 'text-align:center;margin-top:14px;font-size:12px;opacity:.7';
 }
 /** دکمهٔ دیکته: متن در همان کادر می‌آید و پیش از پرسیدن قابل ویرایش است. */
@@ -296,7 +299,7 @@ function result(ses) {
   if (rest.length) { var dt = add(el('details')); dt.appendChild(el('summary', '', FA(rest.length) + ' کارتِ دیگر')); rest.forEach(function (d) { var m = el('div', 'mini'), i = img(d.card_id); if (d.reversed) i.className = 'v'; m.appendChild(i); var x = el('div'); x.appendChild(el('div', 'pos', d.position + ' · ' + sp.mean[d.draw_no - 1])); x.appendChild(el('b', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.keywords)); m.appendChild(x); dt.appendChild(m); }); }
   tafsir(ses, D);
   if (s.aim.id !== 'triq' && dark4_(D)) go('نیرویی برای گذر از این', function () { fresh(); aim('triq'); confirm(); });
-  go('پرسشی دیگر', function () { home(); }, true); add(el('p', 'mut', 'چیدمان «' + sp.fa + '»، Holistic Tarot، ص ' + sp.src)).style.cssText = 'margin:14px 0 0;text-align:center';
+  go('پرسشی دیگر', function () { home(); }, true); toMain(); add(el('p', 'mut', 'چیدمان «' + sp.fa + '»، Holistic Tarot، ص ' + sp.src)).style.cssText = 'margin:14px 0 0;text-align:center';
 }
 /* ── ۹. تفسیر فال (روی سرور، از همهٔ بانک‌ها) ── */
 var WKEY = { weak: 'نیرویش هست، ولی کم‌زور شده', inverted: 'معنایش برگشته', negative: 'رو به زیان دارد', late: 'هنوز نرسیده' }, WWHO = { person: 'یک آدم واقعی', self: 'سویی از خودت', both: 'یک آدم، یا سویی از خودت' };
