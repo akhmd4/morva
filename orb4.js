@@ -49,7 +49,7 @@ var MorvaGuide = (function () {
   try { v = localStorage.getItem(KEY) || 'f'; } catch (e) {}
   function unlock() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); an = AC.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); out = AC.createGain(); out.connect(AC.destination); an.connect(out); } if (AC.state !== 'running') AC.resume(); } catch (e) { AC = null; } }
   function level() { if (!an || !cur || !cur.n) return 0; an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / buf.length) * 5); }
-  function load(k) { var id = v + '_' + k; if (!cache[id]) cache[id] = fetch('voice/' + id + '.mp3?v=2').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).catch(function (e) { delete cache[id]; throw e; }); return cache[id]; }
+  function load(k) { var id = v + '_' + k; if (!cache[id]) cache[id] = fetch('voice/' + id + '.mp3?v=3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).catch(function (e) { delete cache[id]; throw e; }); return cache[id]; }
   function hush() { gen++; if (cur) { try { if (cur.n) cur.n.stop(); } catch (e) {} var c = cur; cur = null; clearTimeout(c.t); c.ok(false); } }
   /** جمله را می‌گوید و زیر نور می‌نویسد؛ اگر صدا نباشد به اندازهٔ خواندنِ متن صبر می‌کند. Promise<bool>: کامل گفته شد؟ */
   function say(k, silentCap) {
