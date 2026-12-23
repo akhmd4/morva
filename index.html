@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=1"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=2"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -537,15 +537,17 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('b-hx').classList.toggle('hidden', !r.owner);
     show('s-home');
     var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
-    if (sp === 'daily') openDaily(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
+    if (sp === 'daily') openDaily(); else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
   /* ── هدیه و ستاره ── */
+  function dark(D) { return D.some(function (d) { return !d.hafez && !d.reversed && [13,15,16,31,40,52,54,57,58,59,68].indexOf(d.card_id) >= 0; }); }
+  function aft(box, d) { MorvaShop.after(box, 'daily', { card: d.fa, main: V4 ? openRitual : null, dark: dark([d]) }); }
   var V4 = false;
   MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
   function openRitual() { hap('light'); location.href = 'ritual.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
   function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else { begin(); state.deck = i === 'hafez' ? 'hafez' : 'tarot'; refreshDeckSel(); } }
-  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'daily'); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'daily'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'آماده است: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
   function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
   /* صاحب ربات: لرزش از کدام راه می‌رود؟ */
   $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'راه: ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · پل: ' + (HX.px ? 'هست' : 'نیست')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
@@ -849,6 +851,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     call(state.session.ritual ? { action: 'interpret4', session_id: sid } : { action: 'interpret', session_id: sid, intent: intent || '' }, function (r) {
       if (!state.session || state.session.id !== sid) return;
       renderReading(box, r.reading, state.session.draws);
+      if (!state.readonly) MorvaShop.after(box, state.session.deck === 'hafez' ? 'hafez' : 'tarot', { main: V4 ? openRitual : null, dark: dark(state.session.draws) });
       $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false;
     }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'تفسیر آماده نشد.'); $('b-read').classList.remove('hidden'); });
   }
@@ -883,10 +886,10 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         if (f.classList.contains('open')) return;
         f.classList.add('open'); hap('ok'); setTimeout(function () { meta.style.visibility = ''; }, 500); txt($('daily-msg'), '');
         var box = $('daily-reading');
-        if (r.reading) { renderReading(box, r.reading, v.draws); return; }
+        if (r.reading) { renderReading(box, r.reading, v.draws); aft(box, d); return; }
         var rb = $('b-daily-read'); rb.classList.remove('hidden');
         rb.onclick = function () { hap('medium'); rb.classList.add('hidden'); readingSkeleton(box);
-          call({ action: 'daily_read' }, function (x) { renderReading(box, x.reading, v.draws); }, function (x) { box.innerHTML = ''; rb.classList.remove('hidden'); txt($('daily-msg'), x.msg || 'تفسیر آماده نشد.'); }); };
+          call({ action: 'daily_read' }, function (x) { renderReading(box, x.reading, v.draws); aft(box, d); }, function (x) { box.innerHTML = ''; rb.classList.remove('hidden'); txt($('daily-msg'), x.msg || 'تفسیر آماده نشد.'); }); };
       };
       f.style.cursor = 'pointer'; f.onclick = go; txt($('daily-msg'), 'برای دیدن کارت امروز، رویش بزن.');
       if (r.reading) go();
