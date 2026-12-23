@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1533"><meta name="referrer" content="no-referrer">
+<title>مُروا · آیین تازه (پیش‌نمایش)</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060d26;--navy:#0b1533;--line:rgba(226,190,104,.3);--gold:#d4af37;--gold2:#f5d98b;--gold3:#fff3cf;--txt:#f3ecdc;--mut:#a7b2d2;
+--t:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--rr:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px));--b:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));--l:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--txt);font:16px/1.85 Vazirmatn,Tahoma,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;background:radial-gradient(90% 55% at 50% -5%,rgba(64,96,200,.5),transparent 70%),linear-gradient(#0d1a45,var(--navy) 45%,var(--ink));background-attachment:fixed}
+html.locked,html.locked body{overflow:hidden}
+main{max-width:560px;margin:0 auto;padding:calc(12px + var(--t)) 16px calc(28px + var(--b))}
+.note{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+h1{font-size:25px;font-weight:800;margin:10px 0 4px;color:var(--gold2);text-wrap:balance}
+p{margin:0 0 14px}.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+.go{display:block;width:100%;min-height:54px;margin-top:18px;border-radius:16px;font-weight:800;color:#2a1d02;background:linear-gradient(#fff4d0,#f3d483 30%,#d0a43c)}
+.go:disabled{filter:grayscale(.6) brightness(.7)}.go.q{background:none;border:1px solid var(--line);color:var(--gold2)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.ch button{min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(22,38,92,.45);text-align:right;flex:1 1 40%;line-height:1.5}
+.ch button small{display:block;color:var(--mut);font-size:12.5px}
+.ch button[aria-pressed=true]{background:linear-gradient(var(--gold3),var(--gold2));color:#1a1405;border-color:var(--gold2);font-weight:700}.ch button[aria-pressed=true] small{color:#4b3a10}
+.lb{font-weight:700;margin:0}
+.sig{display:flex;gap:16px;align-items:center;min-height:150px;margin:4px 0}
+.sig img,.gr img{border-radius:8px;border:1px solid var(--gold);background:#f3ead2;display:block}.sig img{width:86px;height:148px}
+.gr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:46vh;overflow:auto;margin-top:10px}.gr img{width:100%;aspect-ratio:.58}
+.table{position:relative;direction:ltr;height:330px;margin:8px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pk{position:absolute;bottom:34px;width:21%;border-radius:6px;border:1px solid var(--gold);background:repeating-linear-gradient(#2c3d98 0 2px,#d9bb6c 2px 3px);transition:left .45s cubic-bezier(.2,.8,.2,1),height .2s,bottom .45s,opacity .4s,box-shadow .3s;padding:0}
+.pk::before{content:"";position:absolute;left:-1px;right:-1px;top:-14px;height:18px;border-radius:7px 7px 0 0;background:linear-gradient(135deg,#223d93,#0c1a49);border:1px solid var(--gold)}
+.pk.lit{box-shadow:0 0 0 3px var(--gold2),0 0 44px rgba(245,217,139,.75)}.pk.dim{opacity:.35}
+.pl{position:absolute;bottom:0;width:25%;text-align:center;font-size:12.5px;color:var(--mut);direction:rtl;line-height:1.4}.pl.on{color:var(--gold2);font-weight:700}
+.ln{position:absolute;height:0;border-top:2px dashed var(--gold3);width:27%;pointer-events:none}
+.fan{height:270px}
+.fc{position:absolute;left:50%;top:26px;width:64px;height:108px;margin-left:-32px;border-radius:7px;border:1px solid var(--gold);background:linear-gradient(135deg,#223d93,#0c1a49);transform-origin:50% 330px;transition:transform .12s;pointer-events:none}
+.fc.up{background:linear-gradient(135deg,#3d5fd0,#1d3180);box-shadow:0 0 18px rgba(245,217,139,.7);z-index:3}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.slots span{border:1px dashed var(--line);border-radius:10px;padding:4px 10px;font-size:13px;color:var(--mut)}.slots .f{border-style:solid;color:var(--gold2)}
+.rc{display:flex;gap:14px;padding:12px;margin-bottom:12px;border-radius:18px;border:1px solid var(--line);background:rgba(16,30,78,.6)}
+.flip{flex:0 0 108px;height:186px;perspective:900px}.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.flip.o>div{transform:rotateY(180deg)}
+.flip i,.flip img{position:absolute;inset:0;width:100%;height:100%;border-radius:9px;border:1px solid var(--gold);backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip i{background:linear-gradient(135deg,#223d93,#0c1a49)}.flip img{transform:rotateY(180deg);background:#f3ead2}.flip.v img{transform:rotateY(180deg) rotate(180deg)}
+.rc .tx{opacity:0;transition:opacity .5s .6s}.rc.o .tx{opacity:1}.rc h2{margin:0;font-size:19px}.pos{color:var(--gold2);font-size:13px}
+.lens{padding:12px 14px;border-radius:16px;border:1px solid var(--gold);margin-bottom:14px;background:rgba(212,175,55,.1)}
+.err{color:#ffb0b0;min-height:1.6em;margin:8px 0 0;text-align:center}
+/* میز بُر */
+.stage4{position:fixed;inset:0;z-index:20;background:#0b1230;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+.st-in{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;padding:var(--t) var(--rr) var(--b) var(--l)}.st-in.rot{transform-origin:0 0;padding:var(--rr) var(--b) var(--l) var(--t)}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px}.st-t{color:var(--gold2)}.st-top span{display:flex;gap:6px}
+.stage4 button{background:#26306a;border-radius:11px;min-height:44px;padding:4px 12px}.stage4 button.g,.stage4 .st-ok{background:var(--gold2);color:#1a1405;font-weight:700}
+.st-mid{flex:1;min-height:0;position:relative;display:flex;justify-content:space-between;direction:ltr}.st-mid canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-pad{flex:0 0 27%;margin:8px;border-radius:22px;border:2px dashed #4a58a6;background:rgba(40,54,130,.28);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden;touch-action:none}.st-pad.on{border-color:var(--gold2)}
+.st-pad i{position:absolute;inset:0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(0deg,rgba(231,195,106,.5),rgba(231,195,106,.06))}.st-pad span{position:relative;pointer-events:none}
+.stage4 .st-ok{position:relative;align-self:flex-end;margin-bottom:12px;direction:rtl;white-space:nowrap}.st-ok:disabled{opacity:.25}
+.st-msg{text-align:center;padding:4px 12px 12px;min-height:54px;color:var(--mut)}.st-msg b{color:var(--gold2)}
+.st-card{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(11,18,48,.88);padding:20px}.st-card>div{max-width:440px;text-align:center}.st-card button{margin:4px}
+@media (max-height:500px){.note{position:absolute;left:16px;right:16px;top:var(--t);justify-content:flex-end}#demo{display:none}h1{font-size:19px;margin:0}main{padding-top:calc(4px + var(--t));padding-bottom:var(--b)}p{margin-bottom:4px;font-size:14px}.table{margin:2px 0}}
+@media (prefers-reduced-motion:reduce){.pk,.fc,.flip>div,.rc .tx{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><button type="button" id="back" hidden>برگشت</button></div>
+  <section id="app"></section><p class="err" id="err" role="alert"></p>
+</main>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="stage4.js"></script>
+<script>
+(function () {
+'use strict';
+var app = document.getElementById('app'), CARDS = cards_(), FA = function (n) { return Number(n).toLocaleString('fa'); };
+var AREA = { work: ['کار و رشد', 'شهود', 'آغاز راه و ساختنِ خود'], love: ['عشق و خانواده', 'احساس', 'آدم‌ها و پیوندها'], society: ['جمع و کشمکش', 'اندیشه', 'گفت‌وگو، اختلاف و خیر همگانی'], money: ['پول و دارایی', 'حس عملی', 'پایه و منابع'] };
+var PILE = ['money', 'society', 'love', 'work'];                           // چپ → راست
+var WHO = [['زن جوان', 10], ['مرد جوان', 11], ['زن پخته', 12], ['مرد پخته', 13]];
+var TEMPER = [['خلاق و پرانرژی', 'عصا'], ['حساس و عاطفی', 'جام'], ['تیزاندیش و جنگاور', 'شمشیر'], ['کوشا و عملی', 'سکه']];
+var TRAIT = { 32: 'خلاق، پویا', 33: 'بی‌پروا، رقابت‌جو', 34: 'جذاب، خاکی', 35: 'پرشور، اقتدارگرا', 46: 'احساسی، خیال‌پرداز', 47: 'حساس، خوش‌برخورد', 48: 'پرورنده، مهربان', 49: 'دلسوز، دیپلمات', 60: 'جاه‌طلب، سنجیده', 61: 'سلطه‌جو، پرخاشگر', 62: 'چشمگیر، باهوش', 63: 'تحلیلگر، سختگیر', 74: 'کوشا، عملی', 75: 'روشمند، منطقی', 76: 'چاره‌جو، سربلند', 77: 'کارآفرین، قابل اعتماد' };
+var s, SRV = window.__MORVA_SERVER__ || null;
+function fresh() { s = { spread: 'three', reverse: false, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
+function rid() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join(''); }
+
+/* ── سرور: واقعی یا همین‌جا (پیش‌نمایش) با همان موتور و همان شکل پاسخ ── */
+var local = (function () {
+  var rec, rb = function (n) { var a = new Uint32Array(1), l = 4294967296 - 4294967296 % n; do crypto.getRandomValues(a); while (a[0] >= l); return a[0] % n; };
+  return function (q, ok, bad) { setTimeout(function () { try {
+    if (q.action === 'begin4') rec = { st: MV4.newRound(78, SPREADS[q.spread].k, q.reverse, null, rb), sp: SPREADS[q.spread], sig: null, fo: null, d: [], m: 0 };
+    else MV4.applyAll(rec.st, q.ops, rb).forEach(function (o, i) { var p = q.ops[i]; if (p.t === 'sig') rec.sig = p.id; else if (p.t === 'first') rec.fo = o.area; else if (p.t === 'pass') rec.m++; else if (p.t === 'pick' || p.t === 'top') rec.d.push(o); });
+    ok({ ok: true, session: { id: 'demo', status: rec.st.phase === 'done' ? 'COMPLETE' : 'RUNNING', ritual: { moves: rec.m, first: rec.fo ? { area: rec.fo } : null },
+      draws: rec.d.map(function (x, i) { var c = CARDS[x[0]]; return { draw_no: i + 1, position: rec.sp.pos[i], card_id: c.id, fa: c.fa, en: c.en, reversed: !!x[1], keywords: x[1] ? c.rev : c.up }; }) } });
+  } catch (e) { bad({ error: e.code || 'server', msg: 'خطا در پیش‌نمایش.' }); } }, 250); };
+})();
+function call(q, ok, bad) { (SRV || local)(q, ok, bad); }
+/** همان بسته با همان شناسه تا سه بار؛ بعد دکمهٔ تلاش دوباره. */
+function send(q, ok) { var n = 0; err(''); (function go() { call(q, function (r) { err(''); ok(r); }, function (r) {
+  if (/^(network|busy|server)$/.test(r.error) && n++ < 3) return void setTimeout(go, 700 * n);
+  err(r.msg || 'خطا.'); if (/^(network|busy|server)$/.test(r.error)) { var b = el('button', 'go q', 'تلاش دوباره'); b.onclick = function () { n = 0; err(''); go(); }; document.getElementById('err').appendChild(b); } else { var h = el('button', 'go q', 'فال تازه'); h.onclick = home; document.getElementById('err').appendChild(h); } }); })(); }
+function begin() { var w = s.ready = { ok: false, cb: null }; send({ action: 'begin4', spread: s.spread, reverse: s.reverse, create_key: 'k' + rid() }, function (r) { if (s.ready !== w) return; s.ses = r.session; w.ok = true; if (w.cb) w.cb(); }); }
+function batch(ops, ok) { var w = s.ready, me = s, q = { action: 'batch4', batch_id: 'b' + rid(), ops: ops }; function go() { q.session_id = me.ses.id; send(q, function (r) { if (s !== me) return; s.ses = r.session; ok(r.session); }); } if (w.ok) go(); else w.cb = go; }
+
+/* ── ابزار صفحه ── */
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+function err(m) { document.getElementById('err').textContent = m; }
+function page(h, p, back) { app.textContent = ''; var t = el('h1', '', h); t.tabIndex = -1; t.style.outline = 'none'; app.appendChild(t); if (p) app.appendChild(el('p', '', p)); var b = document.getElementById('back'); b.hidden = !back; b.onclick = back || null; scrollTo(0, 0); t.focus({ preventScroll: true }); }
+function add(e) { app.appendChild(e); return e; }
+function go(x, f, q) { var b = add(el('button', 'go' + (q ? ' q' : ''), x)); b.onclick = function () { MorvaStage.tap(0.3); f(); }; return b; }
+function chips(items, cur, f) { var w = add(el('div', 'ch')); items.forEach(function (it) { var b = el('button', '', it[1]); if (it[2]) b.appendChild(el('small', '', it[2])); b.setAttribute('aria-pressed', String(it[0] === cur)); b.onclick = function () { Array.prototype.forEach.call(w.children, function (c) { c.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); MorvaStage.tap(0.2); f(it[0]); }; w.appendChild(b); }); return w; }
+function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + '.webp'; i.alt = CARDS[id].fa; i.loading = 'lazy'; return i; }
+
+/* ── ۱. چیدمان ── */
+function home() { fresh(); err(''); spread(); }
+function spread() {
+  page('چه می‌پرسی؟', 'کوچک‌ترین چیدمانی را بردار که به پرسشت می‌خورد.');
+  var ab = add(el('p', 'mut'));
+  function about() { var x = SPREADS[s.spread]; ab.textContent = (x.about ? x.about + ' ' : '') + 'جایگاه‌ها: ' + x.pos.join('، '); }
+  chips(Object.keys(SPREADS).map(function (k) { return [k, SPREADS[k].fa, FA(SPREADS[k].k) + ' کارت']; }), s.spread, function (k) { s.spread = k; about(); }); app.appendChild(ab); about();
+  add(el('p', 'lb', 'کارت وارونه هم بیاید؟')); chips([[false, 'نه', 'همه راست'], [true, 'بله', 'هر کارت به بختِ خودش']], s.reverse, function (v) { s.reverse = v; });
+  go('ادامه', focus);
+}
+/* ── ۲. مکث (ص ۲۷۷–۲۷۸) ── */
+function focus() {
+  if (!s.ready || s.key !== s.spread + s.reverse) { s.key = s.spread + s.reverse; begin(); }    // دسته در پس‌زمینه آماده می‌شود
+  page('یک لحظه مکث کن', 'پرسشت را در دل نگه دار. پاسخی را نخواه و از پاسخی نترس.', spread);
+  add(el('p', 'lb', 'پرسش دربارهٔ چیست؟ (اختیاری)'));
+  chips(Object.keys(AREA).map(function (k) { return [k, AREA[k][0]]; }).concat([[null, 'در دلم می‌ماند']]), s.topic, function (v) { s.topic = v; });
+  add(el('p', 'mut', 'اگر همین پرسش را پیش‌تر پرسیده‌ای، اول کاری را که گفته شد انجام بده. پرسشِ پیگیری آزاد است.'));
+  go('آماده‌ام', signifier);
+}
+/* ── ۳. نشانگر (ص ۲۳۶–۲۴۲) ── */
+function signifier() {
+  page('کارتِ «من»', 'یک کارت به نشانهٔ خودت برگزین. در دسته گم می‌شود و بعد جایش موضوع اصلی را نشان می‌دهد.', focus);
+  var bx, ok;
+  function court() { if (s.who != null && s.tem != null) { s.sig = 22 + 14 * s.tem + s.who; paint(); } }
+  function paint() { bx.textContent = ''; if (s.sig == null) bx.appendChild(el('p', 'mut', 'از دو سطر بالا یکی یکی برگزین، یا با شهود از میان همهٔ کارت‌ها.')); else { bx.appendChild(img(s.sig)); var d = el('div'); d.appendChild(el('b', '', CARDS[s.sig].fa)); d.appendChild(el('div', 'mut', TRAIT[s.sig] || 'به گزینش شهود تو')); bx.appendChild(d); } if (ok) ok.disabled = s.sig == null; }
+  chips(WHO.map(function (w) { return [w[1], w[0]]; }), s.who, function (v) { s.who = v; court(); });
+  chips(TEMPER.map(function (t, i) { return [i, t[0], t[1]]; }), s.tem, function (v) { s.tem = v; court(); });
+  bx = add(el('div', 'sig')); paint();
+  var gr = el('div', 'gr'); gr.hidden = true; var tg = add(el('button', 'go q', 'با شهود، از همهٔ کارت‌ها')); app.appendChild(gr);
+  tg.onclick = function () { gr.hidden = !gr.hidden; if (!gr.children.length) CARDS.forEach(function (c) { var b = el('button'); b.setAttribute('aria-label', c.fa); b.appendChild(img(c.id)); b.onclick = function () { s.sig = c.id; gr.hidden = true; MorvaStage.tap(0.3); paint(); bx.scrollIntoView({ block: 'center' }); }; gr.appendChild(b); }); };
+  ok = go('همین کارتِ من است', function () { s.ops = [{ t: 'sig', id: s.sig }]; shuffle1(); }); ok.disabled = s.sig == null;
+  go('بی‌نشانگر ادامه بده', function () { s.sig = null; s.ops = []; shuffle1(); }, true);
+}
+/* ── ۴. بُر و کوپ ── */
+function shuffle1() { app.textContent = ''; document.getElementById('back').hidden = true; MorvaStage.open(78, 'بُر بزن', function (o) { s.n = 78; s.ops = s.ops.concat(o); cut(function (c) { s.ops.push(c); if (s.sig == null) gather(c); else first(c); }); }); }
+function shuffle2() { app.textContent = ''; s.n = 77; s.ops = []; MorvaStage.open(77, 'دوباره، بی‌نشانگر', function (o) { s.ops = o; cut(function (c) { s.ops.push(c); gather(c); }); }); }
+function tableH() { return Math.min(330, Math.max(170, innerHeight - (innerHeight < 500 ? 118 : 250))); }
+function px(n) { return Math.max(4, n * Math.min(3, (tableH() - 52) / 78)); }
+function packs(sz) { var t = el('div', 'table'); t.style.height = tableH() + 'px'; t.p = sz.map(function (n, i) { var p = el('div', 'pk'); p.style.left = (2 + 25 * i) + '%'; p.style.height = px(n) + 'px'; t.appendChild(p); return p; }); return t; }
+function cut(done) {                                                        // چپ‌دست، از راست به چپ (ص ۲۷۹)
+  page('سه بار کوپ کن', 'با شست چپ. هر جای دسته را که لمس کنی، از همان‌جا بریده می‌شود و رویش به چپ می‌رود.');
+  var t = add(el('div', 'table')), cur = s.n, col = 3, at = [], pk = el('div', 'pk'), ln = el('div', 'ln'); t.style.height = tableH() + 'px'; pk.style.left = '77%'; pk.style.height = px(cur) + 'px'; t.appendChild(pk); ln.hidden = true; t.appendChild(ln);
+  var ms = add(el('p', 'mut', '')); ms.style.textAlign = 'center'; function left() { ms.textContent = FA(col) + ' کوپ مانده'; } left();
+  function above(e) { var r = pk.getBoundingClientRect(), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); return Math.max(col, Math.min(cur - 1, Math.round(cur * y))); }
+  function guide(e) { var r = pk.getBoundingClientRect(), q = t.getBoundingClientRect(); ln.hidden = false; ln.style.left = (col * 25 - 1) + '%'; ln.style.top = (r.top - q.top + r.height * above(e) / cur) + 'px'; }
+  t.onpointerdown = function (e) { if (col > 0) { t.setPointerCapture(e.pointerId); guide(e); } }; t.onpointermove = function (e) { if (!ln.hidden) guide(e); }; t.onpointercancel = function () { ln.hidden = true; };
+  t.onpointerup = function (e) { if (ln.hidden || col <= 0) return; ln.hidden = true; var a = above(e); at.unshift(a); pk.style.height = px(cur - a) + 'px'; MorvaStage.tap(0.7, -0.4);
+    var np = el('div', 'pk'); np.style.left = pk.style.left; np.style.height = px(a) + 'px'; np.style.bottom = (34 + px(cur - a)) + 'px'; t.appendChild(np); void np.offsetWidth; col--; np.style.left = (2 + 25 * col) + '%'; np.style.bottom = '34px'; pk = np; cur = a; left();
+    if (!col) { t.onpointerdown = t.onpointerup = t.onpointermove = null; ms.textContent = ''; setTimeout(function () { done({ t: 'cut', a: at[0], b: at[1], c: at[2] }); }, 650); } };
+}
+function sizes(c) { return [c.a, c.b - c.a, c.c - c.b, s.n - c.c]; }
+/* ── ۵. عمل نخست (ص ۲۴۵–۲۵۰، ۴۵۷) ── */
+function first(c) {
+  var ses = null, asked = false, t; page('نشانگر کجاست؟', 'چهار دسته، چهار میدانِ زندگی.');
+  t = add(packs(sizes(c))); var lb = PILE.map(function (k, i) { var l = el('div', 'pl', AREA[k][0]); l.style.left = (i * 25) + '%'; t.appendChild(l); return l; });
+  var b = go('نشانم بده', function () { asked = true; b.disabled = true; b.textContent = 'در دسته‌ها می‌گردد…'; show(); });
+  batch(s.ops.concat([{ t: 'first' }]), function (r) { ses = r; show(); });
+  function show() { if (!ses || !asked) return; var k = ses.ritual.first.area, i = PILE.indexOf(k), a = AREA[k]; s.area = k; t.p.forEach(function (p, j) { p.classList.add(j === i ? 'lit' : 'dim'); }); lb[i].classList.add('on'); MorvaStage.tap(1); b.remove();
+    app.querySelector('h1').textContent = a[0]; app.querySelector('p').textContent = CARDS[s.sig].fa + ' در این دسته بود: ' + a[2] + '. راهِ حل از ' + a[1] + ' می‌گذرد.';
+    add(el('p', '', s.topic && s.topic !== k ? 'پرسشت دربارهٔ «' + AREA[s.topic][0] + '» بود، اما نشانگر در «' + a[0] + '» افتاد. شاید گرهِ کار همین‌جاست. راضی هستی از این دریچه ادامه بدهیم؟' : s.topic ? 'با پرسشت می‌خواند. ادامه بدهیم؟' : 'فال از این دریچه خوانده می‌شود. راضی هستی ادامه بدهیم؟'));
+    go('ادامه بدهیم', shuffle2); go('نه، همین‌جا بس است', function () { page('فال همین‌جا بسته شد', 'کارتی کشیده نشد. هر وقت پرسش روشن‌تر شد برگرد.'); go('فال تازه', home); }, true); }
+}
+/* ── ۶. جمع‌کردن دسته‌ها (ص ۲۸۰) ── */
+function gather(c) {
+  page('دسته‌ها را بردار', 'به هر ترتیبی که دلت می‌گوید، یکی‌یکی لمس کن.'); var sz = sizes(c), t = add(packs(sz)), o = [];
+  t.p.forEach(function (p, i) { p.style.zIndex = 1; var hit = el('button'); hit.setAttribute('aria-label', 'دستهٔ ' + FA(i + 1) + ' از چپ'); hit.style.cssText = 'position:absolute;top:0;bottom:0;width:25%;left:' + i * 25 + '%;z-index:5'; t.appendChild(hit);
+    hit.onclick = function () { hit.remove(); o.push(i); MorvaStage.tap(0.5, i < 2 ? -0.5 : 0.5); p.classList.add('dim'); var h = 0; o.forEach(function (j, n) { if (n < o.length - 1) t.p[j].style.bottom = (parseFloat(t.p[j].style.bottom) + px(sz[i])) + 'px'; }); p.style.bottom = (tableH() - 30) + 'px'; p.style.opacity = 0;
+      if (o.length === 4) { s.ops.push({ t: 'gather', order: o }); setTimeout(pick, 500); } }; });
+}
+/* ── ۷. کشیدن: کمتر از پنج کارت از بادبزن، وگرنه از رو (ص ۲۸۰–۲۸۱) ── */
+function pick() {
+  var sp = SPREADS[s.spread], k = sp.k, fan = k < 5, got = 0, t, sl; page(fan ? 'کارتت را بیرون بکش' : 'از روی دسته بکش', fan ? 'انگشتت را روی بادبزن بلغزان و روی کارتی که صدایت می‌کند بردار.' : 'هر لمس، یک کارت.');
+  sl = el('div', 'slots'); sp.pos.forEach(function (p) { sl.appendChild(el('span', '', p)); });
+  function took(op) { s.ops.push(op); sl.children[got++].className = 'f'; MorvaStage.tap(0.8); if (got === k) { t.onpointerdown = t.onpointermove = t.onpointerup = t.onclick = null; app.querySelector('p').textContent = 'کارت‌ها رو می‌شوند…'; batch(s.ops, result); } }
+  if (fan) { t = add(el('div', 'table fan')); app.appendChild(sl); var cs = [], up = -1; for (var i = 0; i < s.n; i++) { var c = el('div', 'fc'); t.appendChild(c); cs.push(c); }
+    var W = Math.min(t.clientWidth, 520), A = Math.asin(Math.min(.95, (W / 2 - 34) / 330)); function ang(i) { return (cs.length < 2 ? 0 : (i / (cs.length - 1) * 2 - 1)) * A; } function lay() { cs.forEach(function (c, i) { c.style.transform = 'rotate(' + ang(i) + 'rad)' + (i === up ? ' translateY(-22px)' : ''); c.classList.toggle('up', i === up); }); }
+    function at(e) { var r = t.getBoundingClientRect(), y = 26 + 330 - (e.clientY - r.top), th = Math.atan2(e.clientX - r.left - r.width / 2, Math.max(60, y)); if (e.clientY < r.top - 30 || e.clientY > r.bottom + 30) return -1; return Math.max(0, Math.min(cs.length - 1, Math.round((th / A + 1) / 2 * (cs.length - 1)))); }
+    lay(); t.onpointerdown = function (e) { t.setPointerCapture(e.pointerId); up = at(e); lay(); }; t.onpointermove = function (e) { if (up < 0 && !e.buttons) return; var n = at(e); if (n !== up) { up = n; lay(); if (n >= 0) MorvaStage.tap(0.05); } }; t.onpointercancel = function () { up = -1; lay(); };
+    t.onpointerup = function (e) { var i = at(e); up = -1; if (i >= 0) { cs[i].remove(); cs.splice(i, 1); took({ t: 'pick', i: i }); } lay(); };
+  } else { t = add(packs([0, s.n, 0, 0])); t.p[0].remove(); t.p[2].remove(); t.p[3].remove(); t.p[1].style.left = '39%'; app.appendChild(sl); var b = el('button'); b.setAttribute('aria-label', 'کشیدن کارت رو'); b.style.cssText = 'position:absolute;inset:0;width:100%'; t.appendChild(b); t.onclick = function () { t.p[1].style.height = px(s.n - got - 1) + 'px'; took({ t: 'top' }); }; }
+}
+/* ── ۸. کارت‌ها ── */
+function result(ses) {
+  page('فالِ تو'); if (ses.ritual.first) { var a = AREA[ses.ritual.first.area], l = add(el('div', 'lens')); l.appendChild(el('b', '', 'دریچهٔ فال: ' + a[0])); l.appendChild(el('div', 'mut', 'همهٔ کارت‌ها را از این حوزه بخوان؛ راهِ حل از ' + a[1] + ' می‌گذرد.')); }
+  ses.draws.forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.en)); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
+    setTimeout(function () { f.classList.add('o'); r.classList.add('o'); MorvaStage.tap(0.6); }, 500 + 700 * i); });
+  go('فال تازه', home);
+}
+(function () { var x = document.createElement('script'); x.src = 'https://telegram.org/js/telegram-web-app.js'; x.async = true; x.onload = function () { try { MorvaStage.tgReady(); var T = Telegram.WebApp; T.ready(); T.expand(); T.isVersionAtLeast('7.7') && T.disableVerticalSwipes(); } catch (e) {} }; document.head.appendChild(x); })();
+window.__r = { get s() { return s; } }; home();
+})();
+</script>
+</body>
+</html>
