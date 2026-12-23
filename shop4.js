@@ -14,7 +14,7 @@
       s: 'هشت سکه کنار دوِ شمشیر نشسته است: کار را بلدی، ولی تصمیم را عقب می‌اندازی. شاید مسئله نداشتنِ توان نیست؛ نگفتنِ یک «نه» است. قدم کوچک: امشب بنویس اگر کسی ناراحت نمی‌شد، کدام را برمی‌داشتی.' },
     tarot: { t: 'فال تاروت', h: 'یک نگاه روشن، بی‌مقدمه', p: 'وقتی پرسشت کوتاه است و می‌خواهی زود زاویهٔ تازه‌ای ببینی.', b: [['یک تا چند کارت', 'چیدمان را خودت انتخاب می‌کنی.'], ['لحظه با توست', 'کارت همان وقتی می‌آید که تو لمس کنی.'], ['روایت مُروا', 'معنای هر کارت و یک پرسش برای فکر کردن.']] },
     hafez: { t: 'فال حافظ', h: 'نیت کن؛ حافظ بخواند', p: 'یک غزل برای نیتِ همین حالا.', b: [['غزل کامل', 'با صدای فریدون فرح‌اندوز.'], ['روایت مُروا', 'حال‌وهوای غزل و پیوندش با نیت تو.']] },
-    daily: { t: 'فال امروز', h: 'یک کارت برای امروز', p: 'کوتاه، پیش از آنکه روز شلوغ شود.', b: [['یک کارت، یک نگاه', 'تا فردا همین می‌ماند و هر چند بار خواستی می‌خوانی.']] }
+    daily: { t: 'تفسیر فال امروز', h: 'این کارت برای روزِ تو چه می‌گوید؟', p: 'کارت امروزت را دیدی؛ دیدنش همیشه رایگان است. اینجا معنایش باز می‌شود.', b: [['تفسیر کوتاه', 'معنای همین کارت برای امروز.'], ['یک پرسش و یک قدم', 'چیزی که تا شب همراهت بماند.']] }
   };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
   function css() { if (document.getElementById('shop-css')) return; var s = el('style'); s.id = 'shop-css'; s.textContent =
@@ -67,7 +67,7 @@
   function draw(item, ok, o) {
     var I = IT[item], d = sheet(o.back), free = V.left > 0 && !(item === 'main' && V.main_used), first = !V.phone || !V.agreed;
     seen(item); var alt = I.alt && V.ab === 'b';
-    d.appendChild(el('h2', '', alt ? I.alt[0] : I.h)); d.appendChild(el('p', '', item === 'daily' && V.teaser ? 'کارتِ امروزت مشخص است: ' + V.teaser + '. مانده که رویش را ببینی.' : alt ? I.alt[1] : I.p));
+    d.appendChild(el('h2', '', alt ? I.alt[0] : I.h)); d.appendChild(el('p', '', alt ? I.alt[1] : I.p));
     if (item === 'main' && V.last) d.appendChild(el('p', '', 'آخرین آیینت ' + (V.last.days ? FA(V.last.days) + ' روز پیش' : 'همین امروز') + ' بود: «' + V.last.q + '»'));
     var pay_ = !first && !free, u = el('ul'); I.b.forEach(function (x) { var l = el('li'); l.appendChild(el('b', '', x[0])); l.appendChild(el('span', '', x[1])); u.appendChild(l); }); if (!(pay_ && V.bought)) d.appendChild(u);
     if (I.s) { var de = el('details'); de.appendChild(el('summary', '', 'یک تکه تفسیر ببین (نمونه)')); de.appendChild(el('p', '', I.s)); d.appendChild(de); }
@@ -78,7 +78,7 @@
       var h = el('p'); h.appendChild(el('b', '', 'سه فالِ اولت هدیهٔ مُرواست. ')); h.appendChild(document.createTextNode('هر کدام را خواستی بردار؛ پیشنهاد من این است که حتماً یکی‌اش آیین تاروت باشد، چون کامل‌ترین فالِ اینجاست.')); d.appendChild(h);
       var lb = el('label', 'ck'), ch = el('input'); ch.type = 'checkbox'; ch.checked = V.agreed; lb.appendChild(ch); lb.appendChild(el('span', '', '۱۸ سالم تمام شده و شرایط را می‌پذیرم.')); d.appendChild(lb);
       var t = el('details'); t.appendChild(el('summary', '', 'شرایط و بهای فال‌ها')); [
-        'هدیه: سه فال برای هر شماره؛ آیین تاروت یک بار.', 'پس از هدیه‌ها: آیین تاروت ' + star(V.prices.main) + '، فال تاروت ' + star(V.prices.tarot) + '، حافظ ' + star(V.prices.hafez) + '، فال امروز ' + star(V.prices.daily) + '. اشتراک و برداشت خودکار نداریم.',
+        'هدیه: سه فال برای هر شماره؛ آیین تاروت یک بار.', 'پس از هدیه‌ها: آیین تاروت ' + star(V.prices.main) + '، فال تاروت ' + star(V.prices.tarot) + '، حافظ ' + star(V.prices.hafez) + '، تفسیر فال امروز ' + star(V.prices.daily) + '. خودِ کارت امروز رایگان است. اشتراک و برداشت خودکار نداریم.',
         'تا پیش از رو شدن نخستین کارت، انصراف آزاد است و ستاره‌ات برمی‌گردد.', 'مُروا برای سرگرمی و تأمل است؛ آینده را تضمین نمی‌کند و جای پزشک، وکیل یا مشاور مالی را نمی‌گیرد.',
         'پرسش و کارت‌هایت برای نوشتن تفسیر به Gemini گوگل فرستاده می‌شود. خودِ شماره‌ات را نگه نمی‌داریم؛ فقط اثری رمزشده، تا هدیه‌ها برای هر شماره یک بار باشد.'].forEach(function (x) { t.appendChild(el('p', 'm', x)); }); d.appendChild(t);
       var b = btn(c, 'g1', V.phone ? 'می‌پذیرم' : 'شماره‌ام را تأیید می‌کنم و هدیه‌ها را می‌گیرم', function () { join(item, ok, o); }, function () { return ch.checked; }); ch.onchange = function () { b.disabled = !ch.checked; }; return err();
@@ -90,9 +90,9 @@
     } else if (free) btn(c, 'g1', I.t + ' را با هدیه باز کن', function () { take(item, ok, o); });
     else {
       if (V.left > 0) d.appendChild(el('p', 'm', 'هدیه‌هایت برای فال تاروت، حافظ یا فال امروز است.'));
-      var pk = 0, bb = btn(c, 'g1', '', function () { buy(item, ok, o, pk); }); packs(d, item, function (i, x) { pk = i; bb.textContent = (x[0] > 1 ? FA(x[0]) + ' ' : '') + I.t + ' · ' + star(x[1]); }); stamps(d);
+      var pk = 0, bb = btn(c, 'g1', '', function () { buy(item, ok, o, pk); }); packs(d, item, function (i, x) { pk = i; bb.textContent = (x[0] > 1 ? FA(x[0]) + ' ' : '') + I.t + ' · ' + star(x[1]); }); priceNote(d, item); stamps(d);
       d.appendChild(el('p', 'm', 'یک بار پرداخت، بدون اشتراک. تا فالی از خریدت باز نشده، ستاره‌ات پس‌گرفتنی است.')).style.cssText = 'text-align:center;margin:0 0 4px';
-      if (item === 'main' && o.daily) btn(d, 'g3', 'امشب یک کارت کوچک بس است · ' + (V.left > 0 ? 'هدیه' : star(V.prices.daily)), function () { close(); o.daily(); });
+      if (item === 'main' && o.daily) btn(d, 'g3', 'امشب یک کارت کوچک بس است · رایگان', function () { close(); o.daily(); });
       else if (item !== 'main' && o.main) btn(d, 'g3', 'پرسشم بزرگ‌تر است؛ آیین تاروت را ببینم', function () { close(); o.main(); });
     }
     err();
@@ -129,14 +129,17 @@
   function after(host, item, x) {
     if (!V || !V.on) return; x = x || {}; api('view', null, function () {
       if (!host.isConnected) return; css(); var w = el('div', 'aft'), rows = 0; function sep() { if (rows++) w.appendChild(el('hr')); }
-      if (V.stamp) { sep(); stamps(w, true); }
+      if (V.stamp && V.phone && !x.quiet) { sep(); stamps(w, true); }
       if (item === 'main' && x.action && !V.fu) { sep(); w.appendChild(el('p', '', 'هفت روز دیگر بپرسم این قدم را برداشتی یا نه؟')); var f = el('button', 'w', 'آره، یادم بینداز'); f.onclick = function () { f.disabled = true; C.tap(); api('follow', null, function () { f.textContent = 'یادداشت شد؛ هفت روز دیگر می‌پرسم'; }, function (e) { f.disabled = false; C.toast(e.msg); }, { text: x.action, z: -new Date().getTimezoneOffset() }); }; w.appendChild(f); w.appendChild(el('p', 'm', 'فقط همین یک جمله تا آن روز نگه داشته می‌شود.')); }
-      if (!V.rem && !x.dark) { sep(); w.appendChild(el('p', '', item === 'daily' ? 'فردا کارتِ تازه‌ای داری. کِی صدایت کنم؟' : 'هر روز یک کارت کوچک هم داری. کِی صدایت کنم؟')); var rw = el('div', 'row'); [7, 8, 9, 21].forEach(function (h) { var b = el('button', '', h === 21 ? '۹ شب' : FA(h) + ' صبح'); b.onclick = function () { C.tap(); rw.querySelectorAll('button').forEach(function (z) { z.disabled = true; }); api('remind', null, function () { rw.textContent = 'باشد؛ هر روز همان ساعت. هر وقت خواستی از خانه خاموشش کن.'; }, function (e) { rw.querySelectorAll('button').forEach(function (z) { z.disabled = false; }); C.toast(e.msg); }, { h: h, z: -new Date().getTimezoneOffset() }); }; rw.appendChild(b); }); w.appendChild(rw); }
-      if (item !== 'main' && x.main && !x.dark) { sep(); w.appendChild(el('p', '', x.card ? '«' + x.card + '» امروز کوتاه حرف زد. اگر پرسشی پشتش هست، آیین تاروت همان را تا آخر باز می‌کند.' : 'اگر این جواب پرسش بزرگ‌تری را بیدار کرد، آیین تاروت همان را تا آخر باز می‌کند.')); var g = el('button', 'w', 'آیین تاروت · ' + price('main')); g.onclick = function () { C.tap(); x.main(); }; w.appendChild(g); }
-      if (V.phone) { sep(); var iv = el('button', 'w', 'یک فال حافظ به دوستت هدیه بده؛ یکی هم برای خودت'); iv.onclick = function () { invite(iv); }; w.appendChild(iv); }
-      host.appendChild(w); }, function () {});
+      if (!V.rem) { sep(); w.appendChild(el('p', '', item === 'daily' ? 'فردا کارتِ تازه‌ای داری. کِی صدایت کنم؟' : 'هر روز یک کارت کوچک هم داری. کِی صدایت کنم؟')); var rw = el('div', 'row'); [7, 8, 9, 21].forEach(function (h) { var b = el('button', '', h === 21 ? '۹ شب' : FA(h) + ' صبح'); b.onclick = function () { C.tap(); rw.querySelectorAll('button').forEach(function (z) { z.disabled = true; }); api('remind', null, function () { rw.textContent = 'باشد؛ هر روز همان ساعت. هر وقت خواستی از خانه خاموشش کن.'; }, function (e) { rw.querySelectorAll('button').forEach(function (z) { z.disabled = false; }); C.toast(e.msg); }, { h: h, z: -new Date().getTimezoneOffset() }); }; rw.appendChild(b); }); w.appendChild(rw); }
+      if (item !== 'main' && x.main && !x.dark && !x.quiet) { sep(); w.appendChild(el('p', '', x.card ? '«' + x.card + '» امروز کوتاه حرف زد. اگر پرسشی پشتش هست، آیین تاروت همان را تا آخر باز می‌کند.' : 'اگر این جواب پرسش بزرگ‌تری را بیدار کرد، آیین تاروت همان را تا آخر باز می‌کند.')); var g = el('button', 'w', 'آیین تاروت · ' + price('main')); g.onclick = function () { C.tap(); x.main(); }; w.appendChild(g); }
+      if (V.phone && !x.quiet) { sep(); var iv = el('button', 'w', 'یک فال حافظ به دوستت هدیه بده؛ یکی هم برای خودت'); iv.onclick = function () { invite(iv); }; w.appendChild(iv); }
+      if (rows) host.appendChild(w); }, function () {});
   }
-  function price(item) { if (!V || !V.on) return ''; if (item === 'any') return V.left > 0 ? 'هدیه' : 'از ' + star(Math.min(V.prices.tarot, V.prices.hafez)); if (V.open[item]) return 'باز'; if (item === 'daily' && V.today) return 'باز'; return V.left > 0 && !(item === 'main' && V.main_used) ? 'هدیه' : star(V.prices[item]); }
+  /** قیمت آغاز، بالا رفتنِ اعلام‌شده و قیمت نگه‌داشتهٔ خریدار قبلی؛ همه از وضع واقعی سرور. */
+  function day(t) { return new Date(t).toLocaleDateString('fa-IR', { day: 'numeric', month: 'long' }); }
+  function priceNote(p, item) { var x = V.price; if (!x) return; var t = x.keep ? 'قیمت قبلی‌ات تا ' + day(x.keep) + ' برای تو می‌ماند.' : x.next ? 'از ' + day(x.next.at) + ' این فال ' + star(x.next.prices[item]) + ' می‌شود.' : x.lv === 0 ? 'این قیمتِ آغازِ مُرواست.' : ''; if (t) p.appendChild(el('p', 'm', t)); }
+  function price(item) { if (!V || !V.on) return ''; if (item === 'card') return 'رایگان'; if (item === 'any') return V.left > 0 ? 'هدیه' : 'از ' + star(Math.min(V.prices.tarot, V.prices.hafez)); if (V.open[item]) return 'باز'; if (item === 'daily' && V.today) return 'باز'; return V.left > 0 && !(item === 'main' && V.main_used) ? 'هدیه' : star(V.prices[item]); }
   function tag(b, item) { css(); var o = b.querySelector('.pr'); if (o) o.remove(); var t = price(item); if (t) { var s = el('span', 'pr', t); s.setAttribute('dir', 'auto'); b.appendChild(s); } }
-  root.MorvaShop = { init: function (c) { C = c; }, load: function (f) { api('view', null, function () { f(); }, function () { f(); }); }, off: function () { V = { on: false }; }, gate: gate, bar: bar, tag: tag, after: after, teaser: function () { return V && V.on && !V.today ? V.teaser : ''; }, on: function () { return !!(V && V.on); }, isOpen: function () { return !!box; }, back: function () { if (box && !busy) box._back(); }, cancel: function (i, f) { if (V && V.on) api('cancel', i, f || function () {}, function () {}); } };
+  root.MorvaShop = { init: function (c) { C = c; }, load: function (f) { api('view', null, function () { f(); }, function () { f(); }); }, off: function () { V = { on: false }; }, gate: gate, bar: bar, tag: tag, price: price, after: after, teaser: function () { return V && V.on ? V.teaser : ''; }, on: function () { return !!(V && V.on); }, isOpen: function () { return !!box; }, back: function () { if (box && !busy) box._back(); }, cancel: function (i, f) { if (V && V.on) api('cancel', i, f || function () {}, function () {}); } };
 })(window);

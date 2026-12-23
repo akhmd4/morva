@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=2"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=3"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -356,6 +356,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <div id="daily-reading" class="reading"></div>
     <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button"><span class="bi">🔮</span>تفسیر فال امروز</button>
       <button id="b-daily-home" class="btn ghost" type="button"><span class="bi">⌂</span>خانه</button></div>
+    <div id="daily-after"></div>
   </section>
 
   <!-- تاریخچه -->
@@ -547,7 +548,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
   function openRitual() { hap('light'); location.href = 'ritual.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
   function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else { begin(); state.deck = i === 'hafez' ? 'hafez' : 'tarot'; refreshDeckSel(); } }
-  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'daily'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'آماده است: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'آماده است: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
   function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
   /* صاحب ربات: لرزش از کدام راه می‌رود؟ */
   $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'راه: ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · پل: ' + (HX.px ? 'هست' : 'نیست')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
@@ -872,10 +873,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function faDate(day) {
     try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z')); } catch (x) { return day; }
   }
-  function openDaily() { withPass('daily', openDailyNow); }
-  function openDailyNow() {
+  function openDaily() {
     hap('light'); show('s-daily', true);
-    $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
+    $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('daily-after').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
     call({ action: 'daily' }, function (r) {
       var v = r.daily, d = v.draws[0];
       txt($('daily-date'), faDate(v.day) + ' · کارت امروزِ تو تا فردا همین می‌ماند.');
@@ -887,8 +887,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         f.classList.add('open'); hap('ok'); setTimeout(function () { meta.style.visibility = ''; }, 500); txt($('daily-msg'), '');
         var box = $('daily-reading');
         if (r.reading) { renderReading(box, r.reading, v.draws); aft(box, d); return; }
-        var rb = $('b-daily-read'); rb.classList.remove('hidden');
-        rb.onclick = function () { hap('medium'); rb.classList.add('hidden'); readingSkeleton(box);
+        var rb = $('b-daily-read'), pr = MorvaShop.price('daily'), hx = document.createElement('div'); rb.classList.remove('hidden'); rb.lastChild.textContent = 'تفسیر فال امروز' + (pr && pr !== 'باز' ? ' · ' + pr : ''); $('daily-after').innerHTML = ''; $('daily-after').appendChild(hx); MorvaShop.after(hx, 'daily', { quiet: true });
+        rb.onclick = function () { hap('medium'); withPass('daily', readDaily); };
+        function readDaily() { rb.classList.add('hidden'); $('daily-after').innerHTML = ''; readingSkeleton(box);
           call({ action: 'daily_read' }, function (x) { renderReading(box, x.reading, v.draws); aft(box, d); }, function (x) { box.innerHTML = ''; rb.classList.remove('hidden'); txt($('daily-msg'), x.msg || 'تفسیر آماده نشد.'); }); };
       };
       f.style.cursor = 'pointer'; f.onclick = go; txt($('daily-msg'), 'برای دیدن کارت امروز، رویش بزن.');
