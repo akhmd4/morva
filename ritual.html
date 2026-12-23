@@ -27,6 +27,9 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
 .ch button small{display:block;color:var(--mut);font-size:12.5px}
 .ch button[aria-pressed=true]{background:linear-gradient(var(--gold3),var(--gold2));color:#1a1405;border-color:var(--gold2);font-weight:700}.ch button[aria-pressed=true] small{color:#4b3a10}
 .lb{font-weight:700;margin:0}
+.gs h2{font-size:14px;color:var(--mut);margin:18px 0 6px;font-weight:600}.gs button{display:block;width:100%;text-align:right;padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.6}.gs button b{display:block;font-weight:700}.gs button small{color:var(--mut);font-size:13.5px}.gs button:active{background:rgba(245,217,139,.12)}
+.gs .lost{border:1px solid var(--gold);border-radius:16px;background:rgba(212,175,55,.12)}
+.ps{list-style:none;margin:0 0 14px;padding:0}.ps li{padding:7px 0;border-bottom:1px solid rgba(226,190,104,.15);line-height:1.6}.ps b{color:var(--gold2)}
 .sig{display:flex;gap:16px;align-items:center;min-height:150px;margin:4px 0}
 .sig img,.gr img{border-radius:8px;border:1px solid var(--gold);background:#f3ead2;display:block}.sig img{width:86px;height:148px}
 .gr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:46vh;overflow:auto;margin-top:10px}.gr img{width:100%;aspect-ratio:.58}
@@ -66,7 +69,7 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><button type="button" id="back" hidden>برگشت</button></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="stage4.js"></script>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="stage4.js"></script>
 <script>
 (function () {
 'use strict';
@@ -77,14 +80,14 @@ var WHO = [['زن جوان', 10], ['مرد جوان', 11], ['زن پخته', 12]
 var TEMPER = [['خلاق و پرانرژی', 'عصا'], ['حساس و عاطفی', 'جام'], ['تیزاندیش و جنگاور', 'شمشیر'], ['کوشا و عملی', 'سکه']];
 var TRAIT = { 32: 'خلاق، پویا', 33: 'بی‌پروا، رقابت‌جو', 34: 'جذاب، خاکی', 35: 'پرشور، اقتدارگرا', 46: 'احساسی، خیال‌پرداز', 47: 'حساس، خوش‌برخورد', 48: 'پرورنده، مهربان', 49: 'دلسوز، دیپلمات', 60: 'جاه‌طلب، سنجیده', 61: 'سلطه‌جو، پرخاشگر', 62: 'چشمگیر، باهوش', 63: 'تحلیلگر، سختگیر', 74: 'کوشا، عملی', 75: 'روشمند، منطقی', 76: 'چاره‌جو، سربلند', 77: 'کارآفرین، قابل اعتماد' };
 var s, SRV = window.__MORVA_SERVER__ || null;
-function fresh() { s = { spread: 'three', reverse: false, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
+function fresh() { s = { goal: null, term: null, spread: null, reverse: false, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
 function rid() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join(''); }
 
 /* ── سرور: واقعی یا همین‌جا (پیش‌نمایش) با همان موتور و همان شکل پاسخ ── */
 var local = (function () {
   var rec, rb = function (n) { var a = new Uint32Array(1), l = 4294967296 - 4294967296 % n; do crypto.getRandomValues(a); while (a[0] >= l); return a[0] % n; };
   return function (q, ok, bad) { setTimeout(function () { try {
-    if (q.action === 'begin4') rec = { st: MV4.newRound(78, SPREADS[q.spread].k, q.reverse, null, rb), sp: SPREADS[q.spread], sig: null, fo: null, d: [], m: 0 };
+    if (q.action === 'begin4') rec = { st: MV4.newRound(78, SPREADS4[q.spread].k, q.reverse, null, rb), sp: SPREADS4[q.spread], sig: null, fo: null, d: [], m: 0 };
     else MV4.applyAll(rec.st, q.ops, rb).forEach(function (o, i) { var p = q.ops[i]; if (p.t === 'sig') rec.sig = p.id; else if (p.t === 'first') rec.fo = o.area; else if (p.t === 'pass') rec.m++; else if (p.t === 'pick' || p.t === 'top') rec.d.push(o); });
     ok({ ok: true, session: { id: 'demo', status: rec.st.phase === 'done' ? 'COMPLETE' : 'RUNNING', ritual: { moves: rec.m, first: rec.fo ? { area: rec.fo } : null },
       draws: rec.d.map(function (x, i) { var c = CARDS[x[0]]; return { draw_no: i + 1, position: rec.sp.pos[i], card_id: c.id, fa: c.fa, en: c.en, reversed: !!x[1], keywords: x[1] ? c.rev : c.up }; }) } });
@@ -95,7 +98,7 @@ function call(q, ok, bad) { (SRV || local)(q, ok, bad); }
 function send(q, ok) { var n = 0; err(''); (function go() { call(q, function (r) { err(''); ok(r); }, function (r) {
   if (/^(network|busy|server)$/.test(r.error) && n++ < 3) return void setTimeout(go, 700 * n);
   err(r.msg || 'خطا.'); if (/^(network|busy|server)$/.test(r.error)) { var b = el('button', 'go q', 'تلاش دوباره'); b.onclick = function () { n = 0; err(''); go(); }; document.getElementById('err').appendChild(b); } else { var h = el('button', 'go q', 'فال تازه'); h.onclick = home; document.getElementById('err').appendChild(h); } }); })(); }
-function begin() { var w = s.ready = { ok: false, cb: null }; send({ action: 'begin4', spread: s.spread, reverse: s.reverse, create_key: 'k' + rid() }, function (r) { if (s.ready !== w) return; s.ses = r.session; w.ok = true; if (w.cb) w.cb(); }); }
+function begin() { var w = s.ready = { ok: false, cb: null }; send({ action: 'begin4', goal: s.goal.id, term: s.term || undefined, spread: s.spread, reverse: s.reverse, create_key: 'k' + rid() }, function (r) { if (s.ready !== w) return; s.ses = r.session; w.ok = true; if (w.cb) w.cb(); }); }
 function batch(ops, ok) { var w = s.ready, me = s, q = { action: 'batch4', batch_id: 'b' + rid(), ops: ops }; function go() { q.session_id = me.ses.id; send(q, function (r) { if (s !== me) return; s.ses = r.session; ok(r.session); }); } if (w.ok) go(); else w.cb = go; }
 
 /* ── ابزار صفحه ── */
@@ -107,25 +110,31 @@ function go(x, f, q) { var b = add(el('button', 'go' + (q ? ' q' : ''), x)); b.o
 function chips(items, cur, f) { var w = add(el('div', 'ch')); items.forEach(function (it) { var b = el('button', '', it[1]); if (it[2]) b.appendChild(el('small', '', it[2])); b.setAttribute('aria-pressed', String(it[0] === cur)); b.onclick = function () { Array.prototype.forEach.call(w.children, function (c) { c.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); MorvaStage.tap(0.2); f(it[0]); }; w.appendChild(b); }); return w; }
 function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + '.webp'; i.alt = CARDS[id].fa; i.loading = 'lazy'; return i; }
 
-/* ── ۱. چیدمان ── */
-function home() { fresh(); err(''); spread(); }
-function spread() {
-  page('چه می‌پرسی؟', 'کوچک‌ترین چیدمانی را بردار که به پرسشت می‌خورد.');
-  var ab = add(el('p', 'mut'));
-  function about() { var x = SPREADS[s.spread]; ab.textContent = (x.about ? x.about + ' ' : '') + 'جایگاه‌ها: ' + x.pos.join('، '); }
-  chips(Object.keys(SPREADS).map(function (k) { return [k, SPREADS[k].fa, FA(SPREADS[k].k) + ' کارت']; }), s.spread, function (k) { s.spread = k; about(); }); app.appendChild(ab); about();
-  add(el('p', 'lb', 'کارت وارونه هم بیاید؟')); chips([[false, 'نه', 'همه راست'], [true, 'بله', 'هر کارت به بختِ خودش']], s.reverse, function (v) { s.reverse = v; });
-  go('ادامه', focus);
+/* ── ۱. هدف؛ چیدمان را مُروا برمی‌گزیند ── */
+function home() { fresh(); err(''); goals(); }
+function goals() {
+  page('برای چه آمده‌ای؟', 'هدفت را بگو؛ شیوهٔ چیدن کارت‌ها با مُروا.'); var w = add(el('div', 'gs')), last = '';
+  GOALS4.forEach(function (g) { if (g.group && g.group !== last) { last = g.group; w.appendChild(el('h2', '', last)); } var b = el('button', g.group ? '' : 'lost'); b.appendChild(el('b', '', g.fa)); b.appendChild(el('small', '', g.sub)); b.onclick = function () { MorvaStage.tap(0.3); s.goal = g; s.spread = g.plan[0]; s.topic = g.topic || null; s.term = g.terms ? g.terms[0] : null; plan(); }; w.appendChild(b); });
+}
+function plan() {
+  var g = s.goal, x = SPREADS4[s.spread], y = scrollY; page(g.fa, 'این فال می‌گوید: ' + x.about + '.', goals);
+  if (g.terms) { add(el('p', 'lb', 'برای چه مدتی؟')); chips(g.terms.map(function (t) { return [t, t]; }), s.term, function (t) { s.term = t; }); }
+  add(el('p', 'lb', FA(x.k) + (x.k === 1 ? ' کارت، یک پرسش' : ' کارت، هر کدام به یک پرسش جواب می‌دهد')));
+  var u = add(el('ul', 'ps')); x.pos.forEach(function (p, i) { if (s.spread === 'w_six' && i) return; var li = el('li'); li.appendChild(el('b', '', s.spread === 'w_six' ? 'شش گره' : p)); li.appendChild(document.createTextNode(' · ' + x.mean[i])); u.appendChild(li); });
+  g.plan.forEach(function (k) { if (k === s.spread) return; var o = SPREADS4[k]; go((o.k < x.k ? 'کوتاه‌تر: ' : 'کامل‌تر: ') + FA(o.k) + ' کارت', function () { s.spread = k; plan(); }, true); });
+  add(el('p', 'lb', 'کارت وارونه هم بیاید؟')).style.marginTop = '18px'; chips([[false, 'نه', 'همه راست'], [true, 'بله', 'هر کارت به بختِ خودش']], s.reverse, function (v) { s.reverse = v; });
+  go('ادامه', focus); add(el('p', 'mut', 'چیدمان «' + x.fa + '»، Holistic Tarot، ص ' + x.src)).style.margin = '14px 0 0';
 }
 /* ── ۲. مکث (ص ۲۷۷–۲۷۸) ── */
 function focus() {
-  if (!s.ready || s.key !== s.spread + s.reverse) { s.key = s.spread + s.reverse; begin(); }    // دسته در پس‌زمینه آماده می‌شود
-  page('یک لحظه مکث کن', 'پرسشت را در دل نگه دار. پاسخی را نخواه و از پاسخی نترس.', spread);
-  add(el('p', 'lb', 'پرسش دربارهٔ چیست؟ (اختیاری)'));
-  chips(Object.keys(AREA).map(function (k) { return [k, AREA[k][0]]; }).concat([[null, 'در دلم می‌ماند']]), s.topic, function (v) { s.topic = v; });
+  if (!s.ready || s.key !== [s.goal.id, s.term, s.spread, s.reverse].join()) { s.key = [s.goal.id, s.term, s.spread, s.reverse].join(); begin(); }    // دسته در پس‌زمینه آماده می‌شود
+  page('یک لحظه مکث کن', 'پرسشت را در دل نگه دار. پاسخی را نخواه و از پاسخی نترس.', plan);
+  if (s.goal.id !== 'lost' && s.goal.id !== 'love' && sig4() !== 'no') { add(el('p', 'lb', 'پرسش دربارهٔ چیست؟ (اختیاری)'));
+  chips(Object.keys(AREA).map(function (k) { return [k, AREA[k][0]]; }).concat([[null, 'در دلم می‌ماند']]), s.topic, function (v) { s.topic = v; }); }
   add(el('p', 'mut', 'اگر همین پرسش را پیش‌تر پرسیده‌ای، اول کاری را که گفته شد انجام بده. پرسشِ پیگیری آزاد است.'));
-  go('آماده‌ام', signifier);
+  go('آماده‌ام', function () { if (sig4() === 'no') { s.sig = null; s.ops = []; shuffle1(); } else signifier(); });
 }
+function sig4() { return SPREADS4[s.spread].sig; }
 /* ── ۳. نشانگر (ص ۲۳۶–۲۴۲) ── */
 function signifier() {
   page('کارتِ «من»', 'یک کارت به نشانهٔ خودت برگزین. در دسته گم می‌شود و بعد جایش موضوع اصلی را نشان می‌دهد.', focus);
@@ -138,7 +147,7 @@ function signifier() {
   var gr = el('div', 'gr'); gr.hidden = true; var tg = add(el('button', 'go q', 'با شهود، از همهٔ کارت‌ها')); app.appendChild(gr);
   tg.onclick = function () { gr.hidden = !gr.hidden; if (!gr.children.length) CARDS.forEach(function (c) { var b = el('button'); b.setAttribute('aria-label', c.fa); b.appendChild(img(c.id)); b.onclick = function () { s.sig = c.id; gr.hidden = true; MorvaStage.tap(0.3); paint(); bx.scrollIntoView({ block: 'center' }); }; gr.appendChild(b); }); };
   ok = go('همین کارتِ من است', function () { s.ops = [{ t: 'sig', id: s.sig }]; shuffle1(); }); ok.disabled = s.sig == null;
-  go('بی‌نشانگر ادامه بده', function () { s.sig = null; s.ops = []; shuffle1(); }, true);
+  if (!s.goal.must) go('بی‌نشانگر ادامه بده', function () { s.sig = null; s.ops = []; shuffle1(); }, true);
 }
 /* ── ۴. بُر و کوپ ── */
 function shuffle1() { app.textContent = ''; document.getElementById('back').hidden = true; MorvaStage.open(78, 'بُر بزن', function (o) { s.n = 78; s.ops = s.ops.concat(o); cut(function (c) { s.ops.push(c); if (s.sig == null) gather(c); else first(c); }); }); }
@@ -178,7 +187,7 @@ function gather(c) {
 }
 /* ── ۷. کشیدن: کمتر از پنج کارت از بادبزن، وگرنه از رو (ص ۲۸۰–۲۸۱) ── */
 function pick() {
-  var sp = SPREADS[s.spread], k = sp.k, fan = k < 5, got = 0, t, sl; page(fan ? 'کارتت را بیرون بکش' : 'از روی دسته بکش', fan ? 'انگشتت را روی بادبزن بلغزان و روی کارتی که صدایت می‌کند بردار.' : 'هر لمس، یک کارت.');
+  var sp = SPREADS4[s.spread], k = sp.k, fan = k < 5, got = 0, t, sl; page(fan ? 'کارتت را بیرون بکش' : 'از روی دسته بکش', fan ? 'انگشتت را روی بادبزن بلغزان و روی کارتی که صدایت می‌کند بردار.' : 'هر لمس، یک کارت.');
   sl = el('div', 'slots'); sp.pos.forEach(function (p) { sl.appendChild(el('span', '', p)); });
   function took(op) { s.ops.push(op); sl.children[got++].className = 'f'; MorvaStage.tap(0.8); if (got === k) { t.onpointerdown = t.onpointermove = t.onpointerup = t.onclick = null; app.querySelector('p').textContent = 'کارت‌ها رو می‌شوند…'; batch(s.ops, result); } }
   if (fan) { t = add(el('div', 'table fan')); app.appendChild(sl); var cs = [], up = -1; for (var i = 0; i < s.n; i++) { var c = el('div', 'fc'); t.appendChild(c); cs.push(c); }
@@ -190,8 +199,9 @@ function pick() {
 }
 /* ── ۸. کارت‌ها ── */
 function result(ses) {
-  page('فالِ تو'); if (ses.ritual.first) { var a = AREA[ses.ritual.first.area], l = add(el('div', 'lens')); l.appendChild(el('b', '', 'دریچهٔ فال: ' + a[0])); l.appendChild(el('div', 'mut', 'همهٔ کارت‌ها را از این حوزه بخوان؛ راهِ حل از ' + a[1] + ' می‌گذرد.')); }
-  ses.draws.forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.en)); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
+  var sp = SPREADS4[s.spread], od = (sp.read || sp.pos.map(function (_, i) { return i + 1; })); page('فالِ تو', s.goal.fa + (s.term ? ' · ' + s.term : '') + ': ' + sp.about + '.'); if (ses.ritual.first) { var a = AREA[ses.ritual.first.area], l = add(el('div', 'lens')); l.appendChild(el('b', '', 'دریچهٔ فال: ' + a[0])); l.appendChild(el('div', 'mut', 'همهٔ کارت‌ها را از این حوزه بخوان؛ راهِ حل از ' + a[1] + ' می‌گذرد.')); }
+  add(el('p', 'mut', 'شیوهٔ خواندن: ' + sp.flow));
+  od.map(function (n) { return ses.draws[n - 1]; }).forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('div', 'mut', sp.mean[d.draw_no - 1])); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.en)); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
     setTimeout(function () { f.classList.add('o'); r.classList.add('o'); MorvaStage.tap(0.6); }, 500 + 700 * i); });
   go('فال تازه', home);
 }
