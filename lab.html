@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>مُروا · آزمایش حسگر</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0b1230;--card:#131c44;--ink:#eef0ff;--mut:#9aa3d0;--gold:#e7c36a;--ok:#5fd39a;--no:#f08a8a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overscroll-behavior:none}
+body{padding:14px 14px 60px;-webkit-user-select:none;user-select:none}
+h1{font-size:20px;margin:4px 0 2px;color:var(--gold)} h2{font-size:17px;margin:0 0 6px;color:var(--gold)}
+p{margin:4px 0;color:var(--mut);font-size:14px}
+.box{background:var(--card);border-radius:14px;padding:12px;margin:12px 0}
+button{font:inherit;color:#1a1400;background:var(--gold);border:0;border-radius:10px;padding:10px 12px;margin:4px 2px;min-height:44px}
+button.g{background:#26306a;color:var(--ink)} button.y{background:var(--ok)} button.n{background:var(--no)}
+.pads{display:flex;gap:10px;direction:ltr;touch-action:none}
+.pad{flex:1;height:170px;border-radius:16px;background:#1b2660;border:2px dashed #3a4790;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;font-size:13px;color:var(--mut);position:relative;overflow:hidden}
+.pad b{font-size:15px;color:var(--ink)} .pad.on{border-color:var(--gold);background:#24317a}
+.bar{position:absolute;bottom:0;left:0;right:0;height:0;background:rgba(231,195,106,.35)}
+#stage{font-size:22px;color:var(--gold);text-align:center;min-height:38px;font-weight:700}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:11px;background:#0a0f28;border-radius:10px;padding:8px;color:#cfd5ff;max-height:180px;overflow:auto;-webkit-user-select:text;user-select:text}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px} .q{font-size:14px;color:var(--ink);margin-inline-end:6px}
+.v{font-size:13px;color:var(--ink)} .ok{color:var(--ok)} .no{color:var(--no)}
+</style>
+</head>
+<body>
+<h1>مُروا · آزمایش حسگر</h1>
+<p>این صفحه فقط می‌سنجد گوشی تو چه چیزهایی را حس می‌کند. چیزی جایی فرستاده نمی‌شود. آخر کار «کپی نتیجه» را بزن و در گفت‌وگو بچسبان.</p>
+
+<div class="box"><h2>۱. دو شست</h2>
+<p>«شروع» را بزن، بعد هر دو شست را روی دو خانه بگذار و همان کاری را بکن که بالا نوشته می‌شود: اول آرام، بعد محکم، بعد مالش.</p>
+<div id="stage">آماده</div>
+<div class="pads"><div class="pad" id="padL"><b>شست چپ</b><span id="rL">—</span><div class="bar" id="bL"></div></div><div class="pad" id="padR"><b>شست راست</b><span id="rR">—</span><div class="bar" id="bR"></div></div></div>
+<div class="row"><button id="go">شروع (۹ ثانیه)</button><span class="v" id="touchV"></span></div></div>
+
+<div class="box"><h2>۲. لرزش</h2>
+<p>هر دکمه را بزن و بگو حس کردی یا نه.</p>
+<div id="hap"></div></div>
+
+<div class="box"><h2>۳. صدا از چپ و راست</h2>
+<p>صدای گوشی را باز کن. اول از چپ، بعد از راست یک ضربه می‌آید.</p>
+<div class="row"><button id="snd">پخش</button><span class="q">دو سمت جدا شنیده شد؟</span><button class="y" data-a="stereo:1">بله</button><button class="n" data-a="stereo:0">نه</button></div></div>
+
+<div class="box"><h2>۴. خواباندن گوشی</h2>
+<p>گوشی را افقی کن و دوباره عمودی. اگر صفحه چرخید، این‌جا نوشته می‌شود.</p>
+<div class="v" id="ori">—</div>
+<div class="row"><button class="g" id="mot">اجازهٔ حسگر حرکت</button><button class="g" id="tgfs">تمام‌صفحه و قفل (فقط در تلگرام)</button></div></div>
+
+<div class="box"><h2>۵. نتیجه</h2>
+<div class="row"><button id="copy">کپی نتیجه</button><span class="v" id="copied"></span></div>
+<pre id="out">{}</pre></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?Telegram.WebApp:null;
+var R={v:1,ua:navigator.userAgent,tg:TG?{ver:TG.version,plat:TG.platform}:null,scr:[screen.width,screen.height,window.devicePixelRatio],touch:{},hap:{},stereo:null,ori:{},motion:null};
+try{if(TG){TG.ready();TG.expand();if(TG.disableVerticalSwipes)TG.disableVerticalSwipes();}}catch(e){}
+function show(){$('out').textContent=JSON.stringify(R);}
+function med(a){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y});return a[Math.floor(a.length/2)];}
+function uniq(a){var s={};a.forEach(function(x){s[x]=1});return Object.keys(s).length;}
+function r3(x){return x==null?null:Math.round(x*1000)/1000;}
+
+/* ── ۱. دو شست: فشار، سطح تماس، مالش ── */
+var phase=null,S={};           // S[pad][phase][signal]=[]
+var pads={L:$('padL'),R:$('padR')},last={};
+function rec(pad,sig,val){if(!phase||val==null||isNaN(val))return;((S[pad]=S[pad]||{})[phase]=S[pad][phase]||{})[sig]=S[pad][phase][sig]||[];S[pad][phase][sig].push(val);}
+['L','R'].forEach(function(k){
+  var el=pads[k];
+  function pe(e){e.preventDefault();
+    if(e.type==='pointerdown'){el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(x){}}
+    if(e.type==='pointerup'||e.type==='pointercancel'){el.classList.remove('on');delete last[k];$('b'+k).style.height='0';return;}
+    rec(k,'p',e.pressure);rec(k,'w',e.width);rec(k,'h',e.height);
+    var t=performance.now(),l=last[k];if(l){var dt=t-l.t;if(dt>0)rec(k,'spd',Math.hypot(e.clientX-l.x,e.clientY-l.y)/dt*1000);}last[k]={x:e.clientX,y:e.clientY,t:t};
+    $('r'+k).textContent='p='+r3(e.pressure)+'  w='+r3(e.width)+'  h='+r3(e.height);
+    $('b'+k).style.height=Math.min(100,Math.max(e.pressure*100,(e.width+e.height)/1.2))+'%';}
+  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(t){el.addEventListener(t,pe,{passive:false})});
+  function te(e){e.preventDefault();for(var i=0;i<e.targetTouches.length;i++){var T=e.targetTouches[i];rec(k,'f',T.force);rec(k,'rx',T.radiusX);rec(k,'ry',T.radiusY);}}
+  ['touchstart','touchmove'].forEach(function(t){el.addEventListener(t,te,{passive:false})});
+});
+function sep(a,b){if(!a||!b||a.length<5||b.length<5)return null;var ma=med(a),mb=med(b),da=med(a.map(function(x){return Math.abs(x-ma)})),db=med(b.map(function(x){return Math.abs(x-mb)}));return (mb-ma)/(da+db+1e-6);}
+function analyse(){var out={};['L','R'].forEach(function(k){var o={},s=S[k]||{};['p','f','w','h','rx','ry','spd'].forEach(function(g){var a=(s.soft||{})[g],b=(s.firm||{})[g],c=(s.rub||{})[g];
+  o[g]={n:(a?a.length:0)+(b?b.length:0),soft:r3(med(a||[])),firm:r3(med(b||[])),rub:r3(med(c||[])),lv:uniq((a||[]).concat(b||[]).map(function(x){return Math.round(x*100)})),sep:r3(sep(a,b))};});out[k]=o;});
+  R.touch=out;var best=[];['p','f','w','h','rx','ry'].forEach(function(g){var s1=out.L[g].sep,s2=out.R[g].sep;if(s1!=null&&s2!=null&&Math.min(s1,s2)>1.5&&Math.min(out.L[g].lv,out.R[g].lv)>=4)best.push(g);});
+  R.touch.usable=best;$('touchV').innerHTML=best.length?'<span class="ok">نشانهٔ قابل‌استفاده: '+best.join('، ')+'</span>':'<span class="no">فشار یا سطح تماسِ قابل‌اعتماد دیده نشد؛ مالش به کار می‌رود.</span>';show();}
+$('go').onclick=function(){S={};var steps=[['soft','آرام لمس کن'],['firm','حالا محکم فشار بده'],['rub','حالا شست‌ها را بمال']],i=0;
+  (function next(){if(i>=steps.length){phase=null;$('stage').textContent='تمام شد';analyse();return;}phase=steps[i][0];var left=3;$('stage').textContent=steps[i][1]+' · '+left;
+    var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);i++;next();}else $('stage').textContent=steps[i][1]+' · '+left;},1000);})();};
+
+/* ── ۲. لرزش ── */
+var sw=null;function iosTick(){if(!sw){var l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;opacity:0';var c=document.createElement('input');c.type='checkbox';c.setAttribute('switch','');l.appendChild(c);document.body.appendChild(l);sw=l;}sw.click();}
+function burst(fn,hz,ms){var n=0,iv=setInterval(function(){try{fn()}catch(e){}n++;if(n*1000/hz>=ms)clearInterval(iv);},1000/hz);}
+var H=[
+ ['tg1','تلگرام: یک ضربهٔ سبک، یک سنگین',TG&&TG.HapticFeedback,function(){TG.HapticFeedback.impactOccurred('light');setTimeout(function(){TG.HapticFeedback.impactOccurred('heavy')},500);}],
+ ['tgSoft','تلگرام: رگبار آرام (۸ بار در ثانیه، نرم)',TG&&TG.HapticFeedback,function(){burst(function(){TG.HapticFeedback.impactOccurred('soft')},8,2000);}],
+ ['tgHard','تلگرام: رگبار تند (۲۰ بار در ثانیه، سنگین)',TG&&TG.HapticFeedback,function(){burst(function(){TG.HapticFeedback.impactOccurred('heavy')},20,2000);}],
+ ['vib1','مرورگر: یک لرزش',!!navigator.vibrate,function(){navigator.vibrate(60);}],
+ ['vibWeak','مرورگر: رگبار ضعیف',!!navigator.vibrate,function(){var p=[];for(var i=0;i<40;i++)p.push(8,42);navigator.vibrate(p);}],
+ ['vibStrong','مرورگر: رگبار قوی',!!navigator.vibrate,function(){var p=[];for(var i=0;i<40;i++)p.push(35,15);navigator.vibrate(p);}],
+ ['ios1','آیفون: یک تق',true,function(){iosTick();}],
+ ['iosBurst','آیفون: رگبار (۱۰ بار در ثانیه)',true,function(){burst(iosTick,10,2000);}]
+];
+H.forEach(function(h){var d=document.createElement('div');d.className='row';
+  if(!h[2]){R.hap[h[0]]='na';d.innerHTML='<span class="v no">'+h[1]+': در این‌جا در دسترس نیست</span>';$('hap').appendChild(d);return;}
+  var b=document.createElement('button');b.className='g';b.textContent=h[1];b.onclick=function(){try{h[3]()}catch(e){R.hap[h[0]]='err';show();}};
+  var y=document.createElement('button');y.className='y';y.textContent='حس کردم';var n=document.createElement('button');n.className='n';n.textContent='نه';var s=document.createElement('span');s.className='v';
+  y.onclick=function(){R.hap[h[0]]=1;s.textContent='✓';show();};n.onclick=function(){R.hap[h[0]]=0;s.textContent='✗';show();};
+  d.appendChild(b);d.appendChild(y);d.appendChild(n);d.appendChild(s);$('hap').appendChild(d);});
+
+/* ── ۳. صدا ── */
+var AC=null;function thump(pan,at){var o=AC.createOscillator(),g=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():null;o.type='sine';o.frequency.setValueAtTime(140,at);o.frequency.exponentialRampToValueAtTime(50,at+.09);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.9,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+.14);o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(AC.destination);}else g.connect(AC.destination);o.start(at);o.stop(at+.16);}
+$('snd').onclick=function(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();var t=AC.currentTime+.05;thump(-1,t);thump(-1,t+.25);thump(1,t+.9);thump(1,t+1.15);R.audio=1;}catch(e){R.audio='err';}show();};
+document.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a){var kv=a.split(':');R[kv[0]]=+kv[1];show();}});
+
+/* ── ۴. جهت ── */
+var seen={};function ori(){var t=(screen.orientation&&screen.orientation.type)||String(window.orientation);var land=innerWidth>innerHeight;seen[land?'land':'port']=1;R.ori={type:t,rotates:!!(seen.land&&seen.port),w:innerWidth,h:innerHeight,tgLock:R.ori.tgLock,tgFs:R.ori.tgFs};
+  $('ori').innerHTML='اکنون: '+(land?'افقی':'عمودی')+' · '+(R.ori.rotates?'<span class="ok">صفحه با گوشی می‌چرخد</span>':'هنوز چرخشی دیده نشده');show();}
+addEventListener('resize',ori);addEventListener('orientationchange',ori);ori();
+$('mot').onclick=function(){function on(){var got=false;addEventListener('deviceorientation',function(e){if(!got&&e.beta!=null){got=true;R.motion=1;show();}});setTimeout(function(){if(!got){R.motion=0;show();}},1500);}
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')on();else{R.motion='denied';show();}}).catch(function(){R.motion='err';show();});else on();}catch(e){R.motion='err';show();}};
+$('tgfs').onclick=function(){if(!TG){R.ori.tgFs='na';R.ori.tgLock='na';show();return;}try{TG.requestFullscreen&&TG.requestFullscreen();R.ori.tgFs=TG.requestFullscreen?1:0;}catch(e){R.ori.tgFs='err';}try{TG.lockOrientation&&TG.lockOrientation();R.ori.tgLock=TG.lockOrientation?1:0;}catch(e){R.ori.tgLock='err';}show();};
+
+/* ── ۵. کپی ── */
+$('copy').onclick=function(){var s='MORVA-LAB '+JSON.stringify(R);function done(ok){$('copied').textContent=ok?'کپی شد ✓':'متن پایین را دستی انتخاب و کپی کن';}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){done(true)},function(){done(false)});else done(false);};
+show();
+})();
+</script>
+</body>
+</html>
