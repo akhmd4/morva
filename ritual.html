@@ -39,6 +39,9 @@ textarea:focus{outline:2px solid var(--gold2)}textarea::placeholder{color:#8792b
 .tw{position:relative}.tw textarea{padding-bottom:64px;min-height:170px;display:block}
 .mic{position:absolute;left:10px;bottom:10px;min-height:46px;padding:4px 16px;border-radius:23px;border:1px solid var(--gold);color:var(--gold2);background:rgba(16,30,78,.95);display:flex;align-items:center;gap:8px;overflow:hidden}
 .mic i{position:absolute;inset:0;background:rgba(212,175,55,.45);transform-origin:right;transform:scaleX(0);transition:transform .1s}.mic svg,.mic span{position:relative}.mic.on{border-color:#ff9d9d;color:#fff}.mic:disabled{opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.orb.sm.ask{width:min(88vw,360px);margin:0 auto -18px}
+.tw.bare textarea{display:none}.tw.bare .mic{position:relative;left:auto;bottom:auto;margin:0 auto;min-height:64px;padding:8px 30px;border-radius:32px;font-size:18px}
+@media (max-height:760px){.orb.sm.ask{width:min(62vw,240px)}}
 .ln2{display:block;margin:14px auto 0;min-height:44px;padding:6px 12px;color:var(--mut);text-decoration:underline;font-size:14.5px}
 .pt{margin:0 0 8px;padding:0;list-style:none}.pt li{padding:9px 0;border-bottom:1px solid var(--line)}
 .mini{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.mini img{width:44px;height:75px;border-radius:5px;border:1px solid var(--gold);background:#f3ead2;flex:none}.mini img.v{transform:rotate(180deg)}.mini div{line-height:1.6}
@@ -83,7 +86,7 @@ details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;c
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="vo" aria-label="صدای راهنما"></button><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js"></script><script src="lines4.js?v=2"></script><script src="orb4.js?v=3"></script><script src="stage4.js"></script>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js"></script><script src="lines4.js?v=2"></script><script src="orb4.js?v=4"></script><script src="stage4.js"></script>
 <script>
 (function () {
 'use strict';
@@ -136,7 +139,7 @@ function scene(skip) { closeScene(); var e = el('div', 'scene'); MorvaOrb.mount(
 function closeScene() { if (!sc) return; sc.live = false; MorvaGuide.hush(); MorvaGuide.caption(null); MorvaGuide.bed(false); sc.e.remove(); sc = null; document.documentElement.classList.remove('locked'); }
 function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
 /** یک شمارش: نور، صدای نفس و تپش با هم؛ با چشم بسته هم می‌شود دنبالش کرد. */
-function count(me, n, from, to, buzz, vol) { var U = 760, i = 0; MorvaGuide.air(vol, to > from ? 900 : 380, n * U / 1000); return new Promise(function (ok) { (function step() { if (!me.live) return ok(false); if (i === n) return ok(true); i++; MorvaOrb.breath(from + (to - from) * i / n); me.n.textContent = FA(i); var p = buzz(i, n); if (p) MorvaStage.pulse(p); setTimeout(step, U); })(); }); }
+function count(me, n, from, to, buzz, vol) { var U = 760, i = 0; MorvaGuide.air(vol, to > from ? 900 : 380, n * U / 1000); return new Promise(function (ok) { (function step() { if (!me.live) return ok(false); if (i === n) return ok(true); i++; MorvaOrb.breath(from + (to - from) * i / n); me.n.textContent = MorvaGuide.voice() === 'off' ? FA(i) : ''; var p = buzz(i, n); if (p) MorvaStage.pulse(p); setTimeout(step, U); })(); }); }
 async function breathe(me, talk) {
   if (talk) await MorvaGuide.say('in'); if (!me.live) return;
   await count(me, 6, 0.3, 0.92, function (i) { return 0.08 + 0.1 * i; }, 0.16); if (!me.live) return;
@@ -150,31 +153,34 @@ async function prelude(first) {
   function finish() { if (sc !== me) return; closeScene(); met = true; try { localStorage.setItem('morva_met', '1'); } catch (e) {} ask(); }
   async function line(k, gap) { if (!me.live) return; await G.say(k); if (me.live) await sleep(gap || 700); }
   if (first) { await line('hello', 500); await line('sit', 2200); await line('trust', 900); } else await line('back', 500);
-  if (me.live) await breathe(me, true); MorvaOrb.warm(0.55); if (first && me.live) await breathe(me, false);
+  if (me.live) await breathe(me, true); MorvaOrb.warm(0.55); if (me.live) { await sleep(900); if (me.live) await breathe(me, true); }
   if (first) await line('ground', 1800); MorvaOrb.warm(0.85); await line('open', 900); finish();
 }
 function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { opened = true; MorvaGuide.unlock(); prelude(!met); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
 function home(keep) { if (keep !== true) { fresh(); err(''); return opened ? prelude(false) : gate(); } ask(true); }
 function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
-  page('چی توی دلته؟', 'همون‌طور که به یه دوست می‌گی، توی یه جمله بگو یا بنویس.'); var h0 = app.firstChild, ob = MorvaOrb.mount(app, 'sm'); app.insertBefore(ob, h0); MorvaOrb.breath(0.4); MorvaOrb.warm(0.9); MorvaOrb.level(MorvaGuide.level); if (!keep) { MorvaGuide.say('ask').then(function (d) { if (d) MorvaStage.pulse(0.6); }); }
-  var tw = add(el('div', 'tw')), a = el('textarea'); tw.appendChild(a); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
-  var mic = micBtn(tw, a);
-  var b = go('بپرس', function () { mic.end(); a.blur(); s.text = a.value; read(route4_(a.value)); }); b.disabled = !t.trim(); a.oninput = function () { b.disabled = mic.busy() || !a.value.trim(); };
-  go('در دلم می‌ماند', function () { mic.end(); s.text = ''; read(route4_('')); }, true);
-  add(el('p', 'mut', 'نوشته‌ات از این گوشی بیرون نمی‌رود. اگر حرف بزنی، صدایت فقط برای نوشته‌شدن به سرویس گفتار (گوگل یا اپل) می‌رود و مُروا نگهش نمی‌دارد.')).style.cssText = 'text-align:center;margin-top:16px';
+  page('چی توی دلته؟'); var h0 = app.firstChild, ob = MorvaOrb.mount(app, 'sm ask'); app.insertBefore(ob, h0); if (MorvaGuide.voice() !== 'off') h0.className = 'sr'; MorvaOrb.breath(0.4); MorvaOrb.warm(0.9); MorvaOrb.level(MorvaGuide.level); if (!keep) { MorvaGuide.say('ask').then(function (d) { if (d) MorvaStage.pulse(0.6); }); }
+  var tw = add(el('div', 'tw' + (t ? '' : ' bare'))), a = el('textarea'); tw.appendChild(a); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
+  var mic = micBtn(tw, a), wr = null, b = go('بپرس', function () { mic.end(); a.blur(); s.text = a.value; read(route4_(a.value)); });
+  function open() { tw.classList.remove('bare'); b.hidden = false; if (wr) wr.hidden = true; }
+  mic.onOpen(open);
+  b.disabled = !t.trim(); b.hidden = !t; a.oninput = function () { b.disabled = mic.busy() || !a.value.trim(); };
+  if (!t) { wr = go('می‌نویسم', function () { open(); a.focus(); }, true); }
+  link('در دلم می‌ماند', function () { mic.end(); s.text = ''; read(route4_('')); });
+  add(el('p', 'mut', 'اگر حرف بزنی، صدایت فقط برای نوشته‌شدن به سرویس گفتار می‌رود و نگه داشته نمی‌شود.')).style.cssText = 'text-align:center;margin-top:14px;font-size:12px;opacity:.7';
 }
 /** دکمهٔ دیکته: متن در همان کادر می‌آید و پیش از پرسیدن قابل ویرایش است. */
 function micBtn(tw, a) {
-  var heard = 0, m = el('button', 'mic'), lv = el('i'), lb = el('span'), run = null, wait = false, base = '';
+  var heard = 0, opened_ = function () {}, m = el('button', 'mic'), lv = el('i'), lb = el('span'), run = null, wait = false, base = '';
   m.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'; m.insertBefore(lv, m.firstChild); m.appendChild(lb); tw.appendChild(m);
-  function face(t, on) { lb.textContent = t; m.classList.toggle('on', !!on); a.readOnly = !!on || wait; if (!on) lv.style.transform = ''; a.oninput && a.oninput(); }
-  function put(t) { a.value = (base + (base && t ? ' ' : '') + t).slice(0, 400); a.scrollTop = a.scrollHeight; }
+  function face(t, on) { lb.textContent = t; m.setAttribute('aria-label', t); m.classList.toggle('on', !!on); a.readOnly = !!on || wait; if (!on) lv.style.transform = ''; a.oninput && a.oninput(); }
+  function put(t) { opened_(); a.value = (base + (base && t ? ' ' : '') + t).slice(0, 400); a.scrollTop = a.scrollHeight; }
   function idle() { MorvaOrb.level(MorvaGuide.level); run = null; wait = false; m.disabled = false; face(a.value.trim() ? 'ادامه بده' : 'بگو تا بنویسم'); }
   m.onclick = function () { if (run) { run.stop(); return; } err(''); MorvaGuide.hush(); MorvaGuide.bed(false); heard = 0; MorvaOrb.level(function () { return heard; }); MorvaStage.pulse(0.5); base = a.value.trim(); a.blur();
-    run = MorvaVoice.start(SRV, { level: function (v) { heard = v; lv.style.transform = 'scaleX(' + v.toFixed(2) + ')'; }, partial: put, busy: function () { wait = true; m.disabled = true; face('می‌نویسم…'); }, done: function (t) { put(t); MorvaStage.tap(0.3); idle(); }, fail: function (t) { a.value = base; idle(); err(t); if (MorvaVoice.mode(SRV) === 'none') a.focus(); } }); face('گوش می‌دهم · تمام', true); };
+    run = MorvaVoice.start(SRV, { level: function (v) { heard = v; lv.style.transform = 'scaleX(' + v.toFixed(2) + ')'; }, partial: put, busy: function () { wait = true; m.disabled = true; face('می‌نویسم…'); }, done: function (t) { put(t); MorvaStage.tap(0.3); idle(); }, fail: function (t) { a.value = base; idle(); opened_(); err(t); if (MorvaVoice.mode(SRV) === 'none') a.focus(); } }); face('گوش می‌دهم · تمام', true); };
   function end() { if (run) { run.cancel(); run = null; wait = false; } }
-  micBtn.end = end; idle(); return { end: end, busy: function () { return !!run; } };
+  micBtn.end = end; idle(); return { end: end, busy: function () { return !!run; }, onOpen: function (f) { opened_ = f; } };
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden) MorvaGuide.hush(); if (document.hidden && micBtn.end && document.querySelector('.mic.on')) { micBtn.end(); home(true); } });
 function read(r) { if (r.stop) return stop(r.stop); s.topic = r.topic; s.term = r.term; s.guard = r.guard; s.yesno = r.yesno; aim(r.aim); confirm(); }

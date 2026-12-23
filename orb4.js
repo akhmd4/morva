@@ -53,18 +53,18 @@ var MorvaGuide = (function () {
   function hush() { gen++; if (cur) { try { if (cur.n) cur.n.stop(); } catch (e) {} var c = cur; cur = null; clearTimeout(c.t); c.ok(false); } }
   /** جمله را می‌گوید و زیر نور می‌نویسد؛ اگر صدا نباشد به اندازهٔ خواندنِ متن صبر می‌کند. Promise<bool>: کامل گفته شد؟ */
   function say(k, silentCap) {
-    hush(); var g = gen, t = LINES[k] || ''; if (cap && !silentCap) { cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = t; cap.classList.add('in'); }
+    hush(); var g = gen, t = LINES[k] || ''; if (cap) { cap.textContent = ''; cap.classList.remove('in'); }
+    function show() { if (cap && !silentCap) { void cap.offsetWidth; cap.textContent = t; cap.classList.add('in'); } }
     return new Promise(function (ok) {
-      var me = cur = { ok: ok, n: null, t: 0 }; function end() { if (cur === me) { cur = null; ok(true); } } function wait() { me.t = setTimeout(end, 900 + t.length * 62); }
+      var me = cur = { ok: ok, n: null, t: 0 }; function end() { if (cur === me) { cur = null; ok(true); } } function wait() { show(); me.t = setTimeout(end, 900 + t.length * 62); }
       if (v === 'off' || !AC) return wait(); var late = setTimeout(function () { if (cur === me && !me.n) { me.gone = true; wait(); } }, 2500);
       load(k).then(function (b) { clearTimeout(late); if (g !== gen || me.gone) return; var s = AC.createBufferSource(); s.buffer = b; s.connect(an); s.onended = end; me.n = s; me.t = setTimeout(end, b.duration * 1000 + 700); s.start(); }, function () { clearTimeout(late); if (g === gen && !me.gone) wait(); });
     });
   }
-  /** زمینهٔ بسیار آرام + صدای نفس؛ هر دو ساختهٔ همین‌جا. */
+  /** فقط صدای نفس؛ ساختهٔ همین‌جا. */
   function bed(onn) {
     if (!AC) return; if (!onn) { if (pad) { var p = pad; pad = wind = null; try { p.g.gain.setTargetAtTime(0, AC.currentTime, 0.5); setTimeout(function () { p.all.forEach(function (x) { try { x.stop(); } catch (e) {} }); p.g.disconnect(); }, 2500); } catch (e) {} } return; }
-    if (pad || v === 'off') return; var g = AC.createGain(), all = [], lp = AC.createBiquadFilter(); g.gain.value = 0; g.gain.setTargetAtTime(1, AC.currentTime, 2); g.connect(out); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(g);
-    [[110, .030], [110.6, .030], [164.8, .018], [220.4, .010]].forEach(function (x) { var o = AC.createOscillator(), h = AC.createGain(); o.frequency.value = x[0]; h.gain.value = x[1]; o.connect(h); h.connect(lp); o.start(); all.push(o); });
+    if (pad || v === 'off') return; var g = AC.createGain(), all = []; g.gain.value = 0; g.gain.setTargetAtTime(1, AC.currentTime, 2); g.connect(out);
     var b = AC.createBuffer(1, AC.sampleRate * 3, AC.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = 0.97 * l + 0.03 * (Math.random() * 2 - 1); d[i] = l * 6; } var s = AC.createBufferSource(), f = AC.createBiquadFilter(), w = AC.createGain(); s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.6; w.gain.value = 0; s.connect(f); f.connect(w); w.connect(g); s.start(); all.push(s); wind = { f: f, g: w }; pad = { g: g, all: all };
   }
   function air(vol, freq, sec) { if (!wind) return; var t = AC.currentTime; wind.g.gain.setTargetAtTime(vol, t, sec / 3); wind.f.frequency.setTargetAtTime(freq, t, sec / 2.5); }
