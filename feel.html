@@ -2,107 +2,137 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>مُروا · حسِ بُر زدن (پیش‌نمایش)</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0b1230;--ink:#eef0ff;--mut:#9aa3d0;--gold:#e7c36a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:none}
-#stage{position:fixed;inset:0;display:flex;flex-direction:column}
-#stage.rot{width:100vh;height:100vw;inset:auto;top:0;left:100vw;transform-origin:0 0;transform:rotate(90deg)}
-#top{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-#top b{color:var(--gold)} #top small{color:var(--mut)}
-button{font:inherit;color:var(--ink);background:#26306a;border:0;border-radius:10px;padding:8px 12px;min-height:40px}
-#mid{flex:1;display:flex;direction:ltr;min-height:0}
-.pad{flex:0 0 27%;margin:8px;border-radius:22px;background:#151f52;border:2px dashed #3a4790;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden}
-.pad.on{border-color:var(--gold)} .pad i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,rgba(231,195,106,.55),rgba(231,195,106,.08))}
-.pad span{position:relative}
-#cv{flex:1;min-width:0;width:100%;height:100%}
-#msg{text-align:center;padding:6px 12px 12px;color:var(--mut);min-height:52px}
+:root{--bg:#0b1230;--ink:#eef0ff;--mut:#a9b1dc;--gold:#e7c36a;
+--t:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));
+--r:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px));--b:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));--l:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#stage{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;padding:var(--t) var(--r) var(--b) var(--l)}
+#stage.rot{transform-origin:0 0;padding:var(--r) var(--b) var(--l) var(--t)}
+#top{position:relative;z-index:2;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#top b{color:var(--gold)}#top small{color:var(--mut)}
+.bt{display:flex;gap:6px}
+button{font:inherit;color:var(--ink);background:#26306a;border:0;border-radius:10px;padding:6px 12px;min-height:44px;touch-action:manipulation}
+button.g{background:var(--gold);color:#1a1636;font-weight:600}
+#mid{flex:1;display:flex;justify-content:space-between;direction:ltr;min-height:0;position:relative}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pad{flex:0 0 27%;margin:8px;border-radius:22px;background:rgba(40,54,130,.28);border:2px dashed #4a58a6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden;text-align:center;direction:rtl}
+.pad.on{border-color:var(--gold)}
+.pad i{position:absolute;inset:0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(0deg,rgba(231,195,106,.5),rgba(231,195,106,.06))}
+.pad span{position:relative;pointer-events:none}
+#msg{position:relative;z-index:2;text-align:center;padding:4px 12px 10px;color:var(--mut);min-height:58px}
 #msg b{color:var(--gold)}
+#card{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,18,48,.86);padding:16px}
+#card>div{max-width:440px;text-align:center}#card p{margin:0 0 14px}
+#card[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="top"><span><b>حسِ بُر زدن</b> <small>پیش‌نمایش آزمایشی؛ فال واقعی نیست</small></span><button id="rot">⟳ افقی</button></div>
-  <div id="mid">
-    <div class="pad" id="padL"><i id="fL"></i><span>شست چپ<br>نگه‌دار</span></div>
-    <canvas id="cv"></canvas>
-    <div class="pad" id="padR"><i id="fR"></i><span>شست راست<br>بُر بزن</span></div>
-  </div>
-  <div id="msg">هر دو شست را بگذار. هرچه محکم‌تر، تندتر. فرقِ دو شست، بزرگیِ تکه را تعیین می‌کند.</div>
+  <div id="top"><span><b>حسِ بُر زدن</b> <small>پیش‌نمایش؛ فال نیست</small></span><span class="bt"><button id="snd" aria-label="صدا">🔊</button><button id="cal">تنظیم</button><button id="rot">افقی</button></span></div>
+  <div id="mid"><canvas id="cv"></canvas>
+    <div class="pad" id="padL"><i></i><span>شست چپ</span></div>
+    <div class="pad" id="padR"><i></i><span>شست راست</span></div></div>
+  <div id="msg" aria-live="off"></div>
+  <div id="card"><div><p id="ct"></p><span id="cb"></span></div></div>
 </div>
+<script src="feel.js"></script>
 <script>
 (function(){
 'use strict';
-var $=function(i){return document.getElementById(i)},N=78;
-var TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?Telegram.WebApp:null;
-try{if(TG){TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes();}}catch(e){}
+var $=function(i){return document.getElementById(i)},N=78,F=MorvaFeel,fa=function(x){return Number(x).toLocaleString('fa',{maximumFractionDigits:1})};
+var stage=$('stage'),H=new F.Haptic(window),S=new F.Shuffler(N,onPass),pads={L:$('padL'),R:$('padR')},ids={L:null,R:null},lat=[],mode='menu',cal=null,sound=true,flying=[],KEY='morva_feel_v2';
+function store(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||'null');localStorage.setItem(KEY,JSON.stringify(v));}catch(e){return null;}}
 
-/* ── شدتِ هر شست: فشار واقعی، وگرنه سطح تماس، وگرنه تندیِ مالش؛ با تنظیمِ خودکار دامنه ── */
-function Norm(floor,abs){this.floor=floor;this.abs=abs;this.lo=Infinity;this.hi=-Infinity;this.set={};this.n=0;}
-Norm.prototype.push=function(x){if(x==null||isNaN(x))return 0;this.n++;this.set[Math.round(x*50)]=1;
-  if(x<this.lo)this.lo=x;if(x>this.hi)this.hi=x;this.lo+=(x-this.lo)*0.002;this.hi+=(x-this.hi)*0.002;   // فراموشی آهسته
-  var r=Math.max(this.hi-this.lo,this.abs?this.floor:this.floor*Math.max(this.lo,1e-6));return Math.min(1,Math.max(0,(x-this.lo)/r));};   // کفِ دامنه: لرزشِ ریزِ حسگر «محکم» حساب نشود
-Norm.prototype.levels=function(){return Object.keys(this.set).length;};
-function Thumb(el,fill){var t=this;t.el=el;t.fill=fill;t.down=false;t.I=0;t.P=new Norm(0.3,true);t.A=new Norm(0.45,false);t.last=null;t.spd=0;
-  function ev(e){e.preventDefault();
-    if(e.type==='pointerdown'){t.down=true;el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(x){}unlock();}
-    if(e.type==='pointerup'||e.type==='pointercancel'){t.down=false;t.I=0;t.last=null;t.spd=0;el.classList.remove('on');fill.style.height='0';released();return;}
-    var p=t.P.push(e.pressure),a=t.A.push(Math.sqrt(Math.max(1,e.width)*Math.max(1,e.height)));
-    var now=performance.now();if(t.last){var dt=now-t.last.t;if(dt>0)t.spd=0.7*t.spd+0.3*Math.hypot(e.clientX-t.last.x,e.clientY-t.last.y)/dt*1000;}t.last={x:e.clientX,y:e.clientY,t:now};
-    var s=Math.min(1,t.spd/900),src=t.P.levels()>=5?p:(t.A.levels()>=5?a:0);
-    t.src=t.P.levels()>=5?'فشار':(t.A.levels()>=5?'سطح تماس':'مالش');
-    t.I=Math.max(0.12,src,s);fill.style.height=Math.round(t.I*100)+'%';}
-  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(k){el.addEventListener(k,ev,{passive:false})});}
-Thumb.prototype.tick=function(){if(this.down&&this.last&&performance.now()-this.last.t>120)this.spd*=0.8;};
-var L=new Thumb($('padL'),$('fL')),R=new Thumb($('padR'),$('fR'));
+/* تلگرام: کندیِ بارگذاری‌اش صفحه را نگه نمی‌دارد */
+(function(){var s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;s.onload=function(){try{var h=new F.Haptic(window);if(h.l[0]==='telegram'){H=h;var c=store();if(c&&c.hap)H.use(c.hap);var T=H.tg;T.ready();T.expand();T.isVersionAtLeast('7.7')&&T.disableVerticalSwipes();}}catch(e){}};document.head.appendChild(s);})();
 
-/* ── لرزش: تلگرام، وگرنه مرورگر، وگرنه کلیدِ آیفون؛ صدا همیشه ── */
-var AC=null,sw=null,lastHap=0;
-function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}}
-function swish(I,pan){if(!AC)return;try{var n=Math.floor(AC.sampleRate*(0.05+0.05*(1-I))),buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
-  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
-  var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=1800+2600*I;f.Q.value=0.8;g.gain.value=0.12+0.5*I;
-  s.connect(f);f.connect(g);if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(AC.destination);}else g.connect(AC.destination);s.start();}catch(e){}}
-function hap(I){var now=performance.now();if(now-lastHap<45)return;lastHap=now;
-  try{if(TG&&TG.HapticFeedback){TG.HapticFeedback.impactOccurred(I<0.2?'soft':I<0.4?'light':I<0.6?'medium':I<0.8?'rigid':'heavy');return;}
-    if(navigator.vibrate){navigator.vibrate(Math.round(6+26*I));return;}
-    if(!sw){var l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;opacity:0';var c=document.createElement('input');c.type='checkbox';c.setAttribute('switch','');l.appendChild(c);document.body.appendChild(l);sw=l;}sw.click();}catch(e){}}
+/* ── صدا: خشِ ورق از همان سمت + ضربهٔ بم که بدنهٔ گوشی را می‌لرزاند ── */
+var AC=null,noise=null;
+function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();if(!noise){noise=AC.createBuffer(1,AC.sampleRate*0.2|0,AC.sampleRate);var d=noise.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}}catch(e){}}
+function env(t,peak,len){var g=AC.createGain();g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(0.0008,t+len);return g;}
+function swish(op,I,pan){if(!AC||!sound||AC.state!=='running')return;try{var out=AC.destination,t=AC.currentTime;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;p.connect(out);out=p;}
+  var gap=0.05/op.p.length;op.p.forEach(function(_,j){var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=env(t+j*gap,(0.1+0.3*I)/Math.sqrt(op.p.length),0.03+0.03*(1-I));s.buffer=noise;f.type='bandpass';f.frequency.value=1800+2600*I;f.Q.value=0.8;s.connect(f);f.connect(g);g.connect(out);s.start(t+j*gap,Math.random()*0.1,0.08);});
+  var o=AC.createOscillator(),b=env(t,(H.name()==='sound'?0.5:0.15)*(0.4+0.6*I),0.06);o.frequency.value=H.name()==='sound'?150:90;o.connect(b);b.connect(out);o.start(t);o.stop(t+0.07);}catch(e){}}
 
-/* ── بُرِ روی‌دستیِ کتاب: تکه‌ای از زیر، روی دسته ── */
-var ops=[],acc=0,anim=null,prev=performance.now();
-function released(){if(!L.down&&!R.down&&ops.length){var tot=ops.length;$('msg').innerHTML='<b>'+tot.toLocaleString('fa')+'</b> بار بُر خورد. در نسخهٔ اصلی، همین حرکت‌ها یک‌جا به سرور می‌رود. (نشانهٔ شدت: '+(R.src||L.src||'—')+')';}}
-function step(now){var dt=Math.min(0.1,(now-prev)/1000);prev=now;L.tick();R.tick();
-  if(L.down&&R.down){var sum=(L.I+R.I)/2,dif=Math.abs(R.I-L.I),rate=1.5+15*sum;acc+=rate*dt;
-    while(acc>=1){acc-=1;var c=Math.max(1,Math.min(N-1,Math.round(2+(N*0.55)*dif+(N*0.08)*Math.random())));ops.push({t:'pass',c:c});
-      anim={c:c,t0:now,dur:Math.max(70,620/rate)};hap(sum);swish(sum,R.I>=L.I?0.6:-0.6);}
-    $('msg').innerHTML='تندی: <b>'+rate.toFixed(1).replace('.','٫')+'</b> در ثانیه · تکه‌ها: '+ops.length.toLocaleString('fa');}
-  else if(L.down||R.down)$('msg').textContent='شستِ دیگر را هم بگذار.';
-  draw(now);requestAnimationFrame(step);}
+function onPass(op,side,I,evT){var now=performance.now();H.fire(I,now);if(evT!=null)lat.push(performance.now()-evT);swish(op,I,side==='R'?0.7:-0.7);
+  flying=flying.filter(function(f){return f.side!==side});flying.push({side:side,p:op.p,c:op.p.reduce(function(a,b){return a+b},0),t0:now,dur:Math.max(110,Math.min(420,850/F.rate(I)))});}
 
-var cv=$('cv'),cx=cv.getContext('2d');
-function draw(now){var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,rot=$('stage').classList.contains('rot'),w=rot?cv.offsetWidth:r.width,h=rot?cv.offsetHeight:r.height;
-  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
-  var cw=Math.min(w*0.62,h*0.42),ch=cw*1.6,th=Math.min(1.6,(h*0.16)/N),x=(w-cw)/2,y0=(h+ch)/2-10;
-  var lift=null;if(anim){var k=(now-anim.t0)/anim.dur;if(k>=1)anim=null;else lift={c:anim.c,k:k};}
-  for(var i=0;i<N;i++){var fromBottom=i,yy=y0-ch-fromBottom*th,xx=x,inChunk=lift&&i<lift.c;
-    if(inChunk){var k2=lift.k,arc=Math.sin(Math.PI*k2);xx=x+arc*cw*0.55;yy=y0-ch-(i+(N-lift.c)*k2)*th-arc*8;}
-    else if(lift){yy=y0-ch-(i-lift.c*lift.k)*th;}
-    cx.fillStyle=inChunk?'#2a3a8f':'#1d2a6e';cx.strokeStyle='rgba(231,195,106,'+(inChunk?0.9:0.35)+')';cx.lineWidth=1;rr(xx,yy,cw,ch,10);cx.fill();cx.stroke();}
-  cx.fillStyle='rgba(231,195,106,.85)';cx.font='600 '+Math.round(cw*0.16)+'px system-ui';cx.textAlign='center';cx.fillText('مُروا',x+cw/2,y0-ch-N*th+ch/2);}
-function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+/* ── لمس ── */
+Object.keys(pads).forEach(function(k){var el=pads[k],o=k==='L'?'R':'L';
+  function feed(e){S[k].push({p:e.pressure,w:e.width,h:e.height,x:e.clientX,y:e.clientY,t:e.timeStamp});if(S.mirror){S[o].I=S[k].I;}if(mode==='play')S.event(performance.now(),e.timeStamp);}
+  el.addEventListener('pointerdown',function(e){e.preventDefault();if(ids[k]!==null)return;ids[k]=e.pointerId;S.mirror=e.pointerType==='mouse';S[k].up();S[k].down=true;try{el.setPointerCapture(e.pointerId)}catch(x){}el.classList.add('on');unlock();feed(e);});
+  el.addEventListener('pointermove',function(e){if(e.pointerId===ids[k]){e.preventDefault();feed(e);}});
+  function up(e){if(e.pointerId!==ids[k])return;off(k);}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+function off(k){var was=S.active();ids[k]=null;S[k].up();pads[k].classList.remove('on');if(mode==='play'&&was)done();}
+function allOff(){off('L');off('R');}
+addEventListener('blur',allOff);document.addEventListener('visibilitychange',function(){if(document.hidden)allOff();});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
 
-/* ── افقی: اگر صفحه خودش نچرخد، محتوا را خودمان می‌چرخانیم ── */
-$('rot').onclick=function(){var st=$('stage');
-  if(innerWidth>innerHeight){try{TG&&TG.lockOrientation&&TG.lockOrientation();}catch(e){}return;}
-  st.classList.toggle('rot');try{TG&&TG.requestFullscreen&&TG.requestFullscreen();}catch(e){}};
-addEventListener('resize',function(){if(innerWidth>innerHeight)$('stage').classList.remove('rot');});
-window.__morva={ops:ops,L:L,R:R};
-requestAnimationFrame(step);
+/* ── تنظیم شخصی: دو ثانیه آرام، دو ثانیه محکم، بعد «حس کردید؟» ── */
+function card(t,bs){$('card').hidden=!t;if(!t)return;$('ct').textContent=t;var c=$('cb');c.textContent='';bs.forEach(function(b,i){var x=document.createElement('button');x.textContent=b[0];if(!i)x.className='g';x.style.margin='4px';x.onclick=function(){unlock();b[1]();};c.appendChild(x);});}
+function menu(){allOff();mode='menu';card('گوشی را افقی در دو دست بگیرید و شست‌ها را روی دو خانه بگذارید. اول چهار ثانیه با دستِ شما تنظیم می‌شود.',[['شروع تنظیم',startCal],['بدون تنظیم',play]]);}
+function startCal(){S.L.cal=S.R.cal=null;cal={ph:0,t:0,d:[{L:[],R:[]},{L:[],R:[]}]};mode='cal';card();}
+function calTick(now,dt){var both=S.active(),T=['آرام','محکم'][cal.ph];
+  if(!both){if(!cal.t)say('هر دو شست را <b>'+T+'</b> بگذارید.');else{cal.t=0;cal.d[cal.ph]={L:[],R:[]};}return;}
+  cal.t+=dt;if(cal.t>0.5)['L','R'].forEach(function(k){if(S[k].raw)cal.d[cal.ph][k].push(S[k].raw);});
+  say((cal.ph?'حالا <b>محکم</b> فشار دهید':'<b>آرام</b> نگه دارید')+' … '+fa(Math.max(0,Math.ceil(2-cal.t))));
+  if(now-(cal.h||0)>(cal.ph?90:420)){cal.h=now;H.fire(cal.ph?1:0.1,now);swish({p:[1,1]},cal.ph?1:0.1,0);}
+  if(cal.t>=2){if(!cal.ph){cal.ph=1;cal.t=0;}else{S.L.cal=F.calibrate(cal.d[0].L,cal.d[1].L);S.R.cal=F.calibrate(cal.d[0].R,cal.d[1].R);mode='ask';allOff();ask();}}}
+function ask(){if(H.name()==='sound'){finish();return;}
+  card('لرزش را حس کردید؟',[['بله',finish],['نه',function(){H.next();if(H.name()==='sound'){finish();return;}H.fire(1,performance.now());setTimeout(function(){H.fire(1,performance.now())},150);ask();}],['دوباره بلرزان',function(){for(var i=0;i<8;i++)setTimeout(function(){H.fire(1,performance.now())},i*90);}]]);}
+function finish(){store({L:S.L.cal,R:S.R.cal,hap:H.name()});play();}
+function play(){allOff();S.ops.length=0;lat.length=0;mode='play';card();hint();}
+var SRC={p:'فشار',a:'سطح تماس',rub:'مالش'};
+function hint(){var c=[S.L.cal,S.R.cal].some(function(x){return x&&x.src==='rub'});say(c?'این گوشی فشار را نشان نمی‌دهد: شست‌ها را روی خانه <b>بمالید</b>؛ تندتر، بُرِ بیشتر.':'هر شست، تندیِ سمتِ خودش. محکم‌تر: تندتر و ریزتر.');}
+var lastSay='';function say(h){if(h!==lastSay){lastSay=h;$('msg').innerHTML=h;}}
+function q(a,p){if(!a.length)return null;var b=a.slice().sort(function(x,y){return x-y});return b[Math.min(b.length-1,Math.floor(p*b.length))];}
+function report(){return{v:2,ua:navigator.userAgent,tg:H.tg&&H.tg.platform||null,hap:H.name(),L:S.L.cal,R:S.R.cal,srcL:S.L.src,srcR:S.R.src,passes:S.ops.length,lat50:q(lat,.5),lat95:q(lat,.95),nlat:lat.length};}
+function done(){say('<b>'+fa(S.ops.length)+'</b> بار بُر خورد. می‌توانید ادامه دهید. <button id="cp">کپی گزارش</button>');
+  $('cp').onclick=function(){var t='MORVA-FEEL '+JSON.stringify(report()),b=this;function ok(){b.textContent='کپی شد';}
+    function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.style.userSelect=a.style.webkitUserSelect='text';a.select();if(document.execCommand('copy'))ok();else b.textContent='کپی نشد';a.remove();}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,old);else old();};}
+
+/* ── نقاشی دسته ── */
+var cv=$('cv'),cx=cv.getContext('2d'),spr={},dim='';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function sprite(w,h,d,fill,a){var s=document.createElement('canvas');s.width=Math.ceil(w*d);s.height=Math.ceil(h*d);var c=s.getContext('2d');c.scale(d,d);rr(c,.5,.5,w-1,h-1,w*.08);c.fillStyle=fill;c.fill();c.strokeStyle='rgba(231,195,106,'+a+')';c.stroke();rr(c,w*.08,w*.08,w*.84,h-w*.16,w*.05);c.strokeStyle='rgba(231,195,106,'+a*.6+')';c.stroke();c.fillStyle='rgba(231,195,106,.85)';c.font='600 '+w*.2+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('مُروا',w/2,h/2);return s;}
+var g={};
+function size(){var w=cv.offsetWidth,h=cv.offsetHeight,d=Math.min(2,devicePixelRatio||1),k=w+'x'+h+'x'+d;if(k===dim||!w||!h)return;dim=k;cv.width=w*d;cv.height=h*d;
+  var ch=Math.min(h*0.74,w*0.62),cw=ch/1.65,th=Math.min(1.1,h*0.14/N);g={w:w,h:h,d:d,cw:cw,ch:ch,th:th,x:(w-cw)/2,y:(h+ch+N*th)/2-ch};spr={a:sprite(cw,ch,d,'#1d2a6e',.45),b:sprite(cw,ch,d,'#2c3d98',.95)};spr.ea=edges(spr.a);spr.eb=edges(spr.b);}
+function edges(c){var s=document.createElement('canvas');s.width=c.width;s.height=Math.ceil((g.ch+N*g.th)*g.d);var x=s.getContext('2d');for(var i=0;i<N;i++)x.drawImage(c,0,(N-i)*g.th*g.d);return s;}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+function draw(now){size();if(!g.w)return;cx.setTransform(g.d,0,0,g.d,0,0);cx.clearRect(0,0,g.w,g.h);flying=flying.filter(function(f){return now-f.t0<f.dur});
+  var fc=0,back=[],front=[];flying.forEach(function(f){var k=(now-f.t0)/f.dur,m=f.p.length,at=0;f.p.forEach(function(p,j){var kj=Math.max(0,Math.min(1,k*1.5-0.5*j/m)),e=ease(kj),a=Math.sin(Math.PI*e),s=f.side==='R'?1:-1;
+      (kj<.5?back:front).push({n:p,x:g.x+s*a*g.cw*(0.55+0.1*j),y:g.y-(N-p)*g.th*e-a*g.ch*0.05,r:s*a*0.12});at+=p;});fc+=f.c;});
+  // دسته = نوارِ لبه‌ها از تصویرِ آماده + یک کارت رو؛ نه ۷۸ نقاشی در هر فریم
+  function pile(o){var d=g.d,H2=o.n*g.th,mid=g.ch/2,q=o.s===spr.a?spr.ea:spr.eb;cx.save();cx.translate(o.x+g.cw/2,o.y+g.ch/2);if(o.r)cx.rotate(o.r);cx.translate(-g.cw/2,-g.ch/2);
+    var top=N*g.th+mid-H2;cx.drawImage(q,0,Math.floor(top*d),q.width,q.height-Math.floor(top*d),0,Math.floor(top*d)/d-N*g.th,g.cw,(q.height-Math.floor(top*d))/d);
+    cx.drawImage(o.s,0,-(o.n-1)*g.th,g.cw,g.ch);cx.restore();}
+  back.forEach(function(o){o.s=spr.b;pile(o)});pile({n:Math.max(8,N-fc),x:g.x,y:g.y,s:spr.a});front.forEach(function(o){o.s=spr.b;pile(o)});}
+
+var prev=performance.now();
+function loop(now){now=performance.now();var dt=Math.min(0.1,(now-prev)/1000);prev=now;
+  if(mode==='cal'){S.L.tick(now,dt);S.R.tick(now,dt);calTick(now,dt);}
+  else if(mode==='play'){S.tick(now,dt);var n=S.ops.length;if(S.active())say(S.full()?'دسته کاملاً بُر خورده؛ دست بردارید.':'<b>'+fa(n)+'</b> بار'+(n>=12?' · هر وقت حس کردید بس است، دست بردارید':''));else if(S.L.down||S.R.down)say('شستِ دیگر را هم بگذارید.');}
+  ['L','R'].forEach(function(k){pads[k].firstElementChild.style.transform='scaleY('+S[k].I.toFixed(3)+')'});draw(now);requestAnimationFrame(loop);}
+
+/* ── افقی، بی‌نیاز از چرخش خود گوشی ── */
+var want=false;
+function layout(){var r=want&&innerHeight>innerWidth;stage.classList.toggle('rot',r);stage.style.width=r?innerHeight+'px':'';stage.style.height=r?innerWidth+'px':'';stage.style.transform=r?'translateX('+innerWidth+'px) rotate(90deg)':'';}
+$('rot').onclick=function(){want=!want;this.textContent=want?'عمودی':'افقی';try{var T=H.tg;if(want&&H.l[0]==='telegram'&&T.isVersionAtLeast('8.0')&&/ios|android/.test(T.platform)&&!T.isFullscreen)T.requestFullscreen();}catch(e){}layout();};
+addEventListener('resize',layout);
+$('cal').onclick=menu;$('snd').onclick=function(){sound=!sound;this.textContent=sound?'🔊':'🔇';unlock();};
+window.__m={S:S,lat:lat,report:report,get mode(){return mode},get H(){return H}};
+var c0=store();if(c0){S.L.cal=c0.L;S.R.cal=c0.R;H.use(c0.hap);}
+if(c0)card('تنظیمِ دستِ شما ذخیره است.',[['شروع بُر زدن',play],['تنظیم دوباره',startCal]]);else menu();
+requestAnimationFrame(loop);
 })();
 </script>
 </body>
