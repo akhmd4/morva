@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>مُروا · حسِ بُر زدن (پیش‌نمایش)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0b1230;--ink:#eef0ff;--mut:#9aa3d0;--gold:#e7c36a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage.rot{width:100vh;height:100vw;inset:auto;top:0;left:100vw;transform-origin:0 0;transform:rotate(90deg)}
+#top{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#top b{color:var(--gold)} #top small{color:var(--mut)}
+button{font:inherit;color:var(--ink);background:#26306a;border:0;border-radius:10px;padding:8px 12px;min-height:40px}
+#mid{flex:1;display:flex;direction:ltr;min-height:0}
+.pad{flex:0 0 27%;margin:8px;border-radius:22px;background:#151f52;border:2px dashed #3a4790;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden}
+.pad.on{border-color:var(--gold)} .pad i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,rgba(231,195,106,.55),rgba(231,195,106,.08))}
+.pad span{position:relative}
+#cv{flex:1;min-width:0;width:100%;height:100%}
+#msg{text-align:center;padding:6px 12px 12px;color:var(--mut);min-height:52px}
+#msg b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="top"><span><b>حسِ بُر زدن</b> <small>پیش‌نمایش آزمایشی؛ فال واقعی نیست</small></span><button id="rot">⟳ افقی</button></div>
+  <div id="mid">
+    <div class="pad" id="padL"><i id="fL"></i><span>شست چپ<br>نگه‌دار</span></div>
+    <canvas id="cv"></canvas>
+    <div class="pad" id="padR"><i id="fR"></i><span>شست راست<br>بُر بزن</span></div>
+  </div>
+  <div id="msg">هر دو شست را بگذار. هرچه محکم‌تر، تندتر. فرقِ دو شست، بزرگیِ تکه را تعیین می‌کند.</div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},N=78;
+var TG=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?Telegram.WebApp:null;
+try{if(TG){TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes();}}catch(e){}
+
+/* ── شدتِ هر شست: فشار واقعی، وگرنه سطح تماس، وگرنه تندیِ مالش؛ با تنظیمِ خودکار دامنه ── */
+function Norm(floor,abs){this.floor=floor;this.abs=abs;this.lo=Infinity;this.hi=-Infinity;this.set={};this.n=0;}
+Norm.prototype.push=function(x){if(x==null||isNaN(x))return 0;this.n++;this.set[Math.round(x*50)]=1;
+  if(x<this.lo)this.lo=x;if(x>this.hi)this.hi=x;this.lo+=(x-this.lo)*0.002;this.hi+=(x-this.hi)*0.002;   // فراموشی آهسته
+  var r=Math.max(this.hi-this.lo,this.abs?this.floor:this.floor*Math.max(this.lo,1e-6));return Math.min(1,Math.max(0,(x-this.lo)/r));};   // کفِ دامنه: لرزشِ ریزِ حسگر «محکم» حساب نشود
+Norm.prototype.levels=function(){return Object.keys(this.set).length;};
+function Thumb(el,fill){var t=this;t.el=el;t.fill=fill;t.down=false;t.I=0;t.P=new Norm(0.3,true);t.A=new Norm(0.45,false);t.last=null;t.spd=0;
+  function ev(e){e.preventDefault();
+    if(e.type==='pointerdown'){t.down=true;el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(x){}unlock();}
+    if(e.type==='pointerup'||e.type==='pointercancel'){t.down=false;t.I=0;t.last=null;t.spd=0;el.classList.remove('on');fill.style.height='0';released();return;}
+    var p=t.P.push(e.pressure),a=t.A.push(Math.sqrt(Math.max(1,e.width)*Math.max(1,e.height)));
+    var now=performance.now();if(t.last){var dt=now-t.last.t;if(dt>0)t.spd=0.7*t.spd+0.3*Math.hypot(e.clientX-t.last.x,e.clientY-t.last.y)/dt*1000;}t.last={x:e.clientX,y:e.clientY,t:now};
+    var s=Math.min(1,t.spd/900),src=t.P.levels()>=5?p:(t.A.levels()>=5?a:0);
+    t.src=t.P.levels()>=5?'فشار':(t.A.levels()>=5?'سطح تماس':'مالش');
+    t.I=Math.max(0.12,src,s);fill.style.height=Math.round(t.I*100)+'%';}
+  ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(k){el.addEventListener(k,ev,{passive:false})});}
+Thumb.prototype.tick=function(){if(this.down&&this.last&&performance.now()-this.last.t>120)this.spd*=0.8;};
+var L=new Thumb($('padL'),$('fL')),R=new Thumb($('padR'),$('fR'));
+
+/* ── لرزش: تلگرام، وگرنه مرورگر، وگرنه کلیدِ آیفون؛ صدا همیشه ── */
+var AC=null,sw=null,lastHap=0;
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}}
+function swish(I,pan){if(!AC)return;try{var n=Math.floor(AC.sampleRate*(0.05+0.05*(1-I))),buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=1800+2600*I;f.Q.value=0.8;g.gain.value=0.12+0.5*I;
+  s.connect(f);f.connect(g);if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(AC.destination);}else g.connect(AC.destination);s.start();}catch(e){}}
+function hap(I){var now=performance.now();if(now-lastHap<45)return;lastHap=now;
+  try{if(TG&&TG.HapticFeedback){TG.HapticFeedback.impactOccurred(I<0.2?'soft':I<0.4?'light':I<0.6?'medium':I<0.8?'rigid':'heavy');return;}
+    if(navigator.vibrate){navigator.vibrate(Math.round(6+26*I));return;}
+    if(!sw){var l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;opacity:0';var c=document.createElement('input');c.type='checkbox';c.setAttribute('switch','');l.appendChild(c);document.body.appendChild(l);sw=l;}sw.click();}catch(e){}}
+
+/* ── بُرِ روی‌دستیِ کتاب: تکه‌ای از زیر، روی دسته ── */
+var ops=[],acc=0,anim=null,prev=performance.now();
+function released(){if(!L.down&&!R.down&&ops.length){var tot=ops.length;$('msg').innerHTML='<b>'+tot.toLocaleString('fa')+'</b> بار بُر خورد. در نسخهٔ اصلی، همین حرکت‌ها یک‌جا به سرور می‌رود. (نشانهٔ شدت: '+(R.src||L.src||'—')+')';}}
+function step(now){var dt=Math.min(0.1,(now-prev)/1000);prev=now;L.tick();R.tick();
+  if(L.down&&R.down){var sum=(L.I+R.I)/2,dif=Math.abs(R.I-L.I),rate=1.5+15*sum;acc+=rate*dt;
+    while(acc>=1){acc-=1;var c=Math.max(1,Math.min(N-1,Math.round(2+(N*0.55)*dif+(N*0.08)*Math.random())));ops.push({t:'pass',c:c});
+      anim={c:c,t0:now,dur:Math.max(70,620/rate)};hap(sum);swish(sum,R.I>=L.I?0.6:-0.6);}
+    $('msg').innerHTML='تندی: <b>'+rate.toFixed(1).replace('.','٫')+'</b> در ثانیه · تکه‌ها: '+ops.length.toLocaleString('fa');}
+  else if(L.down||R.down)$('msg').textContent='شستِ دیگر را هم بگذار.';
+  draw(now);requestAnimationFrame(step);}
+
+var cv=$('cv'),cx=cv.getContext('2d');
+function draw(now){var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,rot=$('stage').classList.contains('rot'),w=rot?cv.offsetWidth:r.width,h=rot?cv.offsetHeight:r.height;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+  var cw=Math.min(w*0.62,h*0.42),ch=cw*1.6,th=Math.min(1.6,(h*0.16)/N),x=(w-cw)/2,y0=(h+ch)/2-10;
+  var lift=null;if(anim){var k=(now-anim.t0)/anim.dur;if(k>=1)anim=null;else lift={c:anim.c,k:k};}
+  for(var i=0;i<N;i++){var fromBottom=i,yy=y0-ch-fromBottom*th,xx=x,inChunk=lift&&i<lift.c;
+    if(inChunk){var k2=lift.k,arc=Math.sin(Math.PI*k2);xx=x+arc*cw*0.55;yy=y0-ch-(i+(N-lift.c)*k2)*th-arc*8;}
+    else if(lift){yy=y0-ch-(i-lift.c*lift.k)*th;}
+    cx.fillStyle=inChunk?'#2a3a8f':'#1d2a6e';cx.strokeStyle='rgba(231,195,106,'+(inChunk?0.9:0.35)+')';cx.lineWidth=1;rr(xx,yy,cw,ch,10);cx.fill();cx.stroke();}
+  cx.fillStyle='rgba(231,195,106,.85)';cx.font='600 '+Math.round(cw*0.16)+'px system-ui';cx.textAlign='center';cx.fillText('مُروا',x+cw/2,y0-ch-N*th+ch/2);}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+
+/* ── افقی: اگر صفحه خودش نچرخد، محتوا را خودمان می‌چرخانیم ── */
+$('rot').onclick=function(){var st=$('stage');
+  if(innerWidth>innerHeight){try{TG&&TG.lockOrientation&&TG.lockOrientation();}catch(e){}return;}
+  st.classList.toggle('rot');try{TG&&TG.requestFullscreen&&TG.requestFullscreen();}catch(e){}};
+addEventListener('resize',function(){if(innerWidth>innerHeight)$('stage').classList.remove('rot');});
+window.__morva={ops:ops,L:L,R:R};
+requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
