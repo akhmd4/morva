@@ -79,6 +79,7 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
 .st-card{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(11,18,48,.88);padding:20px}.st-card>div{max-width:440px;text-align:center}.st-card button{margin:4px}
 @media (max-height:500px){.note{position:absolute;left:16px;right:16px;top:var(--t);justify-content:flex-end}#demo{display:none}h1{font-size:19px;margin:0}main{padding-top:calc(4px + var(--t));padding-bottom:var(--b)}p{margin-bottom:4px;font-size:14px}.table{margin:2px 0}}
 @media (prefers-reduced-motion:reduce){.cap.in{animation:none}}
+.tf{margin:18px 0 6px}.tf .mut,.tf .er{text-align:center}.er{color:#ffb0b0;margin:0 0 8px}.ts{padding:14px 2px;border-top:1px solid var(--line)}.ts h2{margin:0 0 6px;font-size:18px;color:var(--gold2)}.ts p{margin:0;line-height:2;white-space:pre-line}.ts.k{padding:14px;margin:0 0 10px;border:1px solid var(--gold2);border-radius:18px;background:rgba(16,30,78,.6)}.ts.c h2{color:inherit}.ts.n{opacity:.85}
 @media (prefers-reduced-motion:reduce){.pk,.fc,.flip>div,.rc .tx{transition:none}}
 </style>
 </head>
@@ -101,7 +102,7 @@ var s, API = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFP
 try { INIT = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || ''; } catch (e) {}
 /** داخل تلگرام: سرور مُروا با ورود امضاشدهٔ تلگرام. بیرون از تلگرام: پیش‌نمایش محلی. */
 function http(q, ok, bad) {
-  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 45000);
+  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, q.action === 'interpret4' ? 150000 : 45000);
   fetch(API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { init: INIT }, req: q }), redirect: 'follow', signal: c ? c.signal : undefined })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { clearTimeout(t); r && r.ok ? ok(r) : bad(r || { error: 'server', msg: 'پاسخ خالی.' }); }, function () { clearTimeout(t); bad({ error: 'network', msg: 'اتصال برقرار نشد.' }); });
 }
@@ -293,9 +294,30 @@ function result(ses) {
   big.forEach(function (d, i) { var r = add(el('div', 'rc')), f = el('div', 'flip' + (d.reversed ? ' v' : '')), n = el('div'), im = img(d.card_id); im.loading = 'eager'; n.appendChild(el('i')); n.appendChild(im); f.appendChild(n); r.appendChild(f); var x = el('div', 'tx'); x.appendChild(el('div', 'pos', d.position)); x.appendChild(el('div', 'mut', sp.mean[d.draw_no - 1])); x.appendChild(el('h2', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', '', d.keywords)); r.appendChild(x);
     setTimeout(function () { f.classList.add('o'); r.classList.add('o'); MorvaStage.tap(0.6); }, 500 + 700 * i); });
   if (rest.length) { var dt = add(el('details')); dt.appendChild(el('summary', '', FA(rest.length) + ' کارتِ دیگر')); rest.forEach(function (d) { var m = el('div', 'mini'), i = img(d.card_id); if (d.reversed) i.className = 'v'; m.appendChild(i); var x = el('div'); x.appendChild(el('div', 'pos', d.position + ' · ' + sp.mean[d.draw_no - 1])); x.appendChild(el('b', '', d.fa + (d.reversed ? ' (وارونه)' : ''))); x.appendChild(el('div', 'mut', d.keywords)); m.appendChild(x); dt.appendChild(m); }); }
-  add(el('p', '', 'حالا یک کارِ کوچک را که در دست خودت است نام ببر. تا انجامش نداده‌ای، همین را دوباره نپرس.')).style.marginTop = '16px';
+  tafsir(ses, D);
   if (s.aim.id !== 'triq' && dark4_(D)) go('نیرویی برای گذر از این', function () { fresh(); aim('triq'); confirm(); });
-  go('پرسشی دیگر', function () { home(); }, s.aim.id !== 'triq' && dark4_(D)); add(el('p', 'mut', 'چیدمان «' + sp.fa + '»، Holistic Tarot، ص ' + sp.src)).style.cssText = 'margin:14px 0 0;text-align:center';
+  go('پرسشی دیگر', function () { home(); }, true); add(el('p', 'mut', 'چیدمان «' + sp.fa + '»، Holistic Tarot، ص ' + sp.src)).style.cssText = 'margin:14px 0 0;text-align:center';
+}
+/* ── ۹. تفسیر فال (روی سرور، از همهٔ بانک‌ها) ── */
+var WKEY = { weak: 'نیرویش هست، ولی کم‌زور شده', inverted: 'معنایش برگشته', negative: 'رو به زیان دارد', late: 'هنوز نرسیده' }, WWHO = { person: 'یک آدم واقعی', self: 'سویی از خودت', both: 'یک آدم، یا سویی از خودت' };
+function tafsir(ses, D) {
+  var me = s, bx = add(el('div', 'tf')), id = 0;
+  function idle(m) { clearInterval(id); bx.textContent = ''; bx.removeAttribute('aria-busy'); var b = el('button', 'go', m ? 'دوباره تفسیر کن' : 'تفسیر فال'); if (m) bx.appendChild(el('p', 'er', m)); b.onclick = once(run); bx.appendChild(b); bx.appendChild(el('p', 'mut', SRV ? 'پرسشت فقط برای همین تفسیر به Gemini می‌رود و در تاریخچه نمی‌ماند.' : 'تفسیر داخل تلگرام کار می‌کند؛ اینجا فقط پیش‌نمایش است.')); if (!SRV) b.disabled = true; }
+  function run() {
+    var n = 0, t = ['کارت‌ها را کنار هم می‌گذارم…', 'همسایه‌ها و عددها را می‌سنجم…', 'با پرسشت می‌خوانمشان…', 'حالا می‌نویسم…'], w = 0, p;
+    bx.textContent = ''; bx.setAttribute('aria-busy', 'true'); bx.appendChild(MorvaOrb.mount(bx, 'sm')); p = el('p', 'mut', t[0]); p.setAttribute('role', 'status'); bx.appendChild(p); MorvaStage.tap(0.4); id = setInterval(function () { p.textContent = t[Math.min(++w, 3)]; }, 9000);
+    (function send() { SRV({ action: 'interpret4', session_id: ses.id, question: (me.text || '').slice(0, 400), topic: me.topic || null, guard: me.guard || null }, function (r) { if (me === s && bx.isConnected) show(r.reading); else clearInterval(id); }, function (e) { if (me !== s || !bx.isConnected) { clearInterval(id); return; } if (/^(network|wait|busy)$/.test(e.error) && ++n < 4) return setTimeout(send, 2500); idle(e.msg || 'تفسیر آماده نشد.'); }); })();
+  }
+  function sec(h, t, c) { var d = el('div', 'ts' + (c ? ' ' + c : '')); d.appendChild(el('h2', '', h)); d.appendChild(el('p', '', t)); bx.appendChild(d); return d; }
+  function show(r) {
+    clearInterval(id); bx.textContent = ''; bx.removeAttribute('aria-busy'); MorvaStage.tap(0.8); if (r.source === 'local') bx.appendChild(el('p', 'mut', 'Gemini اکنون پاسخ نداد؛ این تفسیرِ کوتاه از خود بانک مُرواست.'));
+    var a = sec('جانِ فال', r.core, 'k'); sec('زیرِ ماجرا', r.hidden);
+    r.readings.forEach(function (x) { var d = D[x.draw_no - 1], b = sec(d.fa + (d.reversed ? ' (وارونه)' : ''), x.text, 'c'), g = [WKEY[x.key], WWHO[x.who]].filter(Boolean).join(' · '); b.insertBefore(el('div', 'pos', d.position + (g ? ' · ' + g : '')), b.firstChild); });
+    sec('الگوی کل', r.pattern); sec('اگر همین راه بماند', r.if_stay); sec('اگر چیزی عوض شود', r.if_change); sec('روشن‌ترین کارت: ' + D[r.bright.draw_no - 1].fa, r.bright.text); sec('یک کارِ کوچک', r.action, 'k'); sec('پرسشی برای خودت', r.ask); sec('از دنیای تاروت', r.insight, 'n');
+    if (r.source === 'local') { var b = el('button', 'ln2', 'دوباره با Gemini'); b.onclick = once(run); bx.appendChild(b); }
+    a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  idle();
 }
 (function () { var x = document.createElement('script'); x.src = 'https://telegram.org/js/telegram-web-app.js'; x.async = true; x.onload = function () { try { MorvaStage.tgReady(); var T = Telegram.WebApp; T.ready(); T.expand(); T.isVersionAtLeast('7.7') && T.disableVerticalSwipes(); } catch (e) {} }; document.head.appendChild(x); })();
 window.__r = { get s() { return s; } }; fresh(); home();
