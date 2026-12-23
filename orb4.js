@@ -45,7 +45,7 @@ var MorvaOrb = (function () {
 
 var MorvaGuide = (function () {
   'use strict';
-  var LINES = {}, KEY = 'morva_voice', v = 'f', AC, an, buf, out, pad, wind, cache = {}, cur = null, cap = null, gen = 0;
+  var PK = 0.16, LINES = {}, KEY = 'morva_voice', v = 'f', AC, an, buf, out, pad, wind, cache = {}, cur = null, cap = null, gen = 0;
   try { v = localStorage.getItem(KEY) || 'f'; } catch (e) {}
   function unlock() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); an = AC.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); out = AC.createGain(); out.connect(AC.destination); an.connect(out); } if (AC.state !== 'running') AC.resume(); } catch (e) { AC = null; } }
   function level() { if (!an || !cur || !cur.n) return 0; an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / buf.length) * 5); }
@@ -61,13 +61,28 @@ var MorvaGuide = (function () {
       load(k).then(function (b) { clearTimeout(late); if (g !== gen || me.gone) return; var s = AC.createBufferSource(); s.buffer = b; s.connect(an); s.onended = end; me.n = s; me.t = setTimeout(end, b.duration * 1000 + 700); s.start(); }, function () { clearTimeout(late); if (g === gen && !me.gone) wait(); });
     });
   }
-  /** فقط صدای نفس؛ ساختهٔ همین‌جا. */
-  function bed(onn) {
-    if (!AC) return; if (!onn) { if (pad) { var p = pad; pad = wind = null; try { p.g.gain.setTargetAtTime(0, AC.currentTime, 0.5); setTimeout(function () { p.all.forEach(function (x) { try { x.stop(); } catch (e) {} }); p.g.disconnect(); }, 2500); } catch (e) {} } return; }
-    if (pad || v === 'off') return; var g = AC.createGain(), all = []; g.gain.value = 0; g.gain.setTargetAtTime(1, AC.currentTime, 2); g.connect(out);
-    var b = AC.createBuffer(1, AC.sampleRate * 3, AC.sampleRate), d = b.getChannelData(0), l = 0; for (var i = 0; i < d.length; i++) { l = 0.97 * l + 0.03 * (Math.random() * 2 - 1); d[i] = l * 6; } var s = AC.createBufferSource(), f = AC.createBiquadFilter(), w = AC.createGain(); s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.6; w.gain.value = 0; s.connect(f); f.connect(w); w.connect(g); s.start(); all.push(s); wind = { f: f, g: w }; pad = { g: g, all: all };
+  /** فقط صدای نفس: نویزِ نرم و بم، بسیار آرام‌تر از گوینده؛ ساختهٔ همین‌جا. */
+  function noise() {                                     // نویز صورتی، حلقهٔ بی‌درز
+    var sr = AC.sampleRate, n = sr * 8, x = sr, d = new Float32Array(n + x), b0 = 0, b1 = 0, b2 = 0, sum = 0, i;
+    for (i = 0; i < n + x; i++) { var w = Math.random() * 2 - 1; b0 = 0.99765 * b0 + w * 0.099046; b1 = 0.963 * b1 + w * 0.2965164; b2 = 0.57 * b2 + w * 1.0526913; d[i] = b0 + b1 + b2 + w * 0.1848; }
+    for (i = 0; i < x; i++) { var k = i / x; d[i] = d[i] * Math.sqrt(k) + d[n + i] * Math.sqrt(1 - k); }
+    for (i = 0; i < n; i++) sum += d[i] * d[i]; var g = 0.1 / Math.sqrt(sum / n), buf2 = AC.createBuffer(1, n, sr), o = buf2.getChannelData(0); for (i = 0; i < n; i++) o[i] = d[i] * g; return buf2;
   }
-  function air(vol, freq, sec) { if (!wind) return; var t = AC.currentTime; wind.g.gain.setTargetAtTime(vol, t, sec / 3); wind.f.frequency.setTargetAtTime(freq, t, sec / 2.5); }
+  function bed(onn) {
+    if (!AC) return; if (!onn) { if (pad) { var p = pad; pad = wind = null; try { p.g.gain.setTargetAtTime(0, AC.currentTime, 0.3); setTimeout(function () { try { p.s.stop(); } catch (e) {} p.g.disconnect(); }, 1500); } catch (e) {} } return; }
+    if (pad || v === 'off') return; var s = AC.createBufferSource(), hp = AC.createBiquadFilter(), l1 = AC.createBiquadFilter(), l2 = AC.createBiquadFilter(), w = AC.createGain(), g = AC.createGain();
+    s.buffer = noise(); s.loop = true; hp.type = 'highpass'; hp.frequency.value = 140; l1.type = l2.type = 'lowpass'; l1.frequency.value = l2.frequency.value = 450; l1.Q.value = l2.Q.value = -3; w.gain.value = 0;
+    s.connect(hp); hp.connect(l1); l1.connect(l2); l2.connect(w); w.connect(g); g.connect(out); s.start(); wind = { g: w, a: l1.frequency, b: l2.frequency }; pad = { g: g, s: s };
+  }
+  /** kind: 'in' دم (آرام بالا می‌آید و پیش از پایان محو می‌شود)، 'out' بازدم (نرم آغاز و آهسته خاموش). بدون kind: سکوت. */
+  function air(kind, sec, at) {
+    if (!wind) return; var t = at === undefined ? AC.currentTime : at, G = wind.g.gain;
+    G.cancelScheduledValues(t); if (!kind) { G.setTargetAtTime(0, t, 0.15); return; }
+    var N = 64, c = new Float32Array(N), top = kind === 'in' ? 0.62 : 0.22, peak = kind === 'in' ? PK : PK * 0.85, i;
+    for (i = 0; i < N; i++) { var x = i / (N - 1), y = x < top ? x / top : (1 - x) / (1 - top), e = Math.sin(y * Math.PI / 2); c[i] = peak * e * e; }
+    G.setValueCurveAtTime(c, t + 0.02, sec);
+    [wind.a, wind.b].forEach(function (f) { f.cancelScheduledValues(t); f.setValueAtTime(kind === 'in' ? 320 : 520, t); f.linearRampToValueAtTime(kind === 'in' ? 620 : 260, t + sec); });
+  }
   function voice(x) { if (x !== undefined) { v = x; try { localStorage.setItem(KEY, x); } catch (e) {} if (x === 'off') { hush(); bed(false); } } return v; }
   return { lines: function (o) { LINES = o; }, unlock: unlock, say: say, hush: hush, bed: bed, air: air, voice: voice, level: level, caption: function (e) { cap = e; }, preload: function (ks) { if (AC && v !== 'off') ks.forEach(function (k) { load(k).catch(function () {}); }); } };
 })();
