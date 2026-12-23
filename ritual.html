@@ -96,7 +96,15 @@ var PILE = ['money', 'society', 'love', 'work'];                           // چ
 var WHO = [['زن جوان', 10], ['مرد جوان', 11], ['زن پخته', 12], ['مرد پخته', 13]];
 var TEMPER = [['خلاق و پرانرژی', 'عصا'], ['حساس و عاطفی', 'جام'], ['تیزاندیش و جنگاور', 'شمشیر'], ['کوشا و عملی', 'سکه']];
 var TRAIT = { 32: 'خلاق، پویا', 33: 'بی‌پروا، رقابت‌جو', 34: 'جذاب، خاکی', 35: 'پرشور، اقتدارگرا', 46: 'احساسی، خیال‌پرداز', 47: 'حساس، خوش‌برخورد', 48: 'پرورنده، مهربان', 49: 'دلسوز، دیپلمات', 60: 'جاه‌طلب، سنجیده', 61: 'سلطه‌جو، پرخاشگر', 62: 'چشمگیر، باهوش', 63: 'تحلیلگر، سختگیر', 74: 'کوشا، عملی', 75: 'روشمند، منطقی', 76: 'چاره‌جو، سربلند', 77: 'کارآفرین، قابل اعتماد' };
-var s, SRV = window.__MORVA_SERVER__ || null;
+var s, API = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec', INIT = '';
+try { INIT = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || ''; } catch (e) {}
+/** داخل تلگرام: سرور مُروا با ورود امضاشدهٔ تلگرام. بیرون از تلگرام: پیش‌نمایش محلی. */
+function http(q, ok, bad) {
+  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 45000);
+  fetch(API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { init: INIT }, req: q }), redirect: 'follow', signal: c ? c.signal : undefined })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) { clearTimeout(t); r && r.ok ? ok(r) : bad(r || { error: 'server', msg: 'پاسخ خالی.' }); }, function () { clearTimeout(t); bad({ error: 'network', msg: 'اتصال برقرار نشد.' }); });
+}
+var SRV = window.__MORVA_SERVER__ || (INIT ? http : null); if (INIT) document.getElementById('demo').textContent = '';
 function fresh() { s = { aim: null, term: null, spread: null, text: '', guard: null, yesno: false, reverse: true, topic: null, who: null, tem: null, sig: null, ops: [], n: 78, ses: null, ready: null }; }
 function rid() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join(''); }
 
