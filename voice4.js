@@ -40,10 +40,12 @@
     if (m === 'none') { setTimeout(function () { fail('none'); }, 0); return { stop: end, cancel: end }; }
     if (m === 'live') {
       var R = root.SpeechRecognition || root.webkitSpeechRecognition, r = new R(), txt = '', e0 = null; r.lang = 'fa-IR'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
-      r.onresult = function (e) { var f = []; for (var i = 0; i < e.results.length; i++) f.push(e.results[i][0].transcript); txt = joinResults(f); if (!dead) cb.partial(tidy(txt)); };
-      r.onerror = function (e) { e0 = e.error; }; r.onend = function () { if (dead) return; if (txt) { dead = true; cb.done(tidy(txt)); } else fail(e0 === 'not-allowed' || e0 === 'service-not-allowed' ? 'denied' : e0 === 'audio-capture' ? 'nomic' : e0 === 'network' || e0 === 'language-not-supported' ? 'none' : 'silent'); };
-      end = function () { try { r.abort(); } catch (x) {} }; try { r.start(); } catch (x) { fail('net'); }
-      return { stop: function () { try { r.stop(); } catch (x) {} }, cancel: function () { dead = true; end(); } };
+      var T = 0, got = false; function arm(ms, f) { clearTimeout(T); T = setTimeout(f, ms); }
+      function close() { if (dead) return; if (txt) { dead = true; end(); cb.done(tidy(txt)); } else fail('none'); }
+      r.onresult = function (e) { got = true; arm(5000, function () { try { r.stop(); } catch (x) {} arm(1500, close); }); var f = []; for (var i = 0; i < e.results.length; i++) f.push(e.results[i][0].transcript); txt = joinResults(f); if (!dead) cb.partial(tidy(txt)); };
+      r.onerror = function (e) { e0 = e.error; }; r.onend = function () { clearTimeout(T); if (dead) return; if (txt) { dead = true; cb.done(tidy(txt)); } else fail(e0 === 'not-allowed' || e0 === 'service-not-allowed' ? 'denied' : e0 === 'audio-capture' ? 'nomic' : e0 === 'network' || e0 === 'language-not-supported' ? 'none' : 'silent'); };
+      end = function () { clearTimeout(T); try { r.abort(); } catch (x) {} }; arm(8000, close); try { r.start(); } catch (x) { fail('net'); }
+      return { stop: function () { try { r.stop(); } catch (x) {} arm(1500, close); }, cancel: function () { dead = true; end(); } };
     }
     var AC = root.AudioContext || root.webkitAudioContext, ac = new AC(), st = null, node = null, src = null, ch = [], len = 0, quiet = 0, heard = 0, closed = false, floor = 0.01;
     try { ac.resume(); } catch (x) {}

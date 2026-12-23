@@ -86,7 +86,7 @@ details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;c
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="vo" aria-label="صدای راهنما"></button><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js"></script><script src="lines4.js?v=2"></script><script src="orb4.js?v=5"></script><script src="stage4.js"></script>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=2"></script><script src="orb4.js?v=5"></script><script src="stage4.js"></script>
 <script>
 (function () {
 'use strict';
@@ -156,7 +156,7 @@ async function prelude(first) {
   if (me.live) await breathe(me, true); MorvaOrb.warm(0.55); if (me.live) { await sleep(900); if (me.live) await breathe(me, true); }
   if (first) await line('ground', 1800); MorvaOrb.warm(0.85); await line('open', 900); finish();
 }
-function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { opened = true; MorvaGuide.unlock(); prelude(!met); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
+function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { opened = true; MorvaGuide.unlock(); prelude(true); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
 function home(keep) { if (keep !== true) { fresh(); err(''); return opened ? prelude(false) : gate(); } ask(true); }
 function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
@@ -166,7 +166,8 @@ function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; e
   function open() { tw.classList.remove('bare'); b.hidden = false; if (wr) wr.hidden = true; }
   mic.onOpen(open);
   b.disabled = !t.trim(); b.hidden = !t; a.oninput = function () { b.disabled = mic.busy() || !a.value.trim(); };
-  if (!t) { wr = go('می‌نویسم', function () { open(); a.focus(); }, true); }
+  if (!t) { wr = go('می‌نویسم', function () { mic.end(); open(); a.focus(); }, true); }
+  a.onpointerdown = function () { if (mic.busy()) { mic.end(); a.focus(); } };
   link('در دلم می‌ماند', function () { mic.end(); s.text = ''; read(route4_('')); });
   add(el('p', 'mut', 'اگر حرف بزنی، صدایت فقط برای نوشته‌شدن به سرویس گفتار می‌رود و نگه داشته نمی‌شود.')).style.cssText = 'text-align:center;margin-top:14px;font-size:12px;opacity:.7';
 }
@@ -179,7 +180,7 @@ function micBtn(tw, a) {
   function idle() { MorvaOrb.level(MorvaGuide.level); run = null; wait = false; m.disabled = false; face(a.value.trim() ? 'ادامه بده' : 'بگو تا بنویسم'); }
   m.onclick = function () { if (run) { run.stop(); return; } err(''); MorvaGuide.hush(); MorvaGuide.bed(false); heard = 0; MorvaOrb.level(function () { return heard; }); MorvaStage.pulse(0.5); base = a.value.trim(); a.blur();
     run = MorvaVoice.start(SRV, { level: function (v) { heard = v; lv.style.transform = 'scaleX(' + v.toFixed(2) + ')'; }, partial: put, busy: function () { wait = true; m.disabled = true; face('می‌نویسم…'); }, done: function (t) { put(t); MorvaStage.tap(0.3); idle(); }, fail: function (t) { a.value = base; idle(); opened_(); err(t); if (MorvaVoice.mode(SRV) === 'none') a.focus(); } }); face('گوش می‌دهم · تمام', true); };
-  function end() { if (run) { run.cancel(); run = null; wait = false; } }
+  function end() { if (run) { run.cancel(); idle(); } }
   micBtn.end = end; idle(); return { end: end, busy: function () { return !!run; }, onOpen: function (f) { opened_ = f; } };
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden) MorvaGuide.hush(); if (document.hidden && micBtn.end && document.querySelector('.mic.on')) { micBtn.end(); home(true); } });
