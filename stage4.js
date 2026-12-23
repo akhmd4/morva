@@ -18,7 +18,7 @@ var MorvaStage = (function () {
   function tap(I, pan) { unlock(); H.fire(I, performance.now()); swish(2, I, pan || 0); }
 
   /** فقط تپش، بی‌صدا */
-  function pulse(I) { H.fire(I, performance.now()); }
+  function pulse(I, kind) { H.fire(I, performance.now(), kind); }
 
   function onPass(op, side, I) { var now = performance.now(); H.fire(I, now); swish(op.p.length, I, side === 'R' ? 0.7 : -0.7);
     flying = flying.filter(function (f) { return f.side !== side; }); flying.push({ side: side, p: op.p, c: op.p.reduce(function (a, b) { return a + b; }, 0), t0: now, dur: Math.max(110, Math.min(420, 850 / F.rate(I))) }); }

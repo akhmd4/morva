@@ -90,11 +90,12 @@
   Haptic.prototype.next = function () { if (this.i < this.l.length - 1) this.i++; return this.name(); };
   Haptic.prototype.use = function (n) { var k = this.l.indexOf(n); if (k >= 0) this.i = k; };
   Haptic.prototype.style = function (I) { return I < 0.2 ? 'soft' : I < 0.4 ? 'light' : I < 0.6 ? 'medium' : I < 0.8 ? 'rigid' : 'heavy'; };
-  Haptic.prototype.fire = function (I, now) {
+  /** kind: جنس ضربه برای نفس؛ بدون آن از روی شدت انتخاب می‌شود. */
+  Haptic.prototype.fire = function (I, now, kind) {
     if (now - this.t < 40) return false; this.t = now;
     try { var n = this.name();
-      if (n === 'telegram') this.tg.HapticFeedback.impactOccurred(this.style(I));
-      else if (n === 'vibrate') this.nav.vibrate(Math.round(8 + 24 * clamp(I))); else return false;
+      if (n === 'telegram') this.tg.HapticFeedback.impactOccurred(kind || this.style(I));
+      else if (n === 'vibrate') this.nav.vibrate(Math.round(kind ? 14 + 46 * clamp(I) : 8 + 24 * clamp(I))); else return false;
       return true; } catch (e) { return false; }
   };
 
