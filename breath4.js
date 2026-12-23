@@ -16,15 +16,14 @@
     while (t < END - 0.8) { x = (t - SIP) / (END - SIP); L.push([t, 0.9 * (1 - x) + 0.06, x < 0.2 ? 'heavy' : x < 0.45 ? 'medium' : 'soft']); t += (105 + 620 * Math.pow(x, 1.5)) / U; }
     return L;
   })();
-  /** o: {sec, light(v), pulse(I), air(kind, sec), cue(i), left(sec), alive(), ready(), cues:[sec…], now()} → Promise(true اگر تا پایان رفت) */
+  /** o: {sec, light(v), pulse(I), air(kind, sec), cue(i), left(sec), alive(), paused(), cues:[sec…], now()} → Promise(true اگر تا پایان رفت) */
   function run(o) {
     var now = o.now || function () { return performance.now(); }, last = now(), el = o.from || 0, c = 0, pi = 0, ph = '', q = 0, cues = o.cues || [], lm = -1;
     while (q < cues.length && cues[q] <= el) q++;
     return new Promise(function (ok) {
       (function step() {
         if (!o.alive()) { o.air(); return ok(false); }
-        if (o.ready()) { o.air(); return ok(true); }
-        var t = now(), dt = Math.min(400, t - last); last = t; el += dt / 1000; c += dt / U;     // وقتی صفحه پنهان است ساعت نفس می‌ایستد
+        var t = now(), dt = o.paused && o.paused() ? 0 : Math.min(400, t - last); last = t; el += dt / 1000; c += dt / U;     // وقتی صفحه پنهان است ساعت نفس می‌ایستد
         if (c >= END) { if (el >= o.sec) { o.light(0.3); o.air(); return ok(true); } c -= END; pi = 0; ph = ''; if (q < cues.length && el >= cues[q]) o.cue(q++); }
         var p = phase(c); if (p !== ph) { ph = p; if (p === 'in') o.air('in', IN * U / 1000); else if (p === 'out') o.air('out', (END - SIP) * U / 1000); }
         o.light(light(c)); while (pi < PULSES.length && PULSES[pi][0] <= c) { if (c - PULSES[pi][0] < 0.15) o.pulse(PULSES[pi][1], PULSES[pi][2]); pi++; }

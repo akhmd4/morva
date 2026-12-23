@@ -20,11 +20,12 @@ var MorvaStage = (function () {
   /** فقط تپش، بی‌صدا */
   function pulse(I, kind) { H.fire(I, performance.now(), kind); }
 
+  var MIN = 12;                                               // ص ۲۷۸: چند بار، تا دسته خوب بُر بخورد؛ عددش انتخاب مُرواست
   function onPass(op, side, I) { var now = performance.now(); H.fire(I, now); swish(op.p.length, I, side === 'R' ? 0.7 : -0.7);
     flying = flying.filter(function (f) { return f.side !== side; }); flying.push({ side: side, p: op.p, c: op.p.reduce(function (a, b) { return a + b; }, 0), t0: now, dur: Math.max(110, Math.min(420, 850 / F.rate(I))) }); }
   function off(k) { ids[k] = null; S[k].up(); pads[k].classList.remove('on'); refresh(); }
   function allOff() { if (S) { off('L'); off('R'); } }
-  function refresh() { if (mode === 'play') { var on = S.active(); $('.st-ok').disabled = !S.ops.length || on; if (!on) say(S.ops.length ? '<b>' + fa(S.ops.length) + '</b> بار بُر خورد. ادامه بدهید یا «بس است» را بزنید.' : hint()); } }
+  function refresh() { if (mode === 'play') { var on = S.active(); var m = MIN - S.ops.length; $('.st-ok').disabled = m > 0 || on; if (!on) say(!S.ops.length ? hint() : m > 0 ? 'هنوز <b>' + fa(m) + '</b> بار دیگر تا دسته خوب بُر بخورد.' : '<b>' + fa(S.ops.length) + '</b> بار بُر خورد. ادامه بدهید یا «بس است» را بزنید.'); } }
   function say(h) { if (h !== lastSay) { lastSay = h; $('.st-msg').innerHTML = h; } }
   function hint() { return [S.L.cal, S.R.cal].some(function (x) { return x && x.src === 'rub'; }) ? 'این گوشی فشار را نشان نمی‌دهد: شست‌ها را روی دو خانه <b>بمالید</b>.' : 'هر دو شست را <b>هم‌زمان</b> روی دو خانه نگه دارید. محکم‌تر: تندتر.'; }
 
@@ -42,7 +43,7 @@ var MorvaStage = (function () {
     root.addEventListener('contextmenu', function (e) { e.preventDefault(); }); root.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false }); addEventListener('resize', layout);
     $('.st-r').onclick = function () { want = !want; this.textContent = want ? 'عمودی' : 'افقی'; try { var T = H.tg; if (want && H.l[0] === 'telegram' && T.isVersionAtLeast('8.0') && /ios|android/.test(T.platform) && !T.isFullscreen) T.requestFullscreen(); } catch (e) {} layout(); };
     $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? '🔊' : '🔇'; unlock(); }; $('.st-c').onclick = startCal;
-    $('.st-ok').onclick = function () { if (mode !== 'play' || !S.ops.length || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
+    $('.st-ok').onclick = function () { if (mode !== 'play' || S.ops.length < MIN || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
   }
   function layout() { var r = want && innerHeight > innerWidth, s = $('.st-in').style; $('.st-in').classList.toggle('rot', r); s.width = r ? innerHeight + 'px' : ''; s.height = r ? innerWidth + 'px' : ''; s.transform = r ? 'translateX(' + innerWidth + 'px) rotate(90deg)' : ''; }
 
@@ -74,7 +75,7 @@ var MorvaStage = (function () {
     back.forEach(pile); pile({ n: Math.max(8, N - fc), x: g.x, y: g.y, s: spr.a }); front.forEach(pile); }
   function loop() { if (mode === 'off') return; var now = performance.now(), dt = Math.min(.1, (now - prev) / 1000); prev = now;
     if (mode === 'cal') { S.L.tick(now, dt); S.R.tick(now, dt); calTick(now, dt); }
-    else if (mode === 'play') { S.tick(now, dt); if (S.active()) say(S.full() ? 'دسته کاملاً بُر خورده؛ دست بردارید.' : '<b>' + fa(S.ops.length) + '</b> بار' + (S.ops.length >= 12 ? ' · هر وقت حس کردید بس است، دست بردارید' : '')); else if (S.L.down || S.R.down) say('شستِ دیگر را هم بگذارید.'); }
+    else if (mode === 'play') { S.tick(now, dt); if (S.active()) say(S.full() ? 'دسته کاملاً بُر خورده؛ دست بردارید.' : '<b>' + fa(S.ops.length) + '</b> بار' + (S.ops.length >= MIN ? ' · هر وقت حس کردید بس است، دست بردارید' : '')); else if (S.L.down || S.R.down) say('شستِ دیگر را هم بگذارید.'); }
     ['L', 'R'].forEach(function (k) { pads[k].firstElementChild.style.transform = 'scaleY(' + S[k].I.toFixed(3) + ')'; }); draw(now); requestAnimationFrame(loop); }
 
   function open(n, title, done) { if (!root) build(); N = n; cb = done; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
