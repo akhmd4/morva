@@ -29,6 +29,9 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
 .lb{font-weight:700;margin:0}
 textarea{width:100%;min-height:128px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(6,13,38,.6);color:var(--txt);font:inherit;font-size:17px;resize:none}
 textarea:focus{outline:2px solid var(--gold2)}textarea::placeholder{color:#8792b8}
+.tw{position:relative}.tw textarea{padding-bottom:64px;min-height:170px;display:block}
+.mic{position:absolute;left:10px;bottom:10px;min-height:46px;padding:4px 16px;border-radius:23px;border:1px solid var(--gold);color:var(--gold2);background:rgba(16,30,78,.95);display:flex;align-items:center;gap:8px;overflow:hidden}
+.mic i{position:absolute;inset:0;background:rgba(212,175,55,.45);transform-origin:right;transform:scaleX(0);transition:transform .1s}.mic svg,.mic span{position:relative}.mic.on{border-color:#ff9d9d;color:#fff}.mic:disabled{opacity:.7}
 .ln2{display:block;margin:14px auto 0;min-height:44px;padding:6px 12px;color:var(--mut);text-decoration:underline;font-size:14.5px}
 .pt{margin:0 0 8px;padding:0;list-style:none}.pt li{padding:9px 0;border-bottom:1px solid var(--line)}
 .mini{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.mini img{width:44px;height:75px;border-radius:5px;border:1px solid var(--gold);background:#f3ead2;flex:none}.mini img.v{transform:rotate(180deg)}.mini div{line-height:1.6}
@@ -72,7 +75,7 @@ details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;c
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><button type="button" id="back" hidden>برگشت</button></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="stage4.js"></script>
+<script src="feel.js"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js"></script><script src="stage4.js"></script>
 <script>
 (function () {
 'use strict';
@@ -116,11 +119,25 @@ function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + 
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
 function home(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
   page('چه در دلت است؟', 'همان‌طور که به یک دوست می‌گویی، در یک جمله بنویس.');
-  var a = add(el('textarea')); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
-  var b = go('بپرس', function () { a.blur(); s.text = a.value; read(route4_(a.value)); }); b.disabled = !t.trim(); a.oninput = function () { b.disabled = !a.value.trim(); };
-  go('در دلم می‌ماند', function () { s.text = ''; read(route4_('')); }, true);
-  add(el('p', 'mut', 'نوشته‌ات از این گوشی بیرون نمی‌رود.')).style.cssText = 'text-align:center;margin-top:16px';
+  var tw = add(el('div', 'tw')), a = el('textarea'); tw.appendChild(a); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
+  var mic = micBtn(tw, a);
+  var b = go('بپرس', function () { mic.end(); a.blur(); s.text = a.value; read(route4_(a.value)); }); b.disabled = !t.trim(); a.oninput = function () { b.disabled = mic.busy() || !a.value.trim(); };
+  go('در دلم می‌ماند', function () { mic.end(); s.text = ''; read(route4_('')); }, true);
+  add(el('p', 'mut', 'نوشته‌ات از این گوشی بیرون نمی‌رود. اگر حرف بزنی، صدایت فقط برای نوشته‌شدن به سرویس گفتار (گوگل یا اپل) می‌رود و مُروا نگهش نمی‌دارد.')).style.cssText = 'text-align:center;margin-top:16px';
 }
+/** دکمهٔ دیکته: متن در همان کادر می‌آید و پیش از پرسیدن قابل ویرایش است. */
+function micBtn(tw, a) {
+  var m = el('button', 'mic'), lv = el('i'), lb = el('span'), run = null, wait = false, base = '';
+  m.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'; m.insertBefore(lv, m.firstChild); m.appendChild(lb); tw.appendChild(m);
+  function face(t, on) { lb.textContent = t; m.classList.toggle('on', !!on); a.readOnly = !!on || wait; if (!on) lv.style.transform = ''; a.oninput && a.oninput(); }
+  function put(t) { a.value = (base + (base && t ? ' ' : '') + t).slice(0, 400); a.scrollTop = a.scrollHeight; }
+  function idle() { run = null; wait = false; m.disabled = false; face(a.value.trim() ? 'ادامه بده' : 'بگو تا بنویسم'); }
+  m.onclick = function () { if (run) { run.stop(); return; } err(''); MorvaStage.tap(0.4); base = a.value.trim(); a.blur();
+    run = MorvaVoice.start(SRV, { level: function (v) { lv.style.transform = 'scaleX(' + v.toFixed(2) + ')'; }, partial: put, busy: function () { wait = true; m.disabled = true; face('می‌نویسم…'); }, done: function (t) { put(t); MorvaStage.tap(0.3); idle(); }, fail: function (t) { a.value = base; idle(); err(t); if (MorvaVoice.mode(SRV) === 'none') a.focus(); } }); face('گوش می‌دهم · تمام', true); };
+  function end() { if (run) { run.cancel(); run = null; wait = false; } }
+  micBtn.end = end; idle(); return { end: end, busy: function () { return !!run; } };
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden && micBtn.end && document.querySelector('.mic.on')) { micBtn.end(); home(true); } });
 function read(r) { if (r.stop) return stop(r.stop); s.topic = r.topic; s.term = r.term; s.guard = r.guard; s.yesno = r.yesno; aim(r.aim); confirm(); }
 function aim(id) { s.aim = aim4_(id); s.spread = s.aim.spread; }
 function q4() { return s.guard ? GUARD_Q4_[s.guard] : s.topic ? s.aim.q.replace('این موضوع', AREA[s.topic][0]) : s.aim.q; }
