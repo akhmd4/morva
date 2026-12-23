@@ -1,7 +1,7 @@
 /* مُروا · میزِ بُر زدن با دو شست. MorvaStage.open(n, cb) → cb(ops). بدون شبکه. */
 var MorvaStage = (function () {
   'use strict';
-  var F = MorvaFeel, KEY = 'morva_feel_v2', $ = function (q) { return root.querySelector(q); }, root, S, H = new F.Haptic(window), pads, ids = { L: null, R: null }, mode = 'off', cal, cb, prev = 0, flying = [], N = 78, want = false, AC, noise, sound = true, lastSay;
+  var F = MorvaFeel, KEY = 'morva_feel_v2', $ = function (q) { return root.querySelector(q); }, root, S, H = new F.Haptic(window), pads, ids = { L: null, R: null }, mode = 'off', skipCal = false, cal, cb, prev = 0, flying = [], N = 78, want = false, AC, noise, sound = true, lastSay;
   var fa = function (x) { return Number(x).toLocaleString('fa', { maximumFractionDigits: 1 }); };
   function store(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(KEY) || 'null'); localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { return null; } }
   function tgReady() { var h = new F.Haptic(window); if (h.l[0] === 'telegram') { H = h; var c = store(); if (c && c.hap) H.use(c.hap); } }
@@ -26,7 +26,7 @@ var MorvaStage = (function () {
   function allOff() { if (S) { off('L'); off('R'); } }
   function refresh() { if (mode === 'play') { var on = S.active(); $('.st-ok').disabled = !S.ops.length || on; if (!on) say(S.ops.length ? '<b>' + fa(S.ops.length) + '</b> بار بُر خورد. ادامه بدهید یا «بس است» را بزنید.' : hint()); } }
   function say(h) { if (h !== lastSay) { lastSay = h; $('.st-msg').innerHTML = h; } }
-  function hint() { return [S.L.cal, S.R.cal].some(function (x) { return x && x.src === 'rub'; }) ? 'این گوشی فشار را نشان نمی‌دهد: شست‌ها را روی دو خانه <b>بمالید</b>.' : 'هر دو شست را بگذارید. محکم‌تر: تندتر.'; }
+  function hint() { return [S.L.cal, S.R.cal].some(function (x) { return x && x.src === 'rub'; }) ? 'این گوشی فشار را نشان نمی‌دهد: شست‌ها را روی دو خانه <b>بمالید</b>.' : 'هر دو شست را <b>هم‌زمان</b> روی دو خانه نگه دارید. محکم‌تر: تندتر.'; }
 
   function build() {
     root = document.createElement('div'); root.className = 'stage4'; root.hidden = true;
@@ -42,7 +42,7 @@ var MorvaStage = (function () {
     root.addEventListener('contextmenu', function (e) { e.preventDefault(); }); root.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false }); addEventListener('resize', layout);
     $('.st-r').onclick = function () { want = !want; this.textContent = want ? 'عمودی' : 'افقی'; try { var T = H.tg; if (want && H.l[0] === 'telegram' && T.isVersionAtLeast('8.0') && /ios|android/.test(T.platform) && !T.isFullscreen) T.requestFullscreen(); } catch (e) {} layout(); };
     $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? '🔊' : '🔇'; unlock(); }; $('.st-c').onclick = startCal;
-    $('.st-ok').onclick = function () { if (!S.ops.length || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
+    $('.st-ok').onclick = function () { if (mode !== 'play' || !S.ops.length || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
   }
   function layout() { var r = want && innerHeight > innerWidth, s = $('.st-in').style; $('.st-in').classList.toggle('rot', r); s.width = r ? innerHeight + 'px' : ''; s.height = r ? innerWidth + 'px' : ''; s.transform = r ? 'translateX(' + innerWidth + 'px) rotate(90deg)' : ''; }
 
@@ -78,7 +78,7 @@ var MorvaStage = (function () {
     ['L', 'R'].forEach(function (k) { pads[k].firstElementChild.style.transform = 'scaleY(' + S[k].I.toFixed(3) + ')'; }); draw(now); requestAnimationFrame(loop); }
 
   function open(n, title, done) { if (!root) build(); N = n; cb = done; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
-    var c = store(); if (c) { S.L.cal = c.L; S.R.cal = c.R; H.use(c.hap); play(); } else { mode = 'ask'; card('گوشی را در دو دست بگیرید، بهتر است افقی. اول چهار ثانیه دستِ شما را می‌شناسم: دو ثانیه آرام، دو ثانیه محکم.', [['شروع', startCal], ['بدون تنظیم', play]]); }
+    var c = store(); if (c) { S.L.cal = c.L; S.R.cal = c.R; H.use(c.hap); play(); } else if (skipCal) play(); else { mode = 'ask'; card('گوشی را در دو دست بگیرید، بهتر است افقی. اول چهار ثانیه دستِ شما را می‌شناسم: دو ثانیه آرام، دو ثانیه محکم.', [['شروع', startCal], ['بدون تنظیم', function () { skipCal = true; play(); }]]); }
     prev = performance.now(); requestAnimationFrame(loop); }
   var api = { open: open, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
 })();
