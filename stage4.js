@@ -57,7 +57,7 @@ var MorvaStage = (function () {
     if (cal.t >= 2) { if (!cal.ph) { cal.ph = 1; cal.t = 0; } else { S.L.cal = F.calibrate(cal.d[0].L, cal.d[1].L); S.R.cal = F.calibrate(cal.d[0].R, cal.d[1].R); mode = 'ask'; allOff(); ask(); } } }
   function ask() { function fin() { store({ L: S.L.cal, R: S.R.cal, hap: H.name() }); play(); }
     if (H.name() === 'sound') return fin();
-    card('لرزش را حس کردید؟', [['بله', fin], ['نه', function () { H.next(); if (H.name() === 'sound') return fin(); H.fire(1, performance.now()); ask(); }]]); }
+    card('لرزش را حس کردید؟', [['بله', fin], ['نه', function () { card('آیفون: در تنظیمات گوشی، «Sounds & Haptics»، گزینهٔ «System Haptics» باید روشن باشد. اندروید: لرزشِ لمس را در تنظیمات صدا روشن کن.', [['دوباره بلرزان', function () { H.fire(1, performance.now()); ask(); }], ['ادامه', fin]]); }]]); }
   function play() { allOff(); mode = 'play'; card(); refresh(); }
 
   /* نقاشی */

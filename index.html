@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=1"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -254,8 +254,9 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       <h1>مُروا</h1>
       <p>تو نیت می‌کنی، تو لحظه را انتخاب می‌کنی،<br>مُروا روایت می‌کند.</p>
     </div>
+    <div id="shopbar"></div>
     <div class="tiles">
-      <button id="b-ritual" class="tile main hidden" type="button"><span class="ic">🕯️</span><span class="tx"><b>آیین تازهٔ تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
+      <button id="b-ritual" class="tile main hidden" type="button"><span class="ic">🕯️</span><span class="tx"><b>آیین تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
       <button id="b-begin" class="tile main" type="button"><span class="ic">✨</span><span class="tx"><b>فال با مُروا</b><span>تاروت یا حافظ؛ لحظهٔ کشیدن کارت با توست</span></span></button>
       <button id="b-daily" class="tile" type="button"><span class="ic">☀️</span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
       <button id="b-history" class="tile" type="button"><span class="ic">🕮</span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
@@ -263,6 +264,8 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <div class="foot">
       <p class="small" id="disc1"></p>
       <button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>
+      <button id="b-hx" type="button" class="linkbtn hidden">آزمون لرزش</button>
+      <p class="small hidden" id="hx-out"></p>
     </div>
   </section>
 
@@ -459,7 +462,8 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   var FA = function (n) { return Number(n).toLocaleString('fa-IR'); };
 
   /* ── تلگرام ── */
-  function hap(kind) { try { if (!TG || !TG.HapticFeedback) return; if (kind === 'ok') TG.HapticFeedback.notificationOccurred('success'); else if (kind === 'sel') TG.HapticFeedback.selectionChanged(); else TG.HapticFeedback.impactOccurred(kind || 'light'); } catch (x) {} }
+  var HX = new MorvaFeel.Haptic(window);
+  function hap(kind) { var st = kind === 'ok' ? 'heavy' : kind === 'sel' ? 'light' : kind || 'light'; HX.fire({ light: .3, medium: .55, heavy: 1 }[st] || .5, performance.now(), st); }
   try {
     if (TG) {
       TG.ready(); TG.expand();
@@ -490,6 +494,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     try { if (TG && TG.BackButton) { if (on) TG.BackButton.show(); else TG.BackButton.hide(); } } catch (x) {}
   }
   function back() {
+    if (MorvaShop.isOpen()) { MorvaShop.back(); return; }
     if (!canBack()) return;
     hap('light');
     if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { resetSession(); }   // پیش از آغاز: جلسهٔ آماده رها می‌شود
@@ -527,21 +532,32 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   call({ action: 'boot' }, function (r) {
     CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
     buildDecks(); buildSpreads(); buildNums();
-    $('b-ritual').classList.toggle('hidden', !(r.owner && TG && TG.initData));   // نسخهٔ آزمایشی: فقط صاحب ربات
+    $('b-ritual').classList.toggle('hidden', !((r.v4 || r.owner) && TG && TG.initData)); V4 = !!((r.v4 || r.owner) && TG && TG.initData);
+    if (r.pay) MorvaShop.load(refreshShop); else MorvaShop.off();
+    $('b-hx').classList.toggle('hidden', !r.owner);
     show('s-home');
     var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
     if (sp === 'daily') openDaily(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
+  /* ── هدیه و ستاره ── */
+  var V4 = false;
+  MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
+  function openRitual() { hap('light'); location.href = 'ritual.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
+  function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else { begin(); state.deck = i === 'hafez' ? 'hafez' : 'tarot'; refreshDeckSel(); } }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'daily'); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
+  function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
+  /* صاحب ربات: لرزش از کدام راه می‌رود؟ */
+  $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'راه: ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · پل: ' + (HX.px ? 'هست' : 'نیست')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
   $('b-begin').onclick = begin;
-  $('b-ritual').onclick = function () { hap('light'); location.href = 'ritual.html?v=3#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); };
+  $('b-ritual').onclick = openRitual;
   $('b-daily').onclick = openDaily;
   $('b-history').onclick = openHistory;
   $('b-hist-top').onclick = openHistory;
-  $('b-home').onclick = function () { resetSession(); stack = []; show('s-home'); };
-  $('b-daily-home').onclick = function () { stack = []; show('s-home'); };
+  $('b-home').onclick = function () { resetSession(); stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
+  $('b-daily-home').onclick = function () { stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
 
-  function begin() { hap('light'); resetSession(); refreshDeckSel(); show('s-deck', true); }
+  function begin() { hap('light'); if (MorvaShop.on()) MorvaShop.load(refreshShop); resetSession(); refreshDeckSel(); show('s-deck', true); }
 
   /* ── گام ۱: دسته ── */
   function buildDecks() {
@@ -581,7 +597,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   $('b-deck-next').onclick = function () {
     state.reverse = state.deck === 'hafez' ? false : $('c-rev').getAttribute('aria-checked') === 'true';
     if (state.deck === 'hafez') state.spread = 'one';
-    hap('light'); show('s-num', true);
+    hap('light'); withPass(state.deck === 'hafez' ? 'hafez' : 'tarot', function () { show('s-num', true); });
   };
 
   /* ── گام ۲: عدد ── */
@@ -853,7 +869,8 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function faDate(day) {
     try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z')); } catch (x) { return day; }
   }
-  function openDaily() {
+  function openDaily() { withPass('daily', openDailyNow); }
+  function openDailyNow() {
     hap('light'); show('s-daily', true);
     $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
     call({ action: 'daily' }, function (r) {

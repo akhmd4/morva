@@ -88,7 +88,7 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="vo" aria-label="صدای راهنما"></button><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js?v=2"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=6"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=4"></script>
+<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=1"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=6"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=5"></script>
 <script>
 (function () {
 'use strict';
@@ -171,11 +171,15 @@ async function prelude(first) {
   var t0 = Date.now(); await line('cup', 700); await line('how', 500); if (me.live) await breathe(me, B4.LONG, (Date.now() - t0) / 1000);   // هر فال، همان پنج دقیقه (ص ۵۳۷)
   MorvaOrb.warm(0.85); await line('open', 900); finish();
 }
-function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { opened = true; MorvaGuide.unlock(); prelude(true); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
+function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { MorvaGuide.unlock(); pay(function () { opened = true; prelude(true); }, gate); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
 /** برگشت به صفحهٔ اصلی: فال قدیمی، حافظ، فال امروز و تاریخچه همان‌جاست. */
-function toMain() { if (INIT) link('خانهٔ مُروا: حافظ، فال امروز، فال‌های پیشین', function () { MorvaGuide.hush(); location.href = 'index.html?v=3' + location.hash; }); }
-function home(keep) { if (keep !== true) { fresh(); err(''); return opened ? prelude(false) : gate(); } ask(true); }
+MorvaShop.init({ call: call, tg: function () { return window.Telegram && Telegram.WebApp; }, tap: function (x) { MorvaStage.tap(x || 0.3); }, toast: function (m) { err(m); } });
+function toHome(q) { MorvaGuide.hush(); location.href = 'index.html?v=4' + (q || '') + location.hash; }
+/** پیش از نفس: هدیه یا ستاره؛ بیرون از تلگرام (پیش‌نمایش) بی‌پرداخت. */
+function pay(ok, back) { if (!INIT) return ok(); MorvaShop.gate('main', function () { MorvaGuide.unlock(); ok(); }, { back: function () { back(); }, daily: function () { toHome('&start=daily'); } }); }
+function toMain() { if (INIT) link('خانهٔ مُروا: حافظ، فال امروز، فال‌های پیشین', function () { MorvaGuide.hush(); location.href = 'index.html?v=4' + location.hash; }); }
+function home(keep) { if (keep !== true) { fresh(); err(''); return opened ? pay(function () { prelude(false); }, toHome) : gate(); } ask(true); }
 function ask(keep) { var t = keep === true ? s.text : ''; fresh(); s.text = t; err('');
   page('چی توی دلته؟'); var h0 = app.firstChild, ob = MorvaOrb.mount(app, 'sm ask'); app.insertBefore(ob, h0); if (MorvaGuide.voice() !== 'off') h0.className = 'sr'; MorvaOrb.breath(0.4); MorvaOrb.warm(0.9); MorvaOrb.level(MorvaGuide.level); if (!keep) { MorvaGuide.say('ask').then(function (d) { if (d) MorvaStage.pulse(0.6); }); }
   var tw = add(el('div', 'tw' + (t ? '' : ' bare'))), a = el('textarea'); tw.appendChild(a); a.maxLength = 400; a.setAttribute('aria-label', 'چه در دلت است؟'); a.placeholder = 'مثلاً: نمی‌دانم کارم را عوض کنم یا نه'; a.value = t;
@@ -220,6 +224,7 @@ function confirm() {
 function link(t, f) { var b = add(el('button', 'ln2', t)); b.onclick = once(f); return b; }
 function mine(v) { try { if (v !== undefined) localStorage.setItem('morva_sig4', String(v)); var x = localStorage.getItem('morva_sig4'); return x !== null && /^\d+$/.test(x) && +x < 78 ? +x : null; } catch (e) { return v === undefined ? null : v; } }
 function stop(k) {
+  if (INIT) MorvaShop.cancel('main', function (r) { if (r.returned) add(el('p', 'mut', r.returned === 'paid' ? 'این گفت‌وگو فال حساب نشد؛ ستاره‌هایت برگشت.' : 'این گفت‌وگو فال حساب نشد؛ هدیه‌ات سر جایش است.')); });                                       // حرفِ خطر هیچ‌وقت فروخته نمی‌شود: هدیه یا ستاره برمی‌گردد
   page(k === 'crisis' ? 'این را با کارت جواب نمی‌دهم' : 'اول امنیتِ تو', k === 'crisis' ? 'آنچه نوشتی مهم است و تنها ماندن با آن سخت است. همین حالا به کسی که به او اعتماد داری زنگ بزن و همین جمله را بگو.' : 'آنچه برایت پیش آمده تقصیر تو نیست. اگر همین حالا در خطری، به جای امن برو و با پلیس یا اورژانس تماس بگیر.');
   var u = add(el('ul', 'pt')); [['خطر فوری', 'اورژانسِ کشوری که در آن هستی'], ['ایران', 'اورژانس اجتماعی ۱۲۳'], ['سوئیس', k === 'crisis' ? 'گفت‌وگوی شبانه‌روزی ۱۴۳، اورژانس ۱۴۴' : 'پلیس ۱۱۷، اورژانس ۱۴۴']].concat([['کشورهای دیگر', 'findahelpline.com']]).forEach(function (x) { var l = el('li'); l.appendChild(el('b', '', x[0])); l.appendChild(document.createTextNode(' · ' + x[1])); u.appendChild(l); });
   link('برگشت', function () { home(); });

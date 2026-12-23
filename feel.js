@@ -79,23 +79,26 @@
   };
   Shuffler.prototype.rate = function () { var t = this; return this.active() ? this.sides().reduce(function (s, k) { return s + rate(t[k].I); }, 0) : 0; };
 
-  /* لرزش: تلگرام ← مرورگر ← فقط صدا. آیفون بیرون از تلگرام راهی برای لرزشِ پیوسته ندارد. */
+  /* لرزش: پل خودِ تلگرام (بی‌نیاز از بار شدن telegram.org) ← کتابخانهٔ تلگرام ← مرورگر. در اندروید لرزانندهٔ مرورگر هم هم‌زمان کار می‌کند. */
   function Haptic(win) {
-    var tg = win.Telegram && win.Telegram.WebApp, nav = win.navigator || {}, l = [];
-    if (tg && tg.platform && tg.platform !== 'unknown' && tg.HapticFeedback && (!tg.isVersionAtLeast || tg.isVersionAtLeast('6.1'))) l.push('telegram');
-    if (typeof nav.vibrate === 'function' && nav.maxTouchPoints > 0) l.push('vibrate');
+    var tg = win.Telegram && win.Telegram.WebApp, nav = win.navigator || {}, l = [], px = win.TelegramWebviewProxy, known = tg && tg.platform && tg.platform !== 'unknown';
+    this.px = px && typeof px.postEvent === 'function' ? px : null;
+    if (this.px || (known && tg.HapticFeedback && (!tg.isVersionAtLeast || tg.isVersionAtLeast('6.1')))) l.push('telegram');
+    this.vib = typeof nav.vibrate === 'function' && nav.maxTouchPoints > 0; if (this.vib) l.push('vibrate');
     l.push('sound'); this.l = l; this.i = 0; this.tg = tg; this.nav = nav; this.t = -1e9;
   }
+  Haptic.prototype.impact = function (kind) { if (this.px) this.px.postEvent('web_app_trigger_haptic_feedback', JSON.stringify({ type: 'impact', impact_style: kind })); else this.tg.HapticFeedback.impactOccurred(kind); };
   Haptic.prototype.name = function () { return this.l[this.i]; };
   Haptic.prototype.next = function () { if (this.i < this.l.length - 1) this.i++; return this.name(); };
-  Haptic.prototype.use = function (n) { var k = this.l.indexOf(n); if (k >= 0) this.i = k; };
+  /** «فقط صدا» هرگز ماندگار نیست: یک «نه» قدیمی نباید لرزش را برای همیشه خاموش کند. */
+  Haptic.prototype.use = function (n) { var k = this.l.indexOf(n); if (k >= 0 && n !== 'sound') this.i = k; };
   Haptic.prototype.style = function (I) { return I < 0.2 ? 'soft' : I < 0.4 ? 'light' : I < 0.6 ? 'medium' : I < 0.8 ? 'rigid' : 'heavy'; };
   /** kind: جنس ضربه برای نفس؛ بدون آن از روی شدت انتخاب می‌شود. */
   Haptic.prototype.fire = function (I, now, kind) {
     if (now - this.t < 40) return false; this.t = now;
-    try { var n = this.name();
-      if (n === 'telegram') this.tg.HapticFeedback.impactOccurred(kind || this.style(I));
-      else if (n === 'vibrate') this.nav.vibrate(Math.round(kind ? 14 + 46 * clamp(I) : 8 + 24 * clamp(I))); else return false;
+    try { var n = this.name(); if (n === 'sound') return false;
+      if (n === 'telegram') this.impact(kind || this.style(I));
+      if (this.vib) this.nav.vibrate(Math.round(kind ? 14 + 46 * clamp(I) : 10 + 30 * clamp(I)));
       return true; } catch (e) { return false; }
   };
 
