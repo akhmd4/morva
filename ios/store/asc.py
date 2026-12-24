@@ -114,4 +114,14 @@ for k, chf in PRICE.items():
             new('/v1/inAppPurchasePriceSchedules', 'inAppPurchasePriceSchedules', None, inc=[{'type': 'inAppPurchasePrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'inAppPurchasePricePoint': rel('inAppPurchasePricePoints', p['id']), 'inAppPurchaseV2': rel('inAppPurchases', i)}}], inAppPurchase=rel('inAppPurchases', i), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'inAppPurchasePrices', 'id': '${p}'}]})
 for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'): print(x['attributes']['productId'], x['attributes']['state'], price(x['id']))
 for x in every(f'/v1/builds?filter[app]={APP}&limit=5'): print('Build', x['attributes']['version'], x['attributes']['processingState'])
+# TestFlight: interne Gruppe nur mit dem Kontoinhaber selbst; keine Adresse wird ausgegeben
+g = [x for x in every(f'/v1/apps/{APP}/betaGroups') if x['attributes']['isInternalGroup']]
+gid = g[0]['id'] if g else (new('/v1/betaGroups', 'betaGroups', {'name': 'Intern', 'isInternalGroup': True, 'hasAccessToAllBuilds': True}, app=rel('apps', APP)) or {'data': {'id': ''}})['data']['id']
+if gid and not every(f'/v1/betaGroups/{gid}/betaTesters'):
+    me = [u for u in every('/v1/users?limit=50') if 'ACCOUNT_HOLDER' in u['attributes']['roles']]
+    if me:
+        u = me[0]['attributes']; new('/v1/betaTesters', 'betaTesters', {'email': u['username'], 'firstName': u['firstName'], 'lastName': u['lastName']}, betaGroups={'data': [{'type': 'betaGroups', 'id': gid}]})
+print('Tester intern:', len(every(f'/v1/betaGroups/{gid}/betaTesters')) if gid else 0)
+bs = [b for b in every(f'/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=5') if b['attributes']['processingState'] == 'VALID']
+if bs: call('PATCH', f"/v1/appStoreVersions/{ver['id']}/relationships/build", rel('builds', bs[0]['id'])); print('Version 1.0.0 nutzt Build', bs[0]['attributes']['version'])
 print('Fehler:', bad); sys.exit(1 if bad else 0)
