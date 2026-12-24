@@ -115,7 +115,14 @@
     $('hz-q').textContent = topic >= 0 ? ASK[topic] : ''; $('hz-kheyr').classList.toggle('hidden', topic !== 0 && topic !== 1);
   }
   function open() {
-    build(); topic = -1; manual = false; S = null; busy = false; $('hz-in').value = ''; $('hz-care').classList.add('hidden'); chips(); C.reset(); C.show('s-hz', true);
+    build(); topic = -1; manual = false; S = null; busy = false; $('hz-in').value = ''; $('hz-care').classList.add('hidden'); chips(); C.reset();
+    C.withPass('hafez', function () { C.show('s-hzp', true); if (warm) ready(); else MorvaPrelude.gate(function () { warm = true; ready(); }); });
+  }
+  /** همان آمادگیِ تاروت، روی زمرد؛ بعد نیت. */
+  var warm = false, seen = false;
+  function ready() {
+    var first = !seen; seen = true;
+    MorvaPrelude.run(first, function () { C.show('s-hz'); });
   }
   function intentText() { var t = $('hz-in').value.replace(/\s+/g, ' ').trim(); return ((topic >= 0 ? 'موضوع نیت: ' + TOP[topic] + '. ' : '') + t).slice(0, 300).trim(); }
   function go() {

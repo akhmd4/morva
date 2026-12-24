@@ -29,12 +29,10 @@ button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
 .lb{font-weight:700;margin:0}
 textarea{width:100%;min-height:128px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(6,13,38,.6);color:var(--txt);font:inherit;font-size:17px;resize:none}
 textarea:focus{outline:2px solid var(--gold2)}textarea::placeholder{color:#8792b8}
-.scene{position:fixed;top:0;right:0;bottom:0;left:0;z-index:15;background:radial-gradient(80% 50% at 50% 42%,#122054,#081030 60%,#040820);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--t) 20px calc(20px + var(--b));touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .orb{display:block;width:min(96vw,62vh);aspect-ratio:1;flex:none}.orb.sm{width:min(74vw,250px);margin:-14px auto -26px}
 .cap{min-height:4.2em;max-width:20em;margin:0;text-align:center;font-size:21px;line-height:1.9;opacity:0;text-wrap:balance}.cap.in{opacity:1;animation:capin 1.1s ease both}@keyframes capin{from{opacity:0;transform:translateY(8px);filter:blur(5px)}}
 .cnt{height:1.6em;color:var(--mut);font-size:15px;text-align:center}
 .sc-t{position:absolute;top:calc(8px + var(--t));left:12px;right:12px;display:flex;justify-content:space-between}.sc-t button,#back{min-height:44px;min-width:44px;padding:4px 12px;color:var(--mut);font-size:14.5px}
-.start{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;font-size:19px;color:var(--gold2)}
 @media (max-height:500px){.scene{flex-direction:row;gap:24px}.orb{width:min(46vw,88vh)}.cap{flex:0 1 18em}.orb.sm{width:130px}.cnt{position:absolute;bottom:14px}}
 .tw{position:relative}.tw textarea{padding-bottom:64px;min-height:170px;display:block}
 .mic{position:absolute;left:10px;bottom:10px;min-height:46px;padding:4px 16px;border-radius:23px;border:1px solid var(--gold);color:var(--gold2);background:rgba(16,30,78,.95);display:flex;align-items:center;gap:8px;overflow:hidden}
@@ -82,14 +80,14 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
 .tf{margin:18px 0 6px}.tf .mut,.tf .er{text-align:center}.er{color:#ffb0b0;margin:0 0 8px}.ts{padding:14px 2px;border-top:1px solid var(--line)}.ts h2{margin:0 0 6px;font-size:18px;color:var(--gold2)}.ts p{margin:0;line-height:2;white-space:pre-line}.ts.k{padding:14px;margin:0 0 10px;border:1px solid var(--gold2);border-radius:18px;background:rgba(16,30,78,.6)}.ts.c h2{color:inherit}.ts.n{opacity:.85}
 @media (prefers-reduced-motion:reduce){.pk,.fc,.flip>div,.rc .tx{transition:none}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=6"><script src="lux4.js?v=1"></script><script src="live4.js?v=2"></script><script>document.addEventListener("DOMContentLoaded",function(){MorvaLive.ground()})</script>
+<link rel="stylesheet" href="lux4.css?v=7"><script src="lux4.js?v=1"></script><script src="live4.js?v=3"></script><script>document.addEventListener("DOMContentLoaded",function(){MorvaLive.ground()})</script>
 </head>
 <body>
 <main>
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=7"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=7"></script>
+<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=4"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script><script src="stage4.js?v=7"></script>
 <script>
 (function () {
 'use strict';
@@ -142,34 +140,10 @@ function chips(items, cur, f) { var w = add(el('div', 'ch')); items.forEach(func
 function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + '.webp'; i.alt = CARDS[id].fa; i.loading = 'lazy'; return i; }
 
 /* ── آیین آغاز (ص ۲۷۷، ۲۷۸، ۵۱۷، ۵۳۷، ۵۶۰): نشستن، پنج دقیقه نفس ۶-۳-۱-۱۲، ریشه در زمین، نه بخواه نه بترس ── */
-MorvaGuide.lines(MORVA_LINES);
-var met = false, opened = false; try { met = localStorage.getItem('morva_met') === '1'; } catch (e) {}
-var sc = null;
-function scene(skip) { closeScene(); var e = el('div', 'scene'); MorvaOrb.mount(e); var c = el('p', 'cap'), n = el('div', 'cnt'), t = el('div', 'sc-t'), k = el('button', '', 'رد شدن'); c.setAttribute('aria-live', 'polite'); if (skip) { t.appendChild(k); k.onclick = function () { MorvaStage.pulse(0.2); skip(); }; } e.appendChild(c); e.appendChild(n); e.appendChild(t); document.body.appendChild(e); document.documentElement.classList.add('locked');
-  MorvaGuide.caption(c); MorvaOrb.level(MorvaGuide.level); sc = { e: e, n: n, live: true }; return sc; }
-function closeScene() { if (!sc) return; sc.live = false; MorvaGuide.hush(); MorvaGuide.caption(null); MorvaGuide.bed(false); sc.e.remove(); sc = null; document.documentElement.classList.remove('locked'); }
-function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
-/** پنج دقیقه خالی شدن (ص ۵۳۷ و ۵۳۸: نفس، ریشه در زمین، نور پیشانی تا قلب). فال‌های بعدیِ همین نشست: دو نفس. */
-var B4 = MorvaBreath;
-function awake() { var w = null; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (x) { w = x; if (awake.off) x.release(); }, function () {}); } catch (e) {} awake.off = false; return function () { awake.off = true; try { if (w) w.release(); } catch (e) {} }; }
-async function breathe(me, sec, from) {
-  var cues = sec === B4.LONG ? ['drift', 'earth', 'light'] : [], cp = me.e.querySelector('.cap'), rest = awake();
-  function clear() { setTimeout(function () { if (me.live) { cp.classList.remove('in'); cp.textContent = ''; } }, 2600); }
-  clear();
-  var ok = await B4.run({ sec: sec, from: from || 0, cues: [90, 150, 240].slice(0, cues.length), alive: function () { return me.live; }, paused: function () { return document.hidden; }, light: MorvaOrb.breath, pulse: MorvaStage.pulse, air: MorvaGuide.air,
-    cue: function (i) { MorvaOrb.warm(0.35 + 0.18 * i); MorvaGuide.say(cues[i]).then(function (d) { if (d) clear(); }); }, left: function (m) { me.n.textContent = sec !== B4.LONG ? '' : m > 1 ? FA(m) + ' دقیقه' : 'کمی مانده'; } });
-  rest(); me.n.textContent = ''; return ok;
-}
-/** گام‌ها؛ آنچه کار فالگیر است را مُروا می‌گوید و می‌کند، آنچه کار پرسشگر است را از او می‌خواهد. */
-async function prelude(first) {
-  var me = scene(null), G = MorvaGuide; G.draw(); MorvaOrb.breath(0.3); MorvaOrb.warm(0.15); G.bed(true); G.preload(['cup', 'how', 'drift', 'earth', 'light', 'open', 'ask', first ? 'sit' : 'back']); MorvaStage.pulse(0.5);
-  function finish() { if (sc !== me) return; closeScene(); met = true; try { localStorage.setItem('morva_met', '1'); } catch (e) {} ask(); }
-  async function line(k, gap) { if (!me.live) return; await G.say(k); if (me.live) await sleep(gap || 700); }
-  if (first) { await line('hello', 500); await line('sit', 2200); await line('trust', 900); } else await line('back', 500);
-  var t0 = Date.now(); await line('cup', 700); await line('how', 500); if (me.live) await breathe(me, B4.LONG, (Date.now() - t0) / 1000);   // هر فال، همان پنج دقیقه (ص ۵۳۷)
-  MorvaOrb.warm(0.85); await line('open', 900); finish();
-}
-function gate() { page(''); var me = scene(null), b = el('button', 'start', 'نور را لمس کن'); MorvaOrb.breath(0.42); MorvaOrb.warm(0.1); me.e.insertBefore(b, me.e.lastChild); b.onclick = function () { MorvaGuide.unlock(); pay(function () { opened = true; prelude(true); }, gate); }; var i = 0; (function idle() { if (!me.live) return; MorvaOrb.breath((i++ % 2) ? 0.42 : 0.34); setTimeout(idle, 2600); })(); }
+MorvaPrelude.init({ pulse: MorvaStage.pulse, stone: 'lapis' });
+var opened = false, scene = MorvaPrelude.scene, closeScene = MorvaPrelude.close, sleep = MorvaPrelude.sleep;
+function prelude(first) { MorvaPrelude.run(first, function () { ask(); }, ['ask']); }
+function gate() { page(''); MorvaPrelude.gate(function () { pay(function () { opened = true; prelude(true); }, gate); }); }
 /* ── ۱. یک جمله؛ بقیه با کتاب ── */
 /** برگشت به صفحهٔ اصلی: فال قدیمی، حافظ، فال امروز و تاریخچه همان‌جاست. */
 MorvaShop.init({ call: call, tg: function () { return window.Telegram && Telegram.WebApp; }, tap: function (x) { MorvaStage.tap(x || 0.3); }, toast: function (m) { err(m); } });

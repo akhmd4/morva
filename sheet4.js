@@ -3,6 +3,8 @@ var MorvaSheet = (function () {
   'use strict';
   var W = 1080, P = 92, INK = '#1b2352', GOLD = '#98701c', SOFT = '#5d6382', FF = 'px Vazirmatn,system-ui,sans-serif';
   var LAW = 'برای سرگرمی و تأمل شخصی است؛ آینده را تضمین نمی‌کند\nو جای مشاورهٔ پزشکی، حقوقی یا مالی را نمی‌گیرد.';
+  /** حق طرح و نشان؛ شعر حافظ و معنای کارت از آن کسی نیست و ادعایی بر آن نمی‌کنیم. */
+  var OWN = '© ' + new Date().getFullYear().toLocaleString('fa-IR', { useGrouping: false }) + ' مُروا. طرح و نشان این برگه از آنِ مُرواست و فالش از آنِ تو؛\nنگهش دار و با عزیزانت قسمت کن. فروش و بازنشر تجاری تنها با اجازهٔ مُروا.';
   function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
   function wrap(c, t, w) { var out = []; String(t || '').split('\n').forEach(function (p) { var l = ''; p.split(/ +/).forEach(function (x) { var n = l ? l + ' ' + x : x; if (l && c.measureText(n).width > w) { out.push(l); l = x; } else l = n; }); out.push(l); }); return out; }
   function box(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -18,7 +20,7 @@ var MorvaSheet = (function () {
       if (hz && im[2]) { top = y; y += 470; }
       if (d.poem) { text(d.poem, 34, 700, INK, 66, 'c', 26); }
       (d.sections || []).forEach(function (s) { if (!s[1]) return; y += 14; text(s[0], 40, 0, GOLD, 64, 'r', 4); text(s[1], 31, 400, INK, 58, 'r', 18); });
-      y += 20; var seal = y; y += 330; text(d.note || '', 24, 700, SOFT, 42, 'c', 4); text(LAW, 23, 400, SOFT, 40, 'c', 0); if (d.credit) text(d.credit, 20, 400, SOFT, 38, 'c', 0); y += 96;
+      y += 20; var seal = y; y += 330; text(d.note || '', 24, 700, SOFT, 42, 'c', 4); text(LAW, 23, 400, SOFT, 40, 'c', 18); text(OWN, 21, 400, GOLD, 37, 'c', 4); if (d.credit) text(d.credit, 20, 400, SOFT, 38, 'c', 0); y += 96;
       var H = Math.ceil(y), k = Math.min(1, Math.sqrt(15.5e6 / (W * H))); cv.width = Math.floor(W * k); cv.height = Math.floor(H * k); c = cv.getContext('2d'); c.scale(k, k); c.direction = 'rtl';
       c.fillStyle = (hz ? '#04211f' : '#081040'); c.fillRect(0, 0, W, H); var pg = c.createLinearGradient(0, HEAD, 0, H); pg.addColorStop(0, '#fbf4e2'); pg.addColorStop(1, '#f1e5c8'); c.fillStyle = pg; box(c, 44, HEAD - 40, W - 88, H - HEAD - 4, 26); c.fill();
       var rg = c.createRadialGradient(W / 2, 150, 20, W / 2, 180, 620); rg.addColorStop(0, '#24409c'); rg.addColorStop(1, (hz ? '#04211f' : '#081040')); c.fillStyle = rg; box(c, 44, 44, W - 88, HEAD - 60, 26); c.fill(); var en = d._en; if (en) { c.save(); c.clip(); var eh = HEAD - 60, ew = eh * en.width / en.height; c.drawImage(en, W / 2 - ew / 2, 44, ew, eh); c.restore(); }
