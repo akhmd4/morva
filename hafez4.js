@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  var C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
+  var CREDIT_TEXT = 'متن: نیساری، گنجور', CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT, C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
   var FA = function (n) { return Number(n).toLocaleString('fa-IR', { useGrouping: false }); };
   var TOP = ['عشق و رابطه', 'آشنایی و ازدواج', 'بازگشت و آشتی', 'کار و شغل', 'پول و معامله', 'درس و امتحان', 'سفر و مهاجرت', 'خانواده و دوستان', 'تصمیم سر دوراهی', 'خبر و انتظار', 'حال دل و نگرانی', 'رقیب و بدخواه'];
   var SHORT = ['عشق', 'ازدواج', 'آشتی', 'کار', 'پول', 'درس', 'سفر', 'خانواده', 'دوراهی', 'خبر', 'حال دل', 'رقیب'];
@@ -31,8 +31,7 @@
 
   function css() {
     if ($('hz-css')) return; var s = el('style'); s.id = 'hz-css'; s.textContent = `
-@font-face{font-family:MorvaNast;src:url(hz/nastaliq.woff2) format("woff2");font-display:swap}
-.hz-nas{font-family:MorvaNast,Vazirmatn,serif;font-weight:400}
+.hz-nas{font-family:MorvaTitle,Vazirmatn,sans-serif;font-weight:400}
 /* نیت */
 .hzt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
 .hzt button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-size:14px;transition:background .2s,color .2s}
@@ -43,7 +42,7 @@
 /* دیوان */
 #s-hzbook{text-align:center;-webkit-user-select:none;user-select:none}
 .bkw{height:min(56vh,440px);display:grid;place-items:center;perspective:1500px;touch-action:none;overflow:hidden;margin:0 -16px}
-.bk{position:relative;width:min(56vw,226px);aspect-ratio:.72;transform-style:preserve-3d;transition:transform .7s var(--ease);touch-action:none;-webkit-touch-callout:none;display:block}
+.bk{position:relative;width:min(56vw,226px);aspect-ratio:.667;transform-style:preserve-3d;transition:transform .7s var(--ease);touch-action:none;-webkit-touch-callout:none;display:block}
 .bk::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,217,139,.34),transparent);opacity:.45;transition:opacity .6s}
 .bk.on::before,.bk.wait::before{opacity:1}
 .bk>i{position:absolute;inset:0;display:block;border-radius:12px 5px 5px 12px;transform-origin:100% 50%;-webkit-backface-visibility:visible}
@@ -51,8 +50,7 @@
 .bk .leaf{inset:5px 3px 5px 6px;background:linear-gradient(270deg,#cdb989 0,#f5ead0 9%,#fbf4e2 60%,#eadbb8);border-radius:8px 3px 3px 8px}
 .bk .leaf::after{content:"";position:absolute;inset:12% 16% 12% 14%;background:repeating-linear-gradient(180deg,rgba(92,66,20,.34) 0 1.5px,transparent 1.5px 15px);-webkit-mask:linear-gradient(90deg,#000 44%,transparent 44% 56%,#000 56%);mask:linear-gradient(90deg,#000 44%,transparent 44% 56%,#000 56%)}
 .bk .cov{background:radial-gradient(120% 90% at 30% 10%,#2c4bb0,#14286f 48%,#0a1746);border:1px solid #d9b04a;transition:transform .8s var(--ease);display:grid;place-items:center;overflow:hidden}
-.bk .cov svg{position:absolute;inset:0;width:100%;height:100%}
-.bk .cov b{position:relative;font-size:25px;line-height:2.1;color:var(--gold2);padding-bottom:10px}
+.bk .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .bk.on,.bk.wait{transform:translateX(-46%) rotateX(9deg) scale(.8)}
 .bk.on .cov,.bk.wait .cov{transform:rotateY(158deg)}
 .bk .cov>*{transition:opacity .12s .22s}.bk.on .cov>*,.bk.wait .cov>*{opacity:0}
@@ -96,17 +94,12 @@
 .hzd summary::-webkit-details-marker{display:none}.hzd summary::after{content:"+";font-size:22px;color:var(--gold2)}.hzd[open] summary::after{content:"−"}
 .hzd .hzg{padding-bottom:16px}
 .hzj{text-align:center;margin:22px 8px 6px}.hzj .hz-nas{font-size:21px;line-height:2.4;color:var(--gold2);margin:0;text-wrap:balance}.hzj p{margin:6px 0 0;line-height:2}
-@media (max-height:640px){.bkw{height:48vh}.bk{width:min(46vw,180px)}.bk .cov b{font-size:20px}}
+@media (max-height:640px){.bkw{height:48vh}.bk{width:min(46vw,180px)}}
 `;
     document.head.appendChild(s);
   }
 
-  /* شمسهٔ هشت‌پر و قاب جلد؛ از پیش حساب‌شده تا سبک بماند */
-  function cover() {
-    var st = '', i; for (i = 0; i < 16; i++) st += '<path d="M100 78Q112 108 100 139Q88 108 100 78" transform="rotate(' + i * 22.5 + ' 100 139)"/>';
-    return '<svg viewBox="0 0 200 278" preserveAspectRatio="none" fill="none" stroke="#e2be68" aria-hidden="true"><rect x="9" y="9" width="182" height="260" rx="8" stroke-width="2"/><rect x="15" y="15" width="170" height="248" rx="5" stroke-width=".8"/>' +
-      '<g stroke-width=".9" opacity=".55">' + st + '<circle cx="100" cy="139" r="64"/><circle cx="100" cy="139" r="69"/></g><path d="M15 62Q62 58 62 15M185 62Q138 58 138 15M15 216Q62 220 62 263M185 216Q138 220 138 263" stroke-width="1"/><ellipse cx="100" cy="139" rx="52" ry="33" fill="#0f2063" stroke-width="1.4"/></svg><b class="hz-nas">دیوان حافظ</b>';
-  }
+  function cover() { return '<img src="art/hafez.webp" alt="">'; }   // جلد زرین مُروا
 
   /* ── نیت ── */
   function build() {
@@ -115,11 +108,11 @@
     $('hz-in').oninput = function () { if (manual) return; var g = guess(this.value); if (g !== topic) { topic = g; chips(); } };
     $('b-hz-go').onclick = go;
     $('hz-bk').innerHTML = '<i class="back"></i><i class="leaf"></i><i class="leaf fly"></i><i class="leaf fly f2"></i><i class="leaf fly f3"></i><i class="leaf fly f4"></i><i class="cov">' + cover() + '</i>';
-    bindBook();
+    bindBook(); if (window.MorvaLive) MorvaLive.attach($('hz-bk').querySelector('.cov img'), 'hafez-x', 'emerald');
   }
   function chips() {
     Array.prototype.forEach.call($('hzt').children, function (b, i) { b.setAttribute('aria-checked', String(i === topic)); });
-    $('hz-q').textContent = topic >= 0 ? ASK[topic] : '';
+    $('hz-q').textContent = topic >= 0 ? ASK[topic] : ''; $('hz-kheyr').classList.toggle('hidden', topic !== 0 && topic !== 1);
   }
   function open() {
     build(); topic = -1; manual = false; S = null; busy = false; $('hz-in').value = ''; $('hz-care').classList.add('hidden'); chips(); C.reset(); C.show('s-hz', true);
@@ -202,15 +195,15 @@
   /* ── نمای پاسخ ── */
   function view(d, sid) {
     css(); var p = parse(d.hafez.text), o = el('div', 'hzr hz'), head = el('div', 'top1'), body = el('div');
-    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), mute = !voiced(d.hafez.n), src = el('p', 'src', name(d.fa) + (mute ? '' : ' · با صدای فریدون فرح‌اندوز'));
-    var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">▶</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
+    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', '') , src = el('p', 'src', name(d.fa));
+    var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">' + MorvaIcon('play') + '</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
     var note = el('div', 'voice'); note.id = 'voice-note';
-    if (mute) { pl.classList.add('hidden'); note.classList.add('hidden'); }
-    add(o, add(head, mat, h, src), pl, note, body);
+    pl.classList.add('hidden'); note.classList.add('hidden');   // فقط وقتی صدا واقعاً رسید پیدا می‌شود
+    add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', CREDIT_TEXT));
     if (p.key) attempt(); else plain(p.poem);
     function attempt() {
       body.innerHTML = '<div class="skel" style="height:190px;margin-top:14px"></div><div class="skel" style="height:260px;margin-top:14px"></div>';
-      load(d.hafez.n, p.key).then(function (g) { h.textContent = g.title; src.textContent = 'غزل ' + FA(g.n) + ' نیساری' + (mute ? '' : ' · با صدای فریدون فرح‌اندوز'); remember(sid, null, g.title); body.innerHTML = ''; full(body, g, sid); },
+      load(d.hafez.n, p.key).then(function (g) { h.textContent = g.title; src.textContent = 'غزل ' + FA(g.n); remember(sid, null, g.title); body.innerHTML = ''; full(body, g, sid); },
         function () { plain(p.poem); var b = el('button', 'btn ghost', 'آوردن پاسخ و معنای بیت‌ها'); b.style.marginTop = '12px'; b.onclick = attempt; body.insertBefore(b, body.firstChild); });
     }
     function plain(t) {
@@ -219,6 +212,10 @@
     }
     return o;
   }
+  function heard() { var o = document.querySelector('.hzr'); if (!o) return; ['.player', '.voice'].forEach(function (c) { o.querySelector(c).classList.remove('hidden'); }); o.querySelector('.end').textContent = CREDIT; }
+  /** بیت‌های خود حافظ دربارهٔ فال؛ متن: نیساری */
+  function verse(a, b, n) { var v = el('blockquote', 'vs', a); v.appendChild(el('br')); v.appendChild(document.createTextNode(b)); v.appendChild(el('cite', '', 'غزل ' + FA(n))); return v; }
+  function omen(good) { var w = el('div', 'om'); return good ? add(w, el('p', 'vh', 'حافظ هم فالی زد که درست درآمد:'), verse('روز هجران و شب فرقت یار آخر شد', 'زدم این فال و گذشت اختر و کار آخر شد', 146)) : add(w, el('p', 'vh', 'حافظ هم فال زد و امید شنید:'), verse('از غم هجر مکن ناله و فریاد که دوش', 'زده‌ام فالی و فریادرسی می‌آید', 211)); }
   function sec(t, x) { return add(el('div'), el('h4', '', t), el('p', '', x)); }
   function full(box, g, sid) {
     var cur = (store()[sid] || {}).t; if (cur == null) cur = -1;
@@ -246,19 +243,26 @@
       else add(pane, el('span', 'vd c', g.verdict.split(':')[0]), el('p', 'ask', 'شاید در دلت این است: «' + g.A.ppen + '»'), el('p', 'an', g.A.pniyat));
       var q = el('button', 'bt'); add(q, el('small', '', t ? 'بیتِ پشتوانهٔ این پاسخ' : 'بیتِ کلیدی این غزل'), el('span', '', g.P[n - 1][0] + ' / ' + g.P[n - 1][1]));
       q.onclick = function () { C.hap('light'); if (!bs[n - 1].classList.contains('o')) bs[n - 1].querySelector('button').click(); bs[n - 1].scrollIntoView({ behavior: document.body.classList.contains('reduce') ? 'auto' : 'smooth', block: 'center' }); };
-      pane.appendChild(q);
+      pane.appendChild(q); om.innerHTML = ''; om.appendChild(omen(t && t[0] === 'بله'));
       bs.forEach(function (w, i) { w.classList.toggle('t', i === n - 1); w.tag.textContent = i === n - 1 && t ? 'بیتِ پاسخِ تو' : i + 1 === g.key ? 'بیت کلیدی' : ''; });
       if (user && !C.reduced()) { pane.style.animation = 'none'; void pane.offsetWidth; pane.style.animation = 'enter .35s ease both'; }
     }
-    add(a, tabs, pane);
+    add(a, tabs, pane); var om = el('section', 'omw');
     var A = g.A, way = add(el('section', 'hzc hzg'), sec('گام درست', A.gam), sec('پرهیز', A.parhiz), sec('زمان', A.zaman));
     function fold(t, L) { var d = el('details', 'hzc hzd'), w = el('div', 'hzg'); d.appendChild(el('summary', '', t)); L.forEach(function (x) { w.appendChild(sec(x[0], x[1])); }); d.appendChild(w); return d; }
-    add(box, a, way, pc,
+    add(box, a, om, way, pc,
       fold('جانِ این غزل', [['روح غزل', A.ruh], ['هدف', A.hadaf], ['گره', A.gereh], ['نقطهٔ چرخش', A.charkh]]),
       fold('نگاه عمیق‌تر', [['حال درون تو', A.hal], ['تصمیم و سفر', A.tasmim], ['نمادها', A.namad], ['سیر غزل', A.seyr]]),
       add(el('div', 'hzj'), el('p', 'hz-nas', A.jan), el('p', '', A.porsesh)));
     paint(false);
+    /* برگهٔ زرین با همین پاسخ؛ پیش از هر تفسیر ویژه هم آماده است */
+    box.appendChild(MorvaSheet.button('btn ghost', function () {
+      var t = cur >= 0 ? g.T[cur] : null, n = t ? t[2] : g.key, b = g.P[n - 1];
+      return { kind: 'hafez', id: sid, sub: 'غزل ' + FA(g.n) + ' · ' + g.title, date: C.today(), poem: g.P.map(function (x) { return x[0] + '\n' + x[1]; }).join('\n'),
+        sections: [[t ? 'پاسخ نیت تو · ' + TOP[cur] : 'پیام این غزل', t ? ({ 'بله': 'مساعد', 'نه': 'نامساعد' }[t[0]] || t[0]) + '؛ ' + t[1] : A.pniyat], ['بیتِ پشتوانه', b[0] + ' / ' + b[1]], ['گام درست', A.gam], ['پرهیز', A.parhiz], ['زمان', A.zaman], ['جانِ غزل', A.jan], ['پرسشی برای خودت', A.porsesh]],
+        credit: CREDIT_TEXT, note: 'این غزل در لحظهٔ رها کردنِ دیوان برگزیده شد و دیگر عوض نشده است.' };
+    }, C.call));
   }
 
-  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
+  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, heard: heard, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
 })(window);

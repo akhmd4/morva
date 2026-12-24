@@ -46,8 +46,10 @@ var MorvaOrb = (function () {
 
 var MorvaGuide = (function () {
   'use strict';
-  var PK = 0.16, LINES = {}, KEY = 'morva_voice', v = 'f', AC, an, buf, out, pad, wind, cache = {}, cur = null, cap = null, gen = 0;
-  try { v = localStorage.getItem(KEY) || 'f'; } catch (e) {}
+  var PK = 0.16, LINES = {}, v = 'f', AC, an, buf, out, pad, wind, cache = {}, cur = null, cap = null, gen = 0;
+  /** گویندهٔ هر فال قرعه است، نه انتخاب: یک بیتِ بی‌طرف از مولد رمزنگاری، همان قاعدهٔ راست/وارونهٔ کارت‌ها (هر کدام دقیقاً یک‌دوم، مستقل از فال پیش و از ترتیب کارت‌ها). تا پایان همان فال ثابت می‌ماند. */
+  function draw() { var a = new Uint8Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return (v = a[0] & 1 ? 'm' : 'f'); }
+  draw();
   function unlock() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); an = AC.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); out = AC.createGain(); out.connect(AC.destination); an.connect(out); } if (AC.state !== 'running') AC.resume(); } catch (e) { AC = null; } }
   function level() { if (!an || !cur || !cur.n) return 0; an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / buf.length) * 5); }
   function load(k) { var id = v + '_' + k; if (!cache[id]) cache[id] = fetch('voice/' + id + '.mp3?v=3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).catch(function (e) { delete cache[id]; throw e; }); return cache[id]; }
@@ -84,6 +86,6 @@ var MorvaGuide = (function () {
     G.setValueCurveAtTime(c, t + 0.02, sec);
     [wind.a, wind.b].forEach(function (f) { f.cancelScheduledValues(t); f.setValueAtTime(kind === 'in' ? 320 : 520, t); f.linearRampToValueAtTime(kind === 'in' ? 620 : 260, t + sec); });
   }
-  function voice(x) { if (x !== undefined) { v = x; try { localStorage.setItem(KEY, x); } catch (e) {} if (x === 'off') { hush(); bed(false); } } return v; }
-  return { lines: function (o) { LINES = o; }, unlock: unlock, say: say, hush: hush, bed: bed, air: air, voice: voice, level: level, caption: function (e) { cap = e; }, preload: function (ks) { if (AC && v !== 'off') ks.forEach(function (k) { load(k).catch(function () {}); }); } };
+  function voice() { return v; }
+  return { lines: function (o) { LINES = o; }, unlock: unlock, say: say, hush: hush, bed: bed, air: air, voice: voice, draw: draw, level: level, caption: function (e) { cap = e; }, preload: function (ks) { if (AC && v !== 'off') ks.forEach(function (k) { load(k).catch(function () {}); }); } };
 })();

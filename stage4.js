@@ -31,7 +31,7 @@ var MorvaStage = (function () {
 
   function build() {
     root = document.createElement('div'); root.className = 'stage4'; root.hidden = true;
-    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="صدا">🔊</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
+    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="صدا">صدا: روشن</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
       '<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>شست چپ</span></div><button type="button" class="st-ok">بس است</button><div class="st-pad" data-k="R"><i></i><span>شست راست</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>';
     document.body.appendChild(root); pads = { L: $('[data-k=L]'), R: $('[data-k=R]') };
     Object.keys(pads).forEach(function (k) { var el = pads[k], o = k === 'L' ? 'R' : 'L';
@@ -42,7 +42,7 @@ var MorvaStage = (function () {
     addEventListener('blur', function () { if (mode !== 'off') allOff(); }); document.addEventListener('visibilitychange', function () { if (document.hidden && mode !== 'off') allOff(); });
     root.addEventListener('contextmenu', function (e) { e.preventDefault(); }); root.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false }); addEventListener('resize', layout);
     $('.st-r').onclick = function () { want = !want; this.textContent = want ? 'عمودی' : 'افقی'; try { var T = H.tg; if (want && H.l[0] === 'telegram' && T.isVersionAtLeast('8.0') && /ios|android/.test(T.platform) && !T.isFullscreen) T.requestFullscreen(); } catch (e) {} layout(); };
-    $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? '🔊' : '🔇'; unlock(); }; $('.st-c').onclick = startCal;
+    $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? 'صدا: روشن' : 'صدا: خاموش'; unlock(); }; $('.st-c').onclick = startCal;
     $('.st-ok').onclick = function () { if (mode !== 'play' || S.ops.length < MIN || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
   }
   function layout() { var r = want && innerHeight > innerWidth, s = $('.st-in').style; $('.st-in').classList.toggle('rot', r); s.width = r ? innerHeight + 'px' : ''; s.height = r ? innerWidth + 'px' : ''; s.transform = r ? 'translateX(' + innerWidth + 'px) rotate(90deg)' : ''; }
@@ -63,7 +63,8 @@ var MorvaStage = (function () {
   /* نقاشی */
   var cx, spr = {}, dim = '', g = {};
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-  function sprite(w, h, d, fill, a) { var s = document.createElement('canvas'); s.width = Math.ceil(w * d); s.height = Math.ceil(h * d); var c = s.getContext('2d'); c.scale(d, d); rr(c, .5, .5, w - 1, h - 1, w * .08); c.fillStyle = fill; c.fill(); c.strokeStyle = 'rgba(231,195,106,' + a + ')'; c.stroke(); rr(c, w * .08, w * .08, w * .84, h - w * .16, w * .05); c.stroke(); c.fillStyle = 'rgba(231,195,106,.85)'; c.font = '600 ' + w * .2 + 'px Vazirmatn,system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('مُروا', w / 2, h / 2); return s; }
+  var BACK = new Image(); BACK.onload = function () { dim = ''; }; BACK.src = 'art/back.webp';
+  function sprite(w, h, d, fill, a) { var s = document.createElement('canvas'); s.width = Math.ceil(w * d); s.height = Math.ceil(h * d); var c = s.getContext('2d'); c.scale(d, d); rr(c, .5, .5, w - 1, h - 1, w * .08); c.fillStyle = fill; c.fill(); c.strokeStyle = 'rgba(231,195,106,' + a + ')'; c.stroke(); rr(c, w * .08, w * .08, w * .84, h - w * .16, w * .05); c.stroke(); c.fillStyle = 'rgba(231,195,106,.85)'; c.font = '600 ' + w * .2 + 'px Vazirmatn,system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; if (BACK.naturalWidth) { rr(c, .5, .5, w - 1, h - 1, w * .08); c.save(); c.clip(); c.drawImage(BACK, 0, 0, w, h); if (a > .9) { c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(60,80,190,.28)'; c.fillRect(0, 0, w, h); } c.restore(); } else c.fillText('مُروا', w / 2, h / 2); return s; }
   function edges(c) { var s = document.createElement('canvas'); s.width = c.width; s.height = Math.ceil((g.ch + 78 * g.th) * g.d); var x = s.getContext('2d'); for (var i = 0; i < 78; i++) x.drawImage(c, 0, (78 - i) * g.th * g.d); return s; }
   function size() { var cv = $('canvas'), w = cv.offsetWidth, h = cv.offsetHeight, d = Math.min(2, devicePixelRatio || 1), k = w + 'x' + h + 'x' + d; if (k === dim || !w || !h) return; dim = k; cv.width = w * d; cv.height = h * d; cx = cv.getContext('2d');
     var ch = Math.min(h * .62, w * .58), cw = ch / 1.65, th = Math.min(1.1, h * .12 / 78); g = { w: w, h: h, d: d, cw: cw, ch: ch, th: th, x: (w - cw) / 2, y: (h - 50 + ch + 78 * th) / 2 - ch }; spr = { a: sprite(cw, ch, d, '#1d2a6e', .45), b: sprite(cw, ch, d, '#2c3d98', .95) }; spr.ea = edges(spr.a); spr.eb = edges(spr.b); }
