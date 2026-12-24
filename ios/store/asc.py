@@ -52,7 +52,7 @@ age = call('GET', f'/v1/appInfos/{info}/ageRatingDeclaration')['data']
 cur = age['attributes']; print('Alter-Felder:', ', '.join(sorted(cur)))
 want = {k: 'NONE' for k in ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'matureOrSuggestiveThemes', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic']}
 want.update({k: 'INFREQUENT' for k in ['sexualContentOrNudity', 'horrorOrFearThemes', 'violenceCartoonOrFantasy']})   # klassische Kartenbilder
-want.update({k: False for k in ['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted']})
+want.update({k: False for k in ['advertising', 'ageAssurance', 'datingAndRelationships', 'sharedLocation', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted']})
 want['ageRatingOverrideV2'] = 'EIGHTEEN_PLUS'
 put('ageRatingDeclarations', age['id'], {k: v for k, v in want.items() if k in cur})
 ver = [v for v in every(f'/v1/apps/{APP}/appStoreVersions') if v['attributes']['platform'] == 'IOS'][0]
@@ -63,7 +63,7 @@ for l, x in T.items():
     if l in have: put('appStoreVersionLocalizations', have[l], a)
     else: new('/v1/appStoreVersionLocalizations', 'appStoreVersionLocalizations', dict(a, locale=l), appStoreVersion=rel('appStoreVersions', ver['id']))
 terr = [t['id'] for t in every('/v1/territories?limit=200')]; sell = [t for t in terr if t != 'CHN']; print('Länder', len(terr), 'ohne CHN', len(sell))
-if not call('GET', f'/v1/apps/{APP}/appPriceSchedule/baseTerritory', soft=True):
+if not (call('GET', f'/v1/appPriceSchedules/{APP}/manualPrices', soft=True) or {}).get('data'):
     p0 = [p for p in every(f'/v1/apps/{APP}/appPricePoints?filter[territory]=CHE&limit=200') if float(p['attributes']['customerPrice']) == 0][0]['id']
     new('/v1/appPriceSchedules', 'appPriceSchedules', None, inc=[{'type': 'appPrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'appPricePoint': rel('appPricePoints', p0)}}], app=rel('apps', APP), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'appPrices', 'id': '${p}'}]}); print('App gratis')
 if not call('GET', f'/v1/apps/{APP}/appAvailabilityV2', soft=True):
@@ -82,11 +82,15 @@ for k, chf in PRICE.items():
         else: new('/v1/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', {'locale': l, 'name': n, 'description': d}, inAppPurchaseV2=rel('inAppPurchases', i))
     if not call('GET', f'/v2/inAppPurchases/{i}/inAppPurchaseAvailability', soft=True):
         new('/v1/inAppPurchaseAvailabilities', 'inAppPurchaseAvailabilities', {'availableInNewTerritories': True}, inAppPurchase=rel('inAppPurchases', i), availableTerritories={'data': [{'type': 'territories', 'id': t} for t in sell]})
-    if not call('GET', f'/v2/inAppPurchases/{i}/iapPriceSchedule/baseTerritory' if False else f'/v1/inAppPurchasePriceSchedules/{i}/baseTerritory', soft=True):
+    def price(i):
+        j = call('GET', f'/v1/inAppPurchasePriceSchedules/{i}/manualPrices?include=inAppPurchasePricePoint,territory', soft=True) or {}
+        return [(z['relationships']['territory']['data']['id'], [q['attributes']['customerPrice'] for q in j.get('included', []) if q['id'] == z['relationships']['inAppPurchasePricePoint']['data']['id']][0]) for z in j.get('data') or []]
+    was = price(i)
+    if not was or float(was[0][1]) != chf:
         pts = every(f'/v2/inAppPurchases/{i}/pricePoints?filter[territory]=CHE&limit=8000')
         if pts:
             p = min(pts, key=lambda q: abs(float(q['attributes']['customerPrice']) - chf)); print(k, 'CHF', p['attributes']['customerPrice'], 'Erlös', p['attributes'].get('proceeds'))
             new('/v1/inAppPurchasePriceSchedules', 'inAppPurchasePriceSchedules', None, inc=[{'type': 'inAppPurchasePrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'inAppPurchasePricePoint': rel('inAppPurchasePricePoints', p['id']), 'inAppPurchaseV2': rel('inAppPurchases', i)}}], inAppPurchase=rel('inAppPurchases', i), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'inAppPurchasePrices', 'id': '${p}'}]})
-for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'): print(x['attributes']['productId'], x['attributes']['state'])
+for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'): print(x['attributes']['productId'], x['attributes']['state'], price(x['id']))
 for x in every(f'/v1/builds?filter[app]={APP}&limit=5'): print('Build', x['attributes']['version'], x['attributes']['processingState'])
 print('Fehler:', bad); sys.exit(1 if bad else 0)
