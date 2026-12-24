@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=4"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=5"></script><script src="hafez4.js?v=1"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -257,7 +257,8 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <div id="shopbar"></div>
     <div class="tiles">
       <button id="b-ritual" class="tile main hidden" type="button"><span class="ic">🕯️</span><span class="tx"><b>آیین تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
-      <button id="b-begin" class="tile main" type="button"><span class="ic">✨</span><span class="tx"><b>فال با مُروا</b><span>تاروت یا حافظ؛ لحظهٔ کشیدن کارت با توست</span></span></button>
+      <button id="b-hafez" class="tile main hidden" type="button"><span class="ic">📜</span><span class="tx"><b>فال حافظ</b><span>دیوان را باز کن؛ پاسخ نیتت با صدای فرح‌اندوز</span></span></button>
+      <button id="b-begin" class="tile" type="button"><span class="ic">🃏</span><span class="tx"><b>فال تاروت</b><span>یک تا چند کارت؛ لحظهٔ کشیدن با توست</span></span></button>
       <button id="b-daily" class="tile" type="button"><span class="ic">☀️</span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
       <button id="b-history" class="tile" type="button"><span class="ic">🕮</span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
     </div>
@@ -345,6 +346,23 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       </div>
       <p class="small" style="text-align:center;margin-top:12px" id="disc2"></p>
     </div>
+  </section>
+
+  <!-- فال حافظ: نیت و دیوان -->
+  <section id="s-hz" class="screen hidden">
+    <h2>نیتت چیست؟</h2>
+    <p class="lead">بنویس یا یکی را انتخاب کن. اگر دوست نداری بگویی، فقط در دل نگهش دار.</p>
+    <textarea id="hz-in" maxlength="240" aria-label="نیت" placeholder="مثلاً: این کار تازه را قبول کنم؟"></textarea>
+    <div id="hzt" class="hzt" role="radiogroup" aria-label="موضوع نیت"></div>
+    <p id="hz-q" class="q" aria-live="polite"></p>
+    <div id="hz-care" class="care hidden" role="alert">این از فال مهم‌تر است. اگر به آسیب زدن به خودت فکر می‌کنی، همین حالا به یک نزدیکِ مطمئن بگو کنارت باشد، یا با اورژانس کشوری که در آن هستی تماس بگیر. تنها نمان.</div>
+    <button id="b-hz-go" class="btn" type="button">دیوان را بیاور</button>
+    <p class="small" style="margin-top:12px">نوشته‌ات ذخیره نمی‌شود. فقط اگر «تفسیر ویژه» بخواهی، برای همان به هوش مصنوعی OpenAI یا Gemini گوگل فرستاده می‌شود.</p>
+  </section>
+  <section id="s-hzbook" class="screen hidden">
+    <div class="bkw"><button id="hz-bk" class="bk" type="button" aria-label="دیوان حافظ؛ نگه دار و رها کن"></button></div>
+    <p id="hz-msg" class="hzmsg" aria-live="polite"></p>
+    <button id="b-hz-retry" class="btn ghost hidden" type="button">تلاش دوباره</button>
   </section>
 
   <!-- فال امروز -->
@@ -458,7 +476,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   var state = { deck: 'tarot', spread: 'one', reverse: false, p: null, tempo: 'homa', session: null, seq: 1, pending: null, createKey: null, intent: '', readonly: false };
   var clock = new MorvaClock(MAX_US);
   var gate = new TapGate(onCommit);
-  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history'];
+  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history', 's-hz', 's-hzbook'];
   var current = 's-load', stack = [];
   var FA = function (n) { return Number(n).toLocaleString('fa-IR'); };
 
@@ -486,6 +504,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   }
   function canBack() {
     if (['s-load', 's-noauth', 's-home'].indexOf(current) >= 0) return false;
+    if (current === 's-hzbook' && MorvaHafez.locked()) return false;
     if (current === 's-play' && state.session && !state.readonly && state.session.status !== 'COMPLETE' && state.mode !== 'start') return false;   // در گردش: برگشت نه
     return true;
   }
@@ -533,12 +552,12 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   call({ action: 'boot' }, function (r) {
     CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
     buildDecks(); buildSpreads(); buildNums();
-    $('b-ritual').classList.toggle('hidden', !((r.v4 || r.owner) && TG && TG.initData)); V4 = !!((r.v4 || r.owner) && TG && TG.initData);
+    $('b-hafez').classList.toggle('hidden', !CATALOG.decks.hafez); $('b-ritual').classList.toggle('hidden', !((r.v4 || r.owner) && TG && TG.initData)); V4 = !!((r.v4 || r.owner) && TG && TG.initData);
     if (r.pay) MorvaShop.load(refreshShop); else MorvaShop.off();
     $('b-hx').classList.toggle('hidden', !r.owner);
     show('s-home');
     var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
-    if (sp === 'daily') openDaily(); else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { state.deck = 'hafez'; begin(); }
+    if (sp === 'daily') openDaily(); else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) MorvaHafez.open();
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
   /* ── هدیه و ستاره ── */
@@ -547,12 +566,16 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   var V4 = false;
   MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
   function openRitual() { hap('light'); location.href = 'ritual.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
-  function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else { begin(); state.deck = i === 'hafez' ? 'hafez' : 'tarot'; refreshDeckSel(); } }
-  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'آماده است: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'any'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, b.dataset.k === 'hafez' ? 'hafez' : 'tarot'); }); }
+  function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else if (i === 'hafez') { hap('light'); MorvaHafez.open(); } else { begin(); state.deck = 'tarot'; refreshDeckSel(); } }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'آماده است: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'tarot'); MorvaShop.tag($('b-hafez'), 'hafez'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, 'tarot'); }); }
   function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
   /* صاحب ربات: لرزش از کدام راه می‌رود؟ */
   $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'راه: ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · پل: ' + (HX.px ? 'هست' : 'نیست')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
   $('b-begin').onclick = begin;
+  $('b-hafez').onclick = function () { hap('light'); if (MorvaShop.on()) MorvaShop.load(refreshShop); MorvaHafez.open(); };
+  MorvaHafez.init({ call: call, show: show, hap: hap, buzz: function (I) { HX.fire(I, performance.now()); }, withPass: withPass, rid: rid, unlock: unlockAudio, reset: function () { resetSession(); state.deck = 'hafez'; },
+    reduced: function () { return document.body.classList.contains('reduce'); }, topic: function (t) { if (!state.readonly) state.intent = (t ? 'موضوع نیت: ' + t + '. ' : '') + state.intent.replace(/^موضوع نیت: [^.]*\.\s*/, ''); },
+    done: function (s, intent) { state.session = s; state.deck = 'hafez'; state.readonly = false; state.intent = intent; stack = []; renderDrawn(false); finish(); show('s-play'); loadAudio(s.draws[0].hafez.n); } });
   $('b-ritual').onclick = openRitual;
   $('b-daily').onclick = openDaily;
   $('b-history').onclick = openHistory;
@@ -560,14 +583,14 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   $('b-home').onclick = function () { resetSession(); stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
   $('b-daily-home').onclick = function () { stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
 
-  function begin() { hap('light'); if (MorvaShop.on()) MorvaShop.load(refreshShop); resetSession(); refreshDeckSel(); show('s-deck', true); }
+  function begin() { hap('light'); if (state.deck === 'hafez') state.deck = 'tarot'; if (MorvaShop.on()) MorvaShop.load(refreshShop); resetSession(); refreshDeckSel(); show('s-deck', true); }
 
   /* ── گام ۱: دسته ── */
   function buildDecks() {
     var icons = { tarot: '🃏', major: '👑', minor: '⚔️', hafez: '📜' };
     var subs = { tarot: 'هر ۷۸ کارت Rider-Waite', major: '۲۲ کارت؛ درس‌های بزرگ زندگی', minor: '۵۶ کارت؛ رویدادهای روزمره' };
     var box = $('deck-list'); box.innerHTML = '';
-    Object.keys(CATALOG.decks).forEach(function (k) {
+    Object.keys(CATALOG.decks).forEach(function (k) { if (k === 'hafez') return;
       var d = CATALOG.decks[k], b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.k = k;
       b.setAttribute('role', 'radio');
       var name = d.hafez ? 'فال حافظ' : d.fa;
@@ -804,15 +827,8 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     return el;
   }
   function hafezEl(d) {
-    var el = document.createElement('div'); el.className = 'hz tc';
-    el.innerHTML = '<span class="chip pos"></span><h3 class="name"></h3><div class="credit"></div>' +
-      '<div class="player"><button class="pp" type="button" aria-label="پخش و توقف">▶</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span></div>' +
-      '<div class="voice" id="voice-note"></div><div class="poem"></div>';
-    el.querySelector('.pos').textContent = 'فال حافظ'; el.querySelector('.name').textContent = d.fa;
-    el.querySelector('.credit').textContent = 'با صدای فریدون فرح‌اندوز · متن از گنجور';
-    el.querySelector('.poem').textContent = d.hafez.text || 'متن این غزل در دسترس نیست.';
-    var a = audioEl(); el.appendChild(a);
-    el.querySelector('.pp').onclick = function () { hap('light'); if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
+    var el = MorvaHafez.view(d, state.session.id), a = audioEl(); a.removeAttribute('src'); el.appendChild(a);
+    el.querySelector('.pp').onclick = function () { hap('light'); if (!a.src || a.src.slice(0, 5) === 'data:') return; if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
     el.querySelector('.bar').onclick = function (e) { if (!a.duration) return; var r = this.getBoundingClientRect(), x = (r.right - e.clientX) / r.width; a.currentTime = Math.max(0, Math.min(1, x)) * a.duration; };
     setTimeout(paint, 0);
     return el;
@@ -826,8 +842,10 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     setMode('none'); setDisabled(true); $('ring').classList.remove('spin');
     $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
     $('s-done').classList.remove('hidden'); syncBack();
-    $('b-read').classList.remove('hidden'); $('reading').innerHTML = '';
+    $('b-read').classList.remove('hidden'); $('reading').innerHTML = ''; readLabel();
+    if (state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), '📨 فرستادن در چت'); }
   }
+  function readLabel() { $('b-read').lastChild.textContent = state.session && state.session.deck === 'hafez' ? 'تفسیر ویژهٔ نیت من' : 'تفسیر فال'; }
   $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
 
   /* ── روایت (خودکار) ── */
@@ -867,7 +885,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('drawn').innerHTML = ''; err(''); if (AUD) { try { AUD.pause(); } catch (x) {} } txt($('err2'), ''); gate.unlock(); clock = new MorvaClock(MAX_US);
     $('s-done').classList.add('hidden'); $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
   }
-  $('b-new').onclick = function () { resetSession(); stack = ['s-home']; refreshDeckSel(); show('s-deck'); hap('light'); };
+  $('b-new').onclick = function () { if (state.session && state.session.deck === 'hafez') { hap('light'); stack = ['s-home']; MorvaHafez.open(); return; } resetSession(); stack = ['s-home']; refreshDeckSel(); show('s-deck'); hap('light'); };
 
   /* ── فال امروز ── */
   function faDate(day) {
@@ -915,7 +933,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         if (it.deck === 'hafez') { var hz = document.createElement('div'); hz.className = 'hzic'; hz.textContent = '📜'; th.appendChild(hz); }
         else it.cards.forEach(function (c) { var src = cardSrc(c); if (!src) return; var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; if (c.reversed) im.style.transform = 'rotate(180deg)'; th.appendChild(im); });
         var tx = document.createElement('div'); tx.className = 'tx';
-        var t1 = document.createElement('b'); t1.textContent = it.cards.map(function (c) { return c.fa; }).join('، ');
+        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return c.fa; }).join('، ');
         var t2 = document.createElement('span'); t2.textContent = (it.deck === 'hafez' ? 'فال حافظ' : it.deck_fa) + ' · ' + faWhen(it.when);
         tx.appendChild(t1); tx.appendChild(t2); b.appendChild(th); b.appendChild(tx);
         b.onclick = function () { openPast(it.id, it.has_reading); };
@@ -926,7 +944,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function openPast(id, has) {
     hap('light');
     call({ action: 'view', session_id: id }, function (r) {
-      resetSession(); state.session = r.session; state.readonly = true; state.deck = r.session.deck;
+      resetSession(); state.session = r.session; state.readonly = true; state.deck = r.session.deck; state.intent = state.deck === 'hafez' ? MorvaHafez.topicOf(id) : ''; readLabel();
       $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
       renderDrawn(false); show('s-play', true);
       $('s-done').classList.remove('hidden');
