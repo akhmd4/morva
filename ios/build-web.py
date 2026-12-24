@@ -33,6 +33,16 @@ if ed == 'hafez':                                            # آیفون: صد�
     ff = (here / 'web-src' / 'hafez-ff.json').read_text('utf8'); h = (out / 'hafez4.js').read_text('utf8')
     for a, b in [("CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT", "CREDIT = 'خوانش: فریدون فرح‌اندوز، از سایت گنجور · ' + CREDIT_TEXT"), ('function voiced(n) { return n < 1000; }', 'var FF = ' + ff + ';\n  function voiced(n) { return !!FF[n]; }'), ('voiced: voiced,', "voiced: voiced, src: function (n) { return 'https://i.ganjoor.net/' + FF[n]; },")]: h = rep(h, a, b)
     (out / 'hafez4.js').write_text(h, 'utf8')
+    s = (out / 'shop4.js').read_text('utf8')                 # فروشگاهِ اپ حافظ: فقط حافظ، با رنگ زمرد
+    for a, b in [("' مُهر تا یک فال کوتاهِ هدیه.'", "' مُهر تا یک فال حافظِ هدیه.'"), ("' فال کامل ۳ مُهر دارد، فال کوتاه ۲، تفسیر فال امروز ۱.'", "' هر غزل ۱ مُهر دارد.'"),
+                 ("'سه فالِ اولت هدیهٔ مُرواست. '", "'سه غزلِ اولت هدیهٔ مُرواست. '"), ("'هر کدام را خواستی بردار؛ پیشنهاد من این است که حتماً یکی‌اش فال کامل تاروت باشد، چون کامل‌ترین فالِ اینجاست.'", "'هر وقت نیتی داشتی، یکی را باز کن.'"),
+                 ("'هدیه: سه فال برای هر گوشی؛ فال کامل تاروت یک بار.'", "'هدیه: سه فال حافظ برای هر گوشی.'"),
+                 ("'پس از هدیه‌ها: فال کامل تاروت ' + cost('main') + '، فال کوتاه تاروت ' + cost('tarot') + (AP ? '' : '، حافظ ' + star(V.prices.hafez)) + (AP ? '، هفت تفسیر فال امروز ' : '، تفسیر فال امروز ') + cost('daily') + '. خودِ کارت امروز رایگان است. اشتراک و برداشت خودکار نداریم.'", "'پس از هدیه‌ها: یک غزل ' + cost('hafez') + '، پنج غزل ' + cost('hafez', 1) + '. اشتراک و برداشت خودکار نداریم.'"),
+                 ("'پرسش و کارت‌هایت فقط با اجازهٔ", "'نیت و غزلت فقط با اجازهٔ"), ("'سه فالِ اولت هدیه است. پیشنهاد مُروا: یکی‌اش را حتماً برای فال کامل تاروت بردار.' : !V.main_used ? 'یکی را برای فال کامل تاروت نگه دار؛ کامل‌ترین فالِ اینجاست.' : AP ? 'برای فال کوتاه تاروت یا فال امروز.'", "'سه غزلِ اولت هدیه است.' : AP ? 'هر وقت نیتی داشتی، یکی را باز کن.'"),
+                 ("return !AP || i !== 'hafez';", "return i === 'hafez';"), ("cost('tarot') : star(Math", "cost('hafez') : star(Math")]: s = rep(s, a, b)
+    for a, b in {'#27429c': '#0d6a4c', '#0f1d50': '#06382a', '#060d26': '#031a13', '#070e29': '#04231a', 'rgba(22,38,92,': 'rgba(8,62,46,'}.items(): assert a in s, a; s = s.replace(a, b)
+    (out / 'shop4.js').write_text(s, 'utf8')
+    i = rep(i, 'main: V4 ? openRitual : null', 'main: null', i.count('main: V4 ? openRitual : null'))
     i = rep(i, 'خوانش غزل‌ها: فریدون فرح‌اندوز.', 'خوانش غزل‌ها: فریدون فرح‌اندوز، از سایت گنجور.')
     a = i.index("    call({ action: 'audio',"); b = i.index('    }, function () {});\n', a) + len('    }, function () {});\n')
     i = i[:a] + """    a.onloadedmetadata = function () { MorvaHafez.heard(); paint(); };
@@ -50,7 +60,6 @@ if tg:
 else:
     i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
     i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
-    if ed == 'hafez': i = rep(i, 'if (r.pay) MorvaShop', 'if (false) MorvaShop')                # حافظ تا روشن شدن اجازه‌ها فروخته نمی‌شود
     i = rep(i, 'فرستادن در چت', 'هم‌رسانی', 3)
     i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
     i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
