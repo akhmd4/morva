@@ -83,6 +83,31 @@ for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")
         for f in fs: upload('/v1/appScreenshots', 'appScreenshots', f, {'appScreenshotSet': rel('appScreenshotSets', sid)})
         time.sleep(15)
     print('Bilder', l, [(z['attributes'].get('assetDeliveryState') or {}).get('state') for z in every(f'/v1/appScreenshotSets/{sid}/appScreenshots')])
+# Kontakt für die Prüfung: aus der bereits veröffentlichten eigenen App übernommen, nie ausgegeben
+NOTES = """Tarot Morva is a guided self-reflection app built on the 78 tarot cards. It does not predict the future and says so in the app.
+
+What is different here: the user does the reading with their own hands. A full reading starts with a few minutes of guided breathing (voice, light, haptics matched to the breath). Then the user shuffles, cuts and draws. A card is fixed the moment it is touched. The reading is written for the cards, their positions and the user's own question.
+
+No account and no login. On first start the app asks for consent before anything is sent to AI services of other companies. "Without AI" is a full choice: cards can be drawn and their meanings read.
+
+Where to find the in-app purchases: the first three readings are free. Open a reading on the home page and use the three free readings (the full reading is free once). After that, the next reading shows the consumable packs. Quickest way: on the home page tap "The full reading", accept the free one, then go back and tap "The full reading" again.
+
+Delete data: home page, "Privacy and data", "Delete all my data".
+
+Languages: English, German, French, Persian (buttons at the bottom of the home page). For ages 18 and over."""
+CK = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail']; con = {}
+for a_ in every('/v1/apps?limit=50'):
+    if con or a_['id'] == APP: continue
+    for v_ in every(f"/v1/apps/{a_['id']}/appStoreVersions"):
+        d_ = call('GET', f"/v1/appStoreVersions/{v_['id']}/appStoreReviewDetail", soft=True)
+        if d_ and d_.get('data') and all(d_['data']['attributes'].get(k) for k in CK): con = {k: d_['data']['attributes'][k] for k in CK}; break
+d_ = call('GET', f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail", soft=True); at_ = dict(con, notes=NOTES, demoAccountRequired=False)
+if d_ and d_.get('data'):
+    if all(d_['data']['attributes'].get(k) for k in CK): at_ = {'notes': NOTES, 'demoAccountRequired': False}
+    put('appStoreReviewDetails', d_['data']['id'], at_)
+else: new('/v1/appStoreReviewDetails', 'appStoreReviewDetails', at_, appStoreVersion=rel('appStoreVersions', ver['id']))
+d_ = call('GET', f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail"); print('Kontakt vollständig:', bool(d_) and all(d_['data']['attributes'].get(k) for k in CK))
+for x in every(f'/v1/apps/{APP}/reviewSubmissions'): print('Einreichung', x['attributes'].get('state'))
 terr = [t['id'] for t in every('/v1/territories?limit=200')]; sell = [t for t in terr if t != 'CHN']; print('Länder', len(terr), 'ohne CHN', len(sell))
 if not (call('GET', f'/v1/appPriceSchedules/{APP}/manualPrices', soft=True) or {}).get('data'):
     p0 = [p for p in every(f'/v1/apps/{APP}/appPricePoints?filter[territory]=CHE&limit=200') if float(p['attributes']['customerPrice']) == 0][0]['id']
