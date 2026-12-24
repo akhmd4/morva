@@ -156,3 +156,5 @@ print('Gruppen', [(x['attributes']['name'], x['attributes'].get('hasAccessToAllB
 bs = [b for b in every(f'/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=5') if b['attributes']['processingState'] == 'VALID']
 if bs: call('PATCH', f"/v1/appStoreVersions/{ver['id']}/relationships/build", rel('builds', bs[0]['id'])); print('Version 1.0.0 nutzt Build', bs[0]['attributes']['version'])
 print('Fehler:', bad); sys.exit(1 if bad else 0)
+
+# Statuslauf 24.12. 22:52
