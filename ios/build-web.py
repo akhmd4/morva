@@ -24,6 +24,10 @@ i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات �
 i = rep(i, '📨 فرستادن در چت', '📤 هم‌رسانی', 2)
 i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
 i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
+# آیفون نشان 🕮 را ندارد و ترتیب تاریخ فارسی را به هم می‌ریزد
+i = rep(i, '🕮', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>', 2)
+i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));", "return MorvaIOS.date(day, true);")
+i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) +", "return MorvaIOS.date(m[1], false) +")
 r = (src / 'ritual.html').read_text('utf8')
 r = fonts.sub('', r); r = rep(r, '<style>', HEAD + '\n<style>'); r = rep(r, 'مُروا · آیین تازه (پیش‌نمایش)', 'مُروا')
 r = rep(r, "var s, API = 'https://script.google.com", "var s, API = window.MORVA_API = 'https://script.google.com")

@@ -5,10 +5,12 @@
   function post(o) { try { window.webkit.messageHandlers.morva.postMessage(o); } catch (e) {} }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data };
+  window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data, date: date };
   window.Telegram = { WebApp: { initData: I.token, initDataUnsafe: {}, platform: 'ios', version: '8.0', ready: function () {}, expand: function () {}, isVersionAtLeast: function () { return true; }, HapticFeedback: { impactOccurred: function (k) { window.MorvaIOS.hap(0.6, k); } } } };
   window.addEventListener('error', function (e) { post({ t: 'log', s: String(e.message) + ' @' + String(e.filename).split('/').pop() + ':' + e.lineno }); });
   try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: function () { post({ t: 'awake', on: true }); return Promise.resolve({ release: function () { post({ t: 'awake', on: false }); return Promise.resolve(); }, addEventListener: function () {} }); } } }); } catch (e) {}
+
+  function date(day, full) { var o = {}; new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(day + 'T12:00:00Z')).forEach(function (x) { o[x.type] = x.value; }); return full ? o.weekday + ' ' + o.day + ' ' + o.month + ' ' + o.year : o.day + ' ' + o.month; }
 
   /* ── سرور: نشان آیفون به جای ورود تلگرام؛ هوش مصنوعی فقط با اجازه ── */
   var AI = { interpret: 1, interpret4: 1, daily_read: 1, stt4: 1 }, real = window.fetch.bind(window);
