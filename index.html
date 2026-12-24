@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=5"></script><script src="hafez4.js?v=1"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=5"></script><script src="hafez4.js?v=2"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -779,6 +779,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   }
   function unlockAudio() { try { var a = audioEl(); a.src = SILENT; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
   function loadAudio(n, sid) {
+    if (!MorvaHafez.voiced(n)) return;
     var a = audioEl(), note = $('voice-note');
     if (note) txt(note, '🎧 صدای فریدون فرح‌اندوز آماده می‌شود…');
     call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
@@ -843,8 +844,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
     $('s-done').classList.remove('hidden'); syncBack();
     $('b-read').classList.remove('hidden'); $('reading').innerHTML = ''; readLabel();
-    if (state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), '📨 فرستادن در چت'); }
+    if (canShare() && state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), '📨 فرستادن در چت'); }
   }
+  function canShare() { var d = state.session && state.session.draws[0]; return !(d && d.hafez && !MorvaHafez.voiced(d.hafez.n)); }   // فرستادن حافظ در چت = فایل صدا
   function readLabel() { $('b-read').lastChild.textContent = state.session && state.session.deck === 'hafez' ? 'تفسیر ویژهٔ نیت من' : 'تفسیر فال'; }
   $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
 
@@ -855,7 +857,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? '🔮 تفسیر مُروا' : '✦ تفسیر کوتاه'; box.appendChild(badge);
     rd.readings.forEach(function (x) {
       var d = draws[x.draw_no - 1] || {}, c = document.createElement('div'); c.className = 'rd';
-      var h = document.createElement('h4'); h.textContent = (d.hafez ? d.fa : (d.position + ' · ' + d.fa)); c.appendChild(h);
+      var h = document.createElement('h4'); h.textContent = (d.hafez ? MorvaHafez.name(d.fa) : (d.position + ' · ' + d.fa)); c.appendChild(h);
       var p = document.createElement('div'); p.textContent = x.text; c.appendChild(p); box.appendChild(c);
     });
     [['✦ جمع‌بندی', rd.synthesis, 'rd sum'], ['❔ برای تأمل', rd.reflection, 'rd'], ['🌱 گامی کوچک', rd.optional_step, 'rd']].forEach(function (x) {
@@ -871,7 +873,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
       if (!state.session || state.session.id !== sid) return;
       renderReading(box, r.reading, state.session.draws);
       if (!state.readonly) MorvaShop.after(box, state.session.deck === 'hafez' ? 'hafez' : 'tarot', { main: V4 ? openRitual : null, dark: dark(state.session.draws) });
-      $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false;
+      if (canShare()) { $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false; }
     }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'تفسیر آماده نشد.'); $('b-read').classList.remove('hidden'); });
   }
   $('b-share').onclick = function () {
@@ -933,7 +935,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         if (it.deck === 'hafez') { var hz = document.createElement('div'); hz.className = 'hzic'; hz.textContent = '📜'; th.appendChild(hz); }
         else it.cards.forEach(function (c) { var src = cardSrc(c); if (!src) return; var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; if (c.reversed) im.style.transform = 'rotate(180deg)'; th.appendChild(im); });
         var tx = document.createElement('div'); tx.className = 'tx';
-        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return c.fa; }).join('، ');
+        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return it.deck === 'hafez' ? MorvaHafez.name(c.fa) : c.fa; }).join('، ');
         var t2 = document.createElement('span'); t2.textContent = (it.deck === 'hafez' ? 'فال حافظ' : it.deck_fa) + ' · ' + faWhen(it.when);
         tx.appendChild(t1); tx.appendChild(t2); b.appendChild(th); b.appendChild(tx);
         b.onclick = function () { openPast(it.id, it.has_reading); };

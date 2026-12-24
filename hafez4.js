@@ -195,17 +195,22 @@
     }).then(function (x) { return (cache[n] = JSON.parse(new TextDecoder().decode(x))); });
   }
 
+  /* شمارهٔ ۱۰۰۰ به بالا = غزلِ نیساری که صدایش را نداریم؛ ۱۰۰۰ برداشته و شمارهٔ نیساری نشان داده می‌شود */
+  function voiced(n) { return n < 1000; }
+  function name(s) { return String(s || '').replace(/[0-9۰-۹]{4,}/, function (x) { var v = +x.replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }); return v > 1000 ? FA(v - 1000) : x; }); }
+
   /* ── نمای پاسخ ── */
   function view(d, sid) {
     css(); var p = parse(d.hafez.text), o = el('div', 'hzr hz'), head = el('div', 'top1'), body = el('div');
-    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), src = el('p', 'src', d.fa + ' · با صدای فریدون فرح‌اندوز');
+    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), mute = !voiced(d.hafez.n), src = el('p', 'src', name(d.fa) + (mute ? '' : ' · با صدای فریدون فرح‌اندوز'));
     var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">▶</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
     var note = el('div', 'voice'); note.id = 'voice-note';
+    if (mute) { pl.classList.add('hidden'); note.classList.add('hidden'); }
     add(o, add(head, mat, h, src), pl, note, body);
     if (p.key) attempt(); else plain(p.poem);
     function attempt() {
       body.innerHTML = '<div class="skel" style="height:190px;margin-top:14px"></div><div class="skel" style="height:260px;margin-top:14px"></div>';
-      load(d.hafez.n, p.key).then(function (g) { h.textContent = g.title; src.textContent = 'غزل ' + FA(g.n) + ' نیساری · با صدای فریدون فرح‌اندوز'; remember(sid, null, g.title); body.innerHTML = ''; full(body, g, sid); },
+      load(d.hafez.n, p.key).then(function (g) { h.textContent = g.title; src.textContent = 'غزل ' + FA(g.n) + ' نیساری' + (mute ? '' : ' · با صدای فریدون فرح‌اندوز'); remember(sid, null, g.title); body.innerHTML = ''; full(body, g, sid); },
         function () { plain(p.poem); var b = el('button', 'btn ghost', 'آوردن پاسخ و معنای بیت‌ها'); b.style.marginTop = '12px'; b.onclick = attempt; body.insertBefore(b, body.firstChild); });
     }
     function plain(t) {
@@ -255,5 +260,5 @@
     paint(false);
   }
 
-  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
+  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
 })(window);
