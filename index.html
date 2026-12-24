@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="hafez4.js?v=4"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="hafez4.js?v=5"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -225,7 +225,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=5"><script src="lux4.js?v=1"></script><script src="live4.js?v=1"></script>
+<link rel="stylesheet" href="lux4.css?v=6"><script src="lux4.js?v=1"></script><script src="live4.js?v=2"></script>
 </head>
 <body>
 <script>
@@ -266,7 +266,7 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
       </div>
     </div>
     <div class="hero edt"><div class="gem big"><img id="gem-t" src="art/gem-tarot.webp" alt=""></div><h1>تاروت مُروا</h1><p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از تاروت بدانی.</p></div>
-    <div class="hero edh"><div class="gem big"><img id="gem-h" src="art/gem-hafez.webp" alt=""></div><h1>حافظ مُروا</h1><p>نیت کن و دیوان را باز کن.<br>حافظ بیت‌به‌بیت پاسخت را می‌دهد.</p></div>
+    <div class="hero edh"><div class="gem big"><img id="gem-h" src="art/gem-hafez.webp" alt=""></div><h1>حافظ مُروا</h1><blockquote class="vs ">به ناامیدی از این در مرو، بزن فالی<br>بُوَد که قرعهٔ دولت به نام ما افتد<cite>غزل ۹۸</cite></blockquote></div>
     <div id="shopbar"></div>
     <div class="tiles home">
       <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>فال کامل تاروت</b><span>برای پرسشی که برایت مهم است. قدم‌به‌قدم همراهت می‌شویم.</span></span></button>
@@ -277,7 +277,8 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
     </div>
     <aside class="mean" aria-label="معنی مُروا">
       <p>مُروا واژه‌ای کهن و پهلوی است؛<br>یعنی فال نیک، دعای خیر، شگون خوب.</p>
-      <blockquote>چو بر مُروای نیک انداختی فال<br>همه نیک آمدی مُروای آن سال<cite>نظامی</cite></blockquote>
+      <blockquote class="nh">چو بر مُروای نیک انداختی فال<br>همه نیک آمدی مُروای آن سال<cite>نظامی</cite></blockquote>
+      <blockquote class="oh">همای اوج سعادت به دام ما افتد<br>اگر تو را گذری بر مقام ما افتد<cite>حافظ، غزل ۹۸</cite></blockquote>
       <button id="b-mean" type="button" class="linkbtn">داستان این نام</button>
     </aside>
     <div class="foot">
@@ -374,6 +375,7 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
     <textarea id="hz-in" maxlength="240" aria-label="نیت" placeholder="مثلاً: این کار تازه را قبول کنم؟"></textarea>
     <div id="hzt" class="hzt" role="radiogroup" aria-label="موضوع نیت"></div>
     <p id="hz-q" class="q" aria-live="polite"></p>
+    <div id="hz-kheyr" class="hidden"><p class="vh">حافظ می‌گوید برای کار خیر فال لازم نیست:</p><blockquote class="vs ">هر گه که دل به عشق دهی خوش دمی بود<br>در کار خیر حاجت هیچ استخاره نیست<cite>غزل ۶۵</cite></blockquote></div>
     <div id="hz-care" class="care hidden" role="alert">این از فال مهم‌تر است. اگر به آسیب زدن به خودت فکر می‌کنی، همین حالا به یک نزدیکِ مطمئن بگو کنارت باشد، یا با اورژانس کشوری که در آن هستی تماس بگیر. تنها نمان.</div>
     <button id="b-hz-go" class="btn" type="button">دیوان را بیاور</button>
     <p class="small" style="margin-top:12px">نوشته‌ات ذخیره نمی‌شود. فقط اگر «تفسیر ویژه» بخواهی، برای همان به سرویس هوش مصنوعی فرستاده می‌شود.</p>
@@ -403,14 +405,21 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
     <p>مُروا واژه‌ای اصیل فارسی، از زبان پهلوی، است؛ به معنی فال نیک، دعای خیر، شگون خوب و نیک‌اندیشی. شاعران کهن، مانند رودکی و نظامی، وقتی برای کسی آرزوی اتفاقی خوب می‌کردند این واژه را می‌آوردند. روبه‌رویش «مُرغوا» است؛ فال بد و نفرین.</p>
     <p>«مُروای نیک» نام یکی از سی لحن باربد، موسیقی‌دان دورهٔ ساسانی، هم بوده است.</p>
     <h3>نشان مُروا</h3>
-    <p>پرنده، هُماست؛ مرغ بخت و سعادت. ستاره، اختر نیک است و کتاب، دیوان حافظ. سی مروارید دورش به یاد سی لحن باربد است و آن یکی که فیروزه است، لحن بیست‌ودوم: مُروای نیک.</p>
+    <p>پرنده، هُماست؛ مرغ بخت و سعادت. ستاره، اختر نیک است و کتاب، دیوان حافظ. سی مروارید دورش به یاد سی لحن باربد است و آن یکی که نگینی رنگین است، لحن بیست‌ودوم: مُروای نیک.</p>
     <h3 class="ot">تاروت چیست؟</h3>
     <p class="ot">۷۸ کارت تصویری است و هر کارت حرفی دارد. تو پرسشی در دل داری و کارت می‌کشی؛ مُروا می‌گوید آن کارت، در آن جایگاه، دربارهٔ پرسش تو چه نشان می‌دهد. لازم نیست هیچ کارتی را بشناسی.</p>
     <h3 class="ob">کدام فال برای من است؟</h3>
     <p class="ob">پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.</p>
     <h3 class="ot">مُروا چگونه می‌خواند</h3>
     <p class="ot">کارت در همان لحظه‌ای که لمس می‌کنی ثبت می‌شود و دیگر عوض نمی‌شود. در فال کامل تاروت، جایگاه هر کارت، راست یا وارونه بودنش، کارت‌های همسایه، عددها و پرسش تو با هم سنجیده می‌شوند؛ هیچ کارتی جدا از بقیه خوانده نمی‌شود.</p>
-    <h3 class="oh">فال حافظ</h3>
+    <h3 class="oh">حافظ و فال</h3>
+    <div class="oh vl">
+      <p>خود حافظ هم فال می‌زد؛ گاهی برای امید:</p><blockquote class="vs ">از غم هجر مکن ناله و فریاد که دوش<br>زده‌ام فالی و فریادرسی می‌آید<cite>غزل ۲۱۱</cite></blockquote>
+      <p>در ناامیدی، به فال زدن می‌خواند:</p><blockquote class="vs ">به ناامیدی از این در مرو، بزن فالی<br>بُوَد که قرعهٔ دولت به نام ما افتد<cite>غزل ۹۸</cite></blockquote>
+      <p>یک بار هم فالش درست درآمد:</p><blockquote class="vs ">روز هجران و شب فرقت یار آخر شد<br>زدم این فال و گذشت اختر و کار آخر شد<cite>غزل ۱۴۶</cite></blockquote>
+      <p>و می‌گفت کار خیر فال نمی‌خواهد:</p><blockquote class="vs ">هر گه که دل به عشق دهی خوش دمی بود<br>در کار خیر حاجت هیچ استخاره نیست<cite>غزل ۶۵</cite></blockquote>
+    </div>
+    <h3 class="oh">خوانش و متن</h3>
     <p class="oh">خوانش غزل‌ها: فریدون فرح‌اندوز.<br>متن غزل‌ها: بر پایهٔ تصحیح سلیم نیساری، با بهره از سایت گنجور.</p>
     <h3>داده‌های تو</h3>
     <p>تفسیر با کمک هوش مصنوعی نوشته می‌شود. کارت‌ها، پرسش و اگر حرف بزنی صدایت، فقط برای همین کار به سرویس‌های هوش مصنوعیِ شرکت‌های دیگر، از جمله در آمریکا، فرستاده می‌شود. متن پرسش و صدا در مُروا ذخیره نمی‌شود. کارت‌ها و تفسیر ۳۰ روز در تاریخچه می‌مانند.</p>
@@ -572,6 +581,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   $('b-back').onclick = back;
   if (MORVA_ED) setEd(MORVA_ED);
   [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); }; });
+  MorvaLive.ground();
   MorvaLive.attach(document.querySelector('#door-h img'), 'gem-hafez', 'emerald', { turn: 9 }); MorvaLive.attach(document.querySelector('#door-t img'), 'gem-tarot', 'lapis', { turn: 9 });
   MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis', { turn: 10 }); MorvaLive.attach($('gem-h'), 'gem-hafez', 'emerald', { turn: 10 });
   MorvaLive.attach($('live-h'), 'hafez-x', 'emerald', { turn: 7 }); MorvaLive.attach($('live-t'), 'back-x', 'lapis', { turn: 7 });
@@ -837,19 +847,18 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function loadAudio(n, sid) {
     if (!MorvaHafez.voiced(n)) return;
     var a = audioEl(), note = $('voice-note');
-    if (note) txt(note, 'خوانش غزل آماده می‌شود…');
     call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
       try {
         var bin = atob(r.b64), buf = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
         if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
         var url = URL.createObjectURL(new Blob([buf], { type: r.mime || 'audio/mpeg' }));
-        a.dataset.url = url; a.src = url;
+        a.dataset.url = url; a.src = url; MorvaHafez.heard();
         var p = a.play();
         if (note) txt(note, '');
         if (p && p.catch) p.catch(function () { if (note) txt(note, 'برای شنیدن غزل، پخش را بزن'); paint(); });
-      } catch (x) { if (note) txt(note, 'پخش صدا ممکن نشد.'); }
-    }, function (r) { if (note) txt(note, r.msg || 'صدای این غزل در دسترس نیست.'); });
+      } catch (x) {}
+    }, function () {});
   }
 
   /* ── کارت‌ها ── */

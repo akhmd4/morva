@@ -112,7 +112,7 @@
   }
   function chips() {
     Array.prototype.forEach.call($('hzt').children, function (b, i) { b.setAttribute('aria-checked', String(i === topic)); });
-    $('hz-q').textContent = topic >= 0 ? ASK[topic] : '';
+    $('hz-q').textContent = topic >= 0 ? ASK[topic] : ''; $('hz-kheyr').classList.toggle('hidden', topic !== 0 && topic !== 1);
   }
   function open() {
     build(); topic = -1; manual = false; S = null; busy = false; $('hz-in').value = ''; $('hz-care').classList.add('hidden'); chips(); C.reset(); C.show('s-hz', true);
@@ -195,11 +195,11 @@
   /* ── نمای پاسخ ── */
   function view(d, sid) {
     css(); var p = parse(d.hafez.text), o = el('div', 'hzr hz'), head = el('div', 'top1'), body = el('div');
-    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), mute = !voiced(d.hafez.n), src = el('p', 'src', name(d.fa));
+    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', '') , src = el('p', 'src', name(d.fa));
     var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">' + MorvaIcon('play') + '</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
     var note = el('div', 'voice'); note.id = 'voice-note';
-    if (mute) { pl.classList.add('hidden'); note.classList.add('hidden'); }
-    add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', mute ? CREDIT_TEXT : CREDIT));
+    pl.classList.add('hidden'); note.classList.add('hidden');   // فقط وقتی صدا واقعاً رسید پیدا می‌شود
+    add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', CREDIT_TEXT));
     if (p.key) attempt(); else plain(p.poem);
     function attempt() {
       body.innerHTML = '<div class="skel" style="height:190px;margin-top:14px"></div><div class="skel" style="height:260px;margin-top:14px"></div>';
@@ -212,6 +212,10 @@
     }
     return o;
   }
+  function heard() { var o = document.querySelector('.hzr'); if (!o) return; ['.player', '.voice'].forEach(function (c) { o.querySelector(c).classList.remove('hidden'); }); o.querySelector('.end').textContent = CREDIT; }
+  /** بیت‌های خود حافظ دربارهٔ فال؛ متن: نیساری */
+  function verse(a, b, n) { var v = el('blockquote', 'vs', a); v.appendChild(el('br')); v.appendChild(document.createTextNode(b)); v.appendChild(el('cite', '', 'غزل ' + FA(n))); return v; }
+  function omen(good) { var w = el('div', 'om'); return good ? add(w, el('p', 'vh', 'حافظ هم فالی زد که درست درآمد:'), verse('روز هجران و شب فرقت یار آخر شد', 'زدم این فال و گذشت اختر و کار آخر شد', 146)) : add(w, el('p', 'vh', 'حافظ هم فال زد و امید شنید:'), verse('از غم هجر مکن ناله و فریاد که دوش', 'زده‌ام فالی و فریادرسی می‌آید', 211)); }
   function sec(t, x) { return add(el('div'), el('h4', '', t), el('p', '', x)); }
   function full(box, g, sid) {
     var cur = (store()[sid] || {}).t; if (cur == null) cur = -1;
@@ -239,14 +243,14 @@
       else add(pane, el('span', 'vd c', g.verdict.split(':')[0]), el('p', 'ask', 'شاید در دلت این است: «' + g.A.ppen + '»'), el('p', 'an', g.A.pniyat));
       var q = el('button', 'bt'); add(q, el('small', '', t ? 'بیتِ پشتوانهٔ این پاسخ' : 'بیتِ کلیدی این غزل'), el('span', '', g.P[n - 1][0] + ' / ' + g.P[n - 1][1]));
       q.onclick = function () { C.hap('light'); if (!bs[n - 1].classList.contains('o')) bs[n - 1].querySelector('button').click(); bs[n - 1].scrollIntoView({ behavior: document.body.classList.contains('reduce') ? 'auto' : 'smooth', block: 'center' }); };
-      pane.appendChild(q);
+      pane.appendChild(q); om.innerHTML = ''; om.appendChild(omen(t && t[0] === 'بله'));
       bs.forEach(function (w, i) { w.classList.toggle('t', i === n - 1); w.tag.textContent = i === n - 1 && t ? 'بیتِ پاسخِ تو' : i + 1 === g.key ? 'بیت کلیدی' : ''; });
       if (user && !C.reduced()) { pane.style.animation = 'none'; void pane.offsetWidth; pane.style.animation = 'enter .35s ease both'; }
     }
-    add(a, tabs, pane);
+    add(a, tabs, pane); var om = el('section', 'omw');
     var A = g.A, way = add(el('section', 'hzc hzg'), sec('گام درست', A.gam), sec('پرهیز', A.parhiz), sec('زمان', A.zaman));
     function fold(t, L) { var d = el('details', 'hzc hzd'), w = el('div', 'hzg'); d.appendChild(el('summary', '', t)); L.forEach(function (x) { w.appendChild(sec(x[0], x[1])); }); d.appendChild(w); return d; }
-    add(box, a, way, pc,
+    add(box, a, om, way, pc,
       fold('جانِ این غزل', [['روح غزل', A.ruh], ['هدف', A.hadaf], ['گره', A.gereh], ['نقطهٔ چرخش', A.charkh]]),
       fold('نگاه عمیق‌تر', [['حال درون تو', A.hal], ['تصمیم و سفر', A.tasmim], ['نمادها', A.namad], ['سیر غزل', A.seyr]]),
       add(el('div', 'hzj'), el('p', 'hz-nas', A.jan), el('p', '', A.porsesh)));
@@ -260,5 +264,5 @@
     }, C.call));
   }
 
-  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
+  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, heard: heard, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
 })(window);

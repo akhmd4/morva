@@ -21,6 +21,27 @@ var MorvaLive = (function () {
     /* جرقه‌ها: هر دانه فقط در یک زاویه می‌درخشد */
     'vec2 g=floor(v*a*k),f=fract(v*a*k)-.5;float r=h(g),e=fract(r*7.3+t.x*1.7+t.y*1.3);float s=step(.965,r)*smoothstep(.06,.0,abs(e-.5));float st=max(0.,1.-abs(f.x)*abs(f.y)*260.)*smoothstep(.5,.0,length(f));o+=vec3(1.,.96,.86)*s*st*st*(.25+.75*lum)*1.3;' +
     'gl_FragColor=vec4(o*A.a,A.a);}';
+  /* زمینهٔ صفحه: چراغی زیر سنگ که با کج‌شدن گوشی جابه‌جا می‌شود؛ دو لایهٔ سنگ در دو عمق */
+  var GS = 'precision highp float;varying vec2 v;uniform sampler2D d;uniform vec2 t,a;uniform vec3 deep;' +
+    'void main(){vec2 p=v*a;vec3 A=texture2D(d,p*.62-t*.035).rgb,B=texture2D(d,p.yx*.37+.4-t*.13).rgb;float x=dot(A,vec3(.3,.6,.1)),y=dot(B,vec3(.3,.6,.1));' +
+    'vec2 L=vec2(.5+t.x*.46,a.y*(.24+t.y*.30)),r=(vec2(x,y)-.35)*.22,q=p+r-L;float D=length(q*vec2(1.,.82)),g=exp(-D*D*4.2),h=exp(-D*1.55);' +
+    'vec3 o=deep*vec3(.030,.034,.040)+A*(.055+.40*g+.10*h)+B*deep*(.62*g+.10*h)+deep*g*.075;o+=pow(x,2.4)*deep*g*.55;' +
+    'vec2 S=p-L-vec2(.16,.10);o+=vec3(1.,.86,.55)*pow(max(y-.42,0.),1.6)*exp(-dot(S,S)*9.)*.5;' +
+    'float M=max(o.g,o.b),K=deep.b>deep.g?.80:.30;o*=K/(K+M);if(deep.g>deep.b)o.rb*=vec2(.55,.92);o*=mix(1.,.72,smoothstep(.35,1.,v.y));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(o+(n-.5)/200.,1.);}';
+  var bgs = null;
+  function program(f) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw 0; return p; }
+  function world() { var b = document.body; return b.dataset.ed === 'hafez' || /^s-hz/.test(b.dataset.s || '') || (b.dataset.s === 's-play' && !!document.querySelector('#s-play .hzr')) ? 'emerald' : 'lapis'; }
+  function ground() {
+    if (bgs || !init()) return; try { var p = program(GS); } catch (x) { return; }
+    var c = document.createElement('canvas'), u = {}; c.id = 'ground'; c.setAttribute('aria-hidden', 'true'); document.body.insertBefore(c, document.body.firstChild); gl.useProgram(p); ['d', 't', 'a', 'deep'].forEach(function (x) { u[x] = gl.getUniformLocation(p, x); }); gl.uniform1i(u.d, 2); gl.useProgram(prog);
+    bgs = { c: c, p: p, u: u }; kick();
+  }
+  function drawGround() {
+    var s = world(), T = load('art/' + s + '.webp', true); if (!T.ok) return; var c = bgs.c, W = Math.min(430, Math.round(innerWidth * .8)), H = Math.round(W * innerHeight / innerWidth); if (!W || !H) return;
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } if (cv.width < W || cv.height < H) { cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H); }
+    gl.viewport(0, cv.height - H, W, H); gl.useProgram(bgs.p); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.t); gl.uniform2f(bgs.u.t, tx, ty); gl.uniform2f(bgs.u.a, 1, H / W); gl.uniform3fv(bgs.u.deep, s === 'emerald' ? [.12, .92, .48] : [.20, .40, 1.]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.useProgram(prog);
+    c.getContext('2d', { alpha: false }).drawImage(cv, 0, 0, W, H, 0, 0, W, H); if (!c.classList.contains('on')) { c.classList.add('on'); document.body.classList.add('lit'); }
+  }
   function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
   function init() {
     if (gl || dead) return !!gl;
@@ -33,11 +54,11 @@ var MorvaLive = (function () {
       sense(); return true;
     } catch (x) { off(); return false; }
   }
-  function off() { dead = true; gl = null; items.forEach(function (o) { o.w.classList.remove('on'); }); }
+  function off() { dead = true; gl = null; if (bgs) { bgs.c.classList.remove('on'); document.body.classList.remove('lit'); }; items.forEach(function (o) { o.w.classList.remove('on'); }); }
   function load(src, rep) {
     if (tex[src]) return tex[src];
     var o = tex[src] = { ok: false, t: null }, i = new Image();
-    i.onload = function () { if (!gl) return; o.t = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); var P = rep ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, P); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, P); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    i.onload = function () { if (!gl) return; o.t = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); var P = rep ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, P); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, P); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       var p2 = function (n) { return (n & (n - 1)) === 0; }; if (two || p2(i.width) && p2(i.height)) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); o.ok = true; kick(); };
     i.src = src; return o;
   }
@@ -54,13 +75,14 @@ var MorvaLive = (function () {
   function tick(now) {
     raf = 0; if (!gl || document.hidden) return;
     items = items.filter(function (o) { return o.w.isConnected || now - o.at < 4000; });
-    var any = false, still = STILL || document.body.classList.contains('reduce');
-    if (now - last > 22) {
+    var any = !!bgs, still = STILL || document.body.classList.contains('reduce');
+    if (now - last > (hasT || now - touched < 900 ? 15 : 30)) {
       last = now; var hand = now - touched < 900, ix = Math.sin(now / 2900) * .42, iy = Math.sin(now / 4100 + 1) * .30;   // بی‌لمس: نور خیلی آرام خودش راه می‌رود
       var X = still ? 0 : hand ? gx : hasT ? sx + ix * .25 : ix, Y = still ? 0 : hand ? gy : hasT ? sy + iy * .25 : iy; tx += (X - tx) * .085; ty += (Y - ty) * .085;
+      if (bgs && !(still && bgs.c.classList.contains('on') && bgs.w === world())) { drawGround(); bgs.w = world(); }
       items.forEach(function (o) { if (visible(o)) { any = true; draw(o, still); } });
-    } else any = items.some(visible);
-    if (any && !still) raf = requestAnimationFrame(tick); else if (items.length) setTimeout(kick, 350);
+    } else any = !!bgs || items.some(visible);
+    if (any && !still) raf = requestAnimationFrame(tick); else if (items.length || bgs) setTimeout(kick, 350);
   }
   function draw(o, still) {
     if (!(o.c.ok && o.n.ok && o.d.ok) || (still && o.w.classList.contains('on'))) return;
@@ -78,5 +100,5 @@ var MorvaLive = (function () {
     var w, c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); if (img.tagName === 'IMG') { w = document.createElement('span'); img.parentNode.insertBefore(w, img); w.appendChild(img); } else w = img; w.classList.add('live'); w.appendChild(c);
     items.push({ w: w, cv: c, at: performance.now(), c: load('art/' + name + '.webp'), n: load('art/' + name + '-n.webp'), d: load('art/' + stone + '.webp', true), deep: stone === 'emerald' ? [.10, .95, .46] : [.20, .38, 1.], turn: opt.turn || 0, grain: opt.grain || 46, max: opt.max || 1100 }); kick();
   }
-  return { attach: attach, tilt: tilt, _t: function (x, y) { hasT = true; sx = tx = x; sy = ty = y; }, _on: function () { return !dead && items.length; } };
+  return { attach: attach, ground: ground, tilt: tilt, _t: function (x, y) { hasT = true; sx = tx = x; sy = ty = y; }, _on: function () { return !dead && items.length; } };
 })();
