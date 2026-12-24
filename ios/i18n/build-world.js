@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Tarot Morva به انگلیسی، آلمانی و فرانسوی. از خروجی build/web-tarot ساخته می‌شود؛ کد فارسی دست نمی‌خورد.
    هر رشتهٔ فارسیِ دیده‌شونده باید در جدول باشد، وگرنه ساخت می‌ایستد. */
-const fs = require('fs'), path = require('path'), here = __dirname, src = path.join(here, '../build/web-tarot'), out = path.join(here, '../build/web-world');
+const fs = require('fs'), path = require('path'), here = __dirname, TG = process.argv[2] === 'tg', src = path.join(here, '../build/web-tarot' + (TG ? '-tg' : '')), out = path.join(here, '../build/web-world' + (TG ? '-tg' : ''));   // tg = ربات Tarot Morva، با هدیه و ستاره
 const P = /[\u0600-\u06ff]/, LANGS = ['en', 'de', 'fr'], LOC = { en: 'en-GB', de: 'de-DE', fr: 'fr-FR' }, STT = { en: 'en-US', de: 'de-DE', fr: 'fr-FR' }, names = require('./names'), route = require('./route');
 const NB = '\u00a0', FAD = '۰۱۲۳۴۵۶۷۸۹';
 /* ß: «ss» سوئیسی در جدول؛ در بسته املای رایج آلمان */
@@ -16,7 +16,7 @@ const keys = JSON.parse(fs.readFileSync(path.join(here, 'keys.json'), 'utf8')), 
 const T = { en: new Map(), de: new Map(), fr: new Map() };
 const rows = f => fs.readFileSync(path.join(here, f), 'utf8').split('\n').filter(Boolean).map(r => r.split('|'));
 ['t1.txt', 't2.txt', 't3.txt'].forEach(f => rows(f).forEach(c => { if (c.length !== 4) throw Error(f + ': ' + c.join('|')); LANGS.forEach((l, i) => T[l].set(byId.get(+c[0]), c[i + 1] === '-' ? '' : typo(l, c[i + 1]))); }));
-rows('extra.txt').forEach(c => LANGS.forEach((l, i) => T[l].set(c[0], typo(l, c[i + 1]))));
+rows('extra.txt').concat(TG ? rows('tg.txt') : []).forEach(c => LANGS.forEach((l, i) => T[l].set(c[0], typo(l, c[i + 1]))));
 /* گفته‌های راهنما: متن بومیِ هر زبان، نه ترجمه (voice-lines.py) */
 { const V = JSON.parse(fs.readFileSync(path.join(here, 'voice-lines.json'), 'utf8')), M = new Function(fs.readFileSync(path.join(src, 'lines4.js'), 'utf8') + ';return MORVA_LINES')(); Object.keys(V).forEach(k => { if (!M[k]) throw Error('line ' + k); LANGS.forEach(l => T[l].set(M[k], typo(l, V[k][l]))); }); }
 const OOPS = { en: 'That did not work. Please try again.', de: 'Das hat nicht geklappt. Versuch es noch einmal.', fr: typo('fr', "Cela n'a pas marché. Réessaie.") };
@@ -80,7 +80,7 @@ css = rep(css, 'background-image:url(art/emerald-bg.webp);', '');
 fs.writeFileSync(path.join(out, 'lux4.css'), ltr(css) + '\n' + fs.readFileSync(path.join(here, 'world.css'), 'utf8'));
 fs.writeFileSync(path.join(out, 'ios.css'), FACES + '\n' + ltr(fs.readFileSync(path.join(src, 'ios.css'), 'utf8').split('\n').filter(x => !x.startsWith('@font-face')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '')));
 
-const JS = ['feel.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'prelude4.js', 'stage4.js', 'live4.js', 'sheet4.js', 'lux4.js', 'ios.js'];
+const JS = ['feel.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'prelude4.js', 'stage4.js', 'live4.js', 'sheet4.js', 'lux4.js', 'ios.js'].concat(TG ? ['shop4.js'] : []);
 for (const l of LANGS) {
   const C = CARD(l), W = PLU[l], loc = LOC[l], ren = s => { JS.concat(['shop4.js', 'hafez4.js']).forEach(f => { s = s.replace(new RegExp('(["\'])' + f.replace('.', '\\.') + '(\\?v=\\d+)?\\1', 'g'), '$1' + f.replace('.js', '.' + l + '.js') + '$1'); }); return s.replace(/(['"])(index|ritual)\.html/g, '$1$2.' + l + '.html'); };
   const locale = s => s.replace(/'fa-IR-u-ca-persian'/g, `'${loc}'`).replace(/toLocale(String|DateString)\('fa(-IR)?'/g, `toLocale$1('${loc}'`);
@@ -120,6 +120,25 @@ for (const l of LANGS) {
     if (f !== m) F['orb4.js'] = rep(F['orb4.js'], "return (v = a[0] & 1 ? 'm' : 'f');", `return (v = '${m > f ? 'm' : 'f'}');`);
     console.log('voice', l, 'f', f, 'm', m, f === m ? 'lot' : m > f ? 'm' : 'f');
   }
+  if (TG) {
+    let s = F['shop4.js'], cut2 = (x, y) => { const p = s.indexOf(x), q = s.indexOf(y, p); if (p < 0 || q < 0) throw Error('shop ' + x); s = s.slice(0, p) + s.slice(q); };
+    cut2("    hafez: { t: 'فال حافظ'", "    daily: { t: 'تفسیر");
+    s = s.replace(/s\.textContent =\n[\s\S]*?document\.head\.appendChild\(s\); \}/, m => m.replace(/\b(left|right)\b/g, x => x === 'left' ? 'right' : 'left').replace('padding:8px 26px 8px 0', 'padding:8px 0 8px 26px').replace('padding:4px 0 4px 14px', 'padding:4px 14px 4px 0'));
+    s = rep(s, "FA(x[0]) + ' ' + nm)", "FA(x[0]) + ' ' + " + { en: "({ main: 'full reading', tarot: 'reading', daily: 'morning' }[item] + (x[0] > 1 ? 's' : '')))", de: "{ main: ['grosse Legung', 'grosse Legungen'], tarot: ['Legung', 'Legungen'], daily: ['Morgen', 'Morgen'] }[item][x[0] > 1 ? 1 : 0])".replace(/gross/g, 'große'.slice(0, 4)), fr: "{ main: ['grand tirage', 'grands tirages'], tarot: ['tirage', 'tirages'], daily: ['matin', 'matins'] }[item][x[0] > 1 ? 1 : 0])" }[l]);
+    s = rep(s, "nm = { main: 'فال کامل', tarot: 'فال', hafez: 'غزل', daily: 'صبح' }[item]", 'nm = 0');
+    s = rep(s, "'هر ' + nm + ' ' + FA(Math.round(x[1] / x[0])) + ' ⭐ · ' + FA(x[0] * one - x[1]) + ' ⭐ کمتر از تکی'", 'FA(Math.round(x[1] / x[0])) + ' + { en: "' ⭐ each · ' + FA(x[0] * one - x[1]) + ' ⭐ less than one by one'", de: "' ⭐ pro Legung · ' + FA(x[0] * one - x[1]) + ' ⭐ weniger als einzeln'", fr: "' ⭐ le tirage · ' + FA(x[0] * one - x[1]) + ' ⭐ de moins qu’à l’unité'" }[l]);
+    s = rep(s, "'آخرین فال کاملت ' + (V.last.days ? FA(V.last.days) + ' روز پیش' : 'همین امروز') + ' بود: «' + V.last.q + '»'", { en: "'Your last full reading was ' + (V.last.days ? (V.last.days === 1 ? 'yesterday' : FA(V.last.days) + ' days ago') : 'today') + ': “' + V.last.q + '”'", de: "'Deine letzte große Legung war ' + (V.last.days ? (V.last.days === 1 ? 'gestern' : 'vor ' + FA(V.last.days) + ' Tagen') : 'heute') + ': „' + V.last.q + '“'", fr: "'Ton dernier grand tirage : ' + (V.last.days ? (V.last.days === 1 ? 'hier' : 'il y a ' + FA(V.last.days) + ' jours') : 'aujourd’hui') + ', « ' + V.last.q + ' »'" }[l]);
+    s = rep(s, "'، حافظ ' + star(V.prices.hafez) + ", ''); s = rep(s, "Math.min(V.prices.tarot, V.prices.hafez)", 'V.prices.tarot');
+    s = rep(s, "'نه، ' + I.t + ' را با هدیه می‌گیرم'", { en: "'No, use the gift for: ' + I.t", de: "'Nein, Geschenk einlösen für: ' + I.t", fr: "'Non, utiliser le cadeau pour : ' + I.t" }[l]);
+    s = rep(s, "I.t + ' را با هدیه باز کن'", { en: "'Open as a gift: ' + I.t", de: "'Als Geschenk öffnen: ' + I.t", fr: "'Ouvrir en cadeau : ' + I.t" }[l]);
+    s = rep(s, "(x[0] > 1 ? FA(x[0]) + ' ' : '')", "(x[0] > 1 ? FA(x[0]) + ' × ' : '')");
+    s = rep(s, "k = Object.keys(V.open);", "k = Object.keys(V.open).filter(function (i) { return IT[i]; });");
+    s = rep(s, "'«' + x.card + '» امروز کوتاه", "x.card + ' امروز کوتاه");
+    s = rep(s, "h === 21 ? '۹ شب' : FA(h) + ' صبح'", { en: "h === 21 ? '9 pm' : h + ' am'", de: "h + ' Uhr'", fr: "h + ' h'" }[l]);
+    s = rep(s, "'یادآوری ساعت ' + FA(V.rem) + ' را خاموش کن'", { en: "'Switch off the ' + (V.rem === 21 ? '9 pm' : V.rem + ' am') + ' reminder'", de: "'Erinnerung um ' + V.rem + ' Uhr ausschalten'", fr: "'Couper le rappel de ' + V.rem + ' h'" }[l]);
+    if (l === 'en') s = rep(s, "FA(V.left) + ' فالِ هدیه داری'", "FA(V.left) + (V.left === 1 ? ' gift reading left' : ' gift readings left')"); if (l === 'de') s = rep(s, "FA(V.left) + ' فالِ هدیه داری'", "FA(V.left) + (V.left === 1 ? ' geschenkte Legung übrig' : ' geschenkte Legungen übrig')"); if (l === 'fr') s = rep(s, "FA(V.left) + ' فالِ هدیه داری'", "FA(V.left) + (V.left === 1 ? ' tirage offert restant' : ' tirages offerts restants')");
+    F['shop4.js'] = s; F['sheet4.js'] = rep(F['sheet4.js'], "e.message && /[ا-ی]/.test(e.message) ? e.message", 'e.message && !/^(undefined|null|Failed)/.test(e.message) ? e.message');
+  }
   F['ios.js'] = rep(F['ios.js'], "return full ? o.weekday + ' ' + o.day + ' ' + o.month + ' ' + o.year : o.day + ' ' + o.month;", `return new Intl.DateTimeFormat('${loc}', full ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));`);
   let sh = F['sheet4.js']; sh = rep(sh, "c.direction = 'rtl'", "c.direction = 'ltr'", 2); sh = rep(sh, "o[3] === 'c' ? 'center' : 'right'", "o[3] === 'c' ? 'center' : 'left'"); sh = rep(sh, "o[3] === 'c' ? W / 2 : W - P", "o[3] === 'c' ? W / 2 : P"); sh = rep(sh, 'x = (W + tot) / 2 - (i % per + 1) * cw - (i % per) * gx', 'x = (W - tot) / 2 + (i % per) * (cw + gx)'); sh = rep(sh, "'art/t-fal.webp'", "'art/t-world.webp'"); sh = sh.replace("/[ا-ی]/.test(e.message)", 'e instanceof Error && !/undefined|null|not a/.test(e.message)'); F['sheet4.js'] = sh;
   let st = F['stage4.js']; if (l === 'en') st = rep(st, "</b> بار' + (S.ops.length", "</b> ' + (S.ops.length === 1 ? 'time' : 'times') + (S.ops.length"); F['stage4.js'] = st;
@@ -127,10 +146,10 @@ for (const l of LANGS) {
   const FAS = ['عصا', 'جام', 'شمشیر', 'سکه'], SN = names[l].S.split('|'); FAS.forEach((x, i) => T[l].set(x, SN[i]));
   let I = fs.readFileSync(path.join(src, 'index.html'), 'utf8'), Q = fs.readFileSync(path.join(src, 'ritual.html'), 'utf8');
   I = rep(I, ".replace(/^موضوع نیت: [^.]*\\.\\s*/, '')", ''); I = rep(I, 'split(/[،,]', 'split(/[,]');
-  ['  MorvaLive.attach(document.querySelector(\'#door-h img\'), \'gem-hafez\', \'emerald\', { turn: 9 });', ' MorvaLive.attach($(\'gem-h\'), \'gem-hafez\', \'emerald\', { turn: 10 });', '  MorvaLive.attach($(\'live-h\'), \'hafez-x\', \'emerald\', { turn: 7 });'].forEach(x => { I = rep(I, x, ''); });
+  [' MorvaLive.attach($(\'gem-h\'), \'gem-hafez\', \'emerald\');', '  MorvaLive.attach($(\'live-h\'), \'hafez-x\', \'emerald\');'].forEach(x => { I = rep(I, x, ''); });
   const cut = (s, x, y) => { const p = s.indexOf(x), q = s.indexOf(y, p); if (p < 0 || q < 0) throw Error('cut ' + x); return s.slice(0, p) + s.slice(q); };
   I = I.replace(/ *<(h3|p|div) class="oh[^"]*">[\s\S]*?<\/\1>\n/g, ''); I = I.replace(/ *<blockquote class="oh">[\s\S]*?<\/blockquote>\n/g, ''); I = rep(I, '<div class="hero edh">', '<div class="hero edh" hidden>');
-  I = rep(I, '<img class="lg-h" src="art/logo-hafez.webp" alt="">', '', 2); I = I.replace(/ src="art\/(gem-hafez|hafez|logo-hafez)\.webp"/g, '');
+  I = rep(I, '<img class="lg-h" src="art/logo-hafez.webp" alt="">', '', 2); I = I.replace(/ src="art\/(gem-hafez|hafez|logo-hafez)\.webp(\?v=\d+)?"/g, '');
   I = rep(I, '<div class="foot">', '<div class="langs" role="group" aria-label="Language">' + [['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français']].map(x => `<button type="button" lang="${x[0]}"${x[0] === l ? ' aria-current="true"' : ''} onclick="MorvaLangs.set('${x[0]}')">${x[1]}</button>`).join('') + '</div>\n    <div class="foot">');
   I = rep(I, "FA(sp.k) + ' کارت · '", `FA(sp.k) + (sp.k === 1 ? ' ${W.card[0]} · ' : ' ${W.card[1]} · ')`);
   I = rep(I, "پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.", "پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.");
@@ -140,14 +159,14 @@ for (const l of LANGS) {
   const page = s => { s = rep(s, '<html lang="fa" dir="rtl">', `<html lang="${l}" dir="ltr">`); s = rep(s, '<script src="ios.js"></script>', `<script src="lang.${l}.js"></script><script src="ios.js"></script>`); return ltr(ren(locale(html(s, l, 'page')))); };
   fs.writeFileSync(path.join(out, `index.${l}.html`), page(I)); fs.writeFileSync(path.join(out, `ritual.${l}.html`), page(Q));
   JS.forEach(f => fs.writeFileSync(path.join(out, f.replace('.js', '.' + l + '.js')), ltr(ren(locale(js(F[f], l, f))))));
-  fs.copyFileSync(path.join(here, 'shop.js'), path.join(out, `shop4.${l}.js`)); fs.copyFileSync(path.join(here, 'hafez.js'), path.join(out, `hafez4.${l}.js`));
+  if (!TG) fs.copyFileSync(path.join(here, 'shop.js'), path.join(out, `shop4.${l}.js`)); fs.copyFileSync(path.join(here, 'hafez.js'), path.join(out, `hafez4.${l}.js`));
   /* فرهنگ پاسخ‌های سرور */
   const D = {}; keys.filter(k => /^(cards4|spreads4)\.js$/.test(k.f)).forEach(k => { const t = T[l].get(k.t); if (t) D[k.t] = t; });
   FAS.forEach((x, i) => { D[x] = SN[i]; }); T[l].forEach((t, k) => { if (/^(کار و رشد|عشق و خانواده|جمع و کشمکش|پول و دارایی|شهود|احساس|اندیشه|حس عملی|آغاز راه و ساختنِ خود|آدم‌ها و پیوندها|گفت‌وگو، اختلاف و خیر همگانی|پایه و منابع)$/.test(k)) D[k] = t; });
   /* چیدمان‌های چندتکه: نامِ جایگاه‌ها از خود کد دو زبان */
   const ev = code => new Function(code + ';return {A:SPREADS4,B:SPREADS}')(), fa = ev(fs.readFileSync(path.join(src, 'cards4.js'), 'utf8') + fs.readFileSync(path.join(src, 'spreads4.js'), 'utf8')), tx = ev(fs.readFileSync(path.join(out, `cards4.${l}.js`), 'utf8') + fs.readFileSync(path.join(out, `spreads4.${l}.js`), 'utf8'));
   ['A', 'B'].forEach(z => Object.keys(fa[z]).forEach(k => ['pos', 'mean'].forEach(w => (fa[z][k][w] || []).forEach((x, i) => { if (!D[x]) D[x] = tx[z][k][w][i]; }))));
-  faCards.forEach((x, i) => { D[x] = C[i]; }); rows('server.txt').forEach(c => { D[c[0]] = typo(l, c[LANGS.indexOf(l) + 1]); }); T[l].forEach((t, k) => { if (/^(فال حافظ|مُروا)$/.test(k)) return; });
+  faCards.forEach((x, i) => { D[x] = C[i]; }); rows('server.txt').concat(TG ? rows('tg-server.txt') : []).forEach(c => { D[c[0]] = typo(l, c[LANGS.indexOf(l) + 1]); }); T[l].forEach((t, k) => { if (/^(فال حافظ|مُروا)$/.test(k)) return; });
   const O = {}; ['یک سال', 'سه ماه', 'یک هفته', 'یک ماه'].forEach(x => { O[T[l].get(x)] = x; });
   fs.writeFileSync(path.join(out, `lang.${l}.js`), fs.readFileSync(path.join(here, 'lang.js'), 'utf8').replace('__LANG__', l).replace('__DICT__', () => JSON.stringify(D)).replace('__OUT__', () => JSON.stringify(O)).replace('__OOPS__', () => OOPS[l]));
 }

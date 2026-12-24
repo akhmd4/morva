@@ -1,0 +1,25 @@
+ورود تأیید نشد. مُروا را از دکمهٔ ربات باز کن.|Sign-in was not confirmed. Open Morva with the button in the bot.|Die Anmeldung wurde nicht bestätigt. Öffne Morva über die Schaltfläche im Bot.|La connexion n'a pas été confirmée. Ouvre Morva avec le bouton du bot.
+اول شرایط را بپذیر.|Please accept the terms first.|Bitte akzeptiere zuerst die Bedingungen.|Accepte d'abord les conditions.
+برای هدیه، شماره‌ات را تأیید کن.|Confirm your number to receive the gift.|Bestätige für das Geschenk deine Nummer.|Confirme ton numéro pour recevoir le cadeau.
+اول شماره‌ات را تأیید کن.|Please confirm your number first.|Bitte bestätige zuerst deine Nummer.|Confirme d'abord ton numéro.
+هدیه‌های این شماره پیش‌تر به حساب دیگری داده شده است.|The gifts for this number have already gone to another account.|Die Geschenke für diese Nummer gingen schon an ein anderes Konto.|Les cadeaux de ce numéro ont déjà été donnés à un autre compte.
+هدیه‌هایت تمام شده است.|You have used all your gifts.|Deine Geschenke sind aufgebraucht.|Tu as utilisé tous tes cadeaux.
+هدیهٔ فال کامل را پیش‌تر گرفته‌ای.|You have already had the full reading as a gift.|Die grosse Legung hast du schon geschenkt bekommen.|Tu as déjà reçu le grand tirage en cadeau.
+این بسته شناخته نشد.|This bundle is not known.|Dieses Paket ist unbekannt.|Ce lot est inconnu.
+این فال شناخته نشد.|This reading is not known.|Diese Legung ist unbekannt.|Ce tirage est inconnu.
+کمی بعد دوباره تلاش کن.|Please try again a little later.|Versuch es etwas später noch einmal.|Réessaie un peu plus tard.
+صفحهٔ پرداخت باز نشد. ستاره‌ای کم نشده است.|The payment page did not open. No Stars were taken.|Die Zahlungsseite ging nicht auf. Es wurden keine Sterne abgebucht.|La page de paiement ne s'est pas ouverte. Aucune étoile n'a été prélevée.
+برای این فال هنوز هدیه یا پرداختی ثبت نشده است.|There is no gift or payment for this reading yet.|Für diese Legung gibt es noch kein Geschenk und keine Zahlung.|Il n'y a encore ni cadeau ni paiement pour ce tirage.
+این فال جایزه است و سر جایش می‌ماند.|This reading is a reward and stays yours.|Diese Legung ist eine Belohnung und bleibt dir erhalten.|Ce tirage est une récompense et te reste acquis.
+از این بسته یک فال باز شده است؛ بقیه‌اش برایت می‌ماند.|One reading of this bundle has been opened; the rest stays yours.|Aus diesem Paket wurde schon eine Legung geöffnet; der Rest bleibt dir erhalten.|Un tirage de ce lot a déjà été ouvert ; le reste te reste acquis.
+ستاره‌ها الان برنگشت. پروانهٔ فالت سر جایش است؛ کمی بعد دوباره بزن یا /paysupport را بفرست.|The Stars could not be returned just now. Your reading is still there; try again later or send /paysupport to the bot.|Die Sterne konnten gerade nicht zurückgegeben werden. Deine Legung ist noch da; versuch es später oder sende dem Bot /paysupport.|Les étoiles n'ont pas pu être rendues à l'instant. Ton tirage est toujours là ; réessaie plus tard ou envoie /paysupport au bot.
+قدمی ثبت نشده است.|No step was recorded.|Es wurde kein Schritt festgehalten.|Aucun pas n'a été noté.
+برگه‌های زیادی گرفته‌ای. یک ساعت دیگر دوباره بزن.|You have made many sheets. Try again in an hour.|Du hast schon viele Blätter geholt. Versuch es in einer Stunde noch einmal.|Tu as fait beaucoup de feuilles. Réessaie dans une heure.
+برگه پس از پایان فال آماده می‌شود.|The sheet is ready once the reading is finished.|Das Blatt ist nach der Legung bereit.|La feuille est prête une fois le tirage terminé.
+تلگرام برگه را نپذیرفت. دوباره بزن.|Telegram did not accept the sheet. Tap again.|Telegram hat das Blatt nicht angenommen. Tippe noch einmal.|Telegram n'a pas accepté la feuille. Touche encore.
+برگه نامعتبر است.|The sheet could not be read.|Das Blatt konnte nicht gelesen werden.|La feuille est illisible.
+یکی از کارت‌های بزرگ؛ روزی که تصمیم‌هایش سنگین‌تر است|one of the great cards, for a day whose decisions weigh more|eine der grossen Karten, für einen Tag, an dem Entscheidungen mehr Gewicht haben|une des grandes cartes, pour un jour où les décisions pèsent plus lourd
+یکی از عصاها؛ روزِ انگیزه و کار|one of the Wands, for a day of drive and work|eine Karte der Stäbe, für einen Tag mit Antrieb und Arbeit|une carte de Bâtons, pour un jour d'élan et de travail
+یکی از جام‌ها؛ روزِ دل و آدم‌ها|one of the Cups, for a day of heart and people|eine Karte der Kelche, für einen Tag mit Herz und Menschen|une carte de Coupes, pour un jour de cœur et de rencontres
+یکی از شمشیرها؛ روزِ فکر و حرفِ روشن|one of the Swords, for a day of thought and clear words|eine Karte der Schwerter, für einen Tag mit klaren Gedanken und Worten|une carte d'Épées, pour un jour de réflexion et de paroles claires
+یکی از سکه‌ها؛ روزِ پول و کارِ دست|one of the Pentacles, for a day of money and things made by hand|eine Karte der Münzen, für einen Tag mit Geld und Handfestem|une carte de Deniers, pour un jour d'argent et de concret

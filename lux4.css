@@ -129,10 +129,10 @@ body[data-ed=hafez],body[data-s=s-hz],body[data-s=s-hzbook],body[data-s=s-play]:
 .lg-h{display:none}body[data-ed=hafez] .lg-h,body[data-s=s-hz] .lg-h,body[data-s=s-hzbook] .lg-h{display:block}body[data-ed=hafez] .lg-t,body[data-s=s-hz] .lg-t,body[data-s=s-hzbook] .lg-t{display:none}
 .top img{border-radius:10px!important;box-shadow:0 3px 10px rgba(0,0,0,.45)!important}
 /* نور زنده */
-.live{position:relative;display:block;width:100%;height:100%;will-change:transform}.live>img{display:block;width:100%;height:100%}.live>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;border-radius:inherit;pointer-events:none}.live.on>canvas{opacity:1}
+.live{position:relative;display:block;width:100%;height:100%}.live>img{display:block;width:100%;height:100%}.live>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;border-radius:inherit;pointer-events:none}.live.on>canvas{opacity:1}
 .face.back.live{position:absolute}.bk .cov .live{position:absolute;inset:0}
 /* نگین: گوشه‌های پخ مثل تراش زمرد */
-.gem{display:block;aspect-ratio:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}.gem>img{display:block;width:100%;height:100%}.gem .live,.gem>img{clip-path:polygon(9.5% 0,90.5% 0,100% 9.5%,100% 90.5%,90.5% 100%,9.5% 100%,0 90.5%,0 9.5%)}
+.gem{position:relative;display:block;aspect-ratio:1}.gem::before{content:"";position:absolute;left:4%;right:4%;top:14%;bottom:-13%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.34) 62%,transparent)}.gem>img{position:relative;display:block;width:100%;height:100%}
 .gem.big{width:min(62vw,250px);margin:6px auto 16px}
 .edt,.edh{display:none}body[data-ed=tarot] .edt,body[data-ed=hafez] .edh{display:block}body[data-ed=tarot] .ed0,body[data-ed=hafez] .ed0{display:none}
 .hero.ed0{padding-top:26px}.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
@@ -148,7 +148,7 @@ body[data-ed=hafez] .ot,body[data-ed=hafez] .ob,body[data-ed=tarot] .oh,body[dat
 body[data-s=s-home]:not([data-solo]):not([data-ed=""]) .top{z-index:3}
 body .bk .cov{background:#04302c}body .hza{background:linear-gradient(rgba(3,34,26,.72),rgba(3,28,22,.86)),url(art/emerald-bg.webp) 50% 0/cover}
 body[data-s=s-play] .hzr .player{background:rgba(3,34,27,.95)}
-.home .tile.obj .ic .live{height:168px;width:112px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}.home #b-begin.obj .ic .live{width:94px}.home .tile.obj .ic .live img{height:100%;width:100%;filter:none}
+.home .tile.obj .ic .live{height:168px;width:112px;border-radius:7px;box-shadow:0 18px 24px rgba(0,0,0,.5)}.home #b-begin.obj .ic .live{width:94px}.home .tile.obj .ic .live img{height:100%;width:100%;filter:none}
 body[data-ed=hafez] .home #b-hafez .ic .live{width:100%;height:100%}body[data-ed=hafez] .home #b-hafez .ic>img{height:100%;width:100%}
 body[data-ed=hafez] .home #b-history{margin-top:14px}
 body[data-ed=hafez] .hero h1,body[data-ed=tarot] .hero h1{font-size:40px}

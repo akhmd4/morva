@@ -1,0 +1,99 @@
+این صفحه فقط از داخل ربات کار می‌کند.|This page only works inside the Telegram bot.|Diese Seite funktioniert nur im Telegram-Bot.|Cette page ne marche que dans le bot Telegram.
+چند دقیقه فقط برای خودت|A few minutes just for you|Ein paar Minuten nur für dich|Quelques minutes rien que pour toi
+پرسشی که مدتی است با خودت می‌بری، این بار آرام و تا آخر.|The question you have been carrying around, this time calmly and to the end.|Die Frage, die du schon länger mit dir trägst, diesmal in Ruhe und bis zum Ende.|La question que tu portes depuis un moment, cette fois calmement et jusqu'au bout.
+جوابی که مدتی است دورش می‌چرخی|The answer you have been circling|Die Antwort, um die du schon länger kreist|La réponse autour de laquelle tu tournes
+می‌نشینی، خودت کارت می‌کشی و مُروا تا آخرش را برایت می‌نویسد.|You sit down, draw the cards yourself, and Morva writes it out for you to the end.|Du setzt dich hin, ziehst selbst, und Morva schreibt es dir bis zum Ende auf.|Tu t'assieds, tu tires toi-même, et Morva t'écrit tout jusqu'au bout.
+پنج دقیقه نفس|Five minutes of breath|Fünf Minuten Atem|Cinq minutes de souffle
+با صدا، نور و لرزش؛ تا سرت خلوت شود و بدانی واقعاً چه می‌خواهی بپرسی.|With voice, light and vibration, until your head is quiet and you know what you really want to ask.|Mit Stimme, Licht und Vibration, bis es im Kopf ruhig wird und du weisst, was du wirklich fragen willst.|Avec la voix, la lumière et la vibration, jusqu'à ce que ta tête s'apaise et que tu saches ce que tu veux vraiment demander.
+دستِ خودت|Your own hands|Deine eigenen Hände|Tes propres mains
+خودت بُر می‌زنی، کوپ می‌کنی و کارت را بیرون می‌کشی.|You shuffle, cut and draw the cards yourself.|Du mischst, hebst ab und ziehst selbst.|Tu mélanges, tu coupes et tu tires toi-même.
+چیدمانِ مناسبِ پرسش تو|The spread that suits your question|Das Legesystem, das zu deiner Frage passt|Le tirage qui convient à ta question
+مُروا از حرفت می‌فهمد کدام چیدمان به کارت می‌آید. لازم نیست چیزی بلد باشی.|Morva hears from your words which spread will help. You don't need to know anything about tarot.|Morva erkennt an deinen Worten, welches Legesystem dir hilft. Du musst nichts über Tarot wissen.|Morva comprend à tes mots quel tirage peut t'aider. Tu n'as rien besoin de savoir.
+تفسیر کامل|The complete reading|Die ganze Deutung|La lecture complète
+تک‌تک کارت‌ها، جانِ مطلب، آنچه پنهان مانده و یک قدمِ کوچک برای فردا.|Every card, the heart of the matter, what has stayed hidden, and one small step for tomorrow.|Jede einzelne Karte, der Kern der Sache, was verborgen blieb, und ein kleiner Schritt für morgen.|Chaque carte, le cœur du sujet, ce qui est resté caché, et un petit pas pour demain.
+هشت سکه کنار دوِ شمشیر نشسته است: کار را بلدی، ولی تصمیم را عقب می‌اندازی. شاید مسئله نداشتنِ توان نیست؛ نگفتنِ یک «نه» است. قدم کوچک: امشب بنویس اگر کسی ناراحت نمی‌شد، کدام را برمی‌داشتی.|The Eight of Pentacles lies beside the Two of Swords: you know how to do the work, but you keep putting off the decision. Perhaps it isn't strength that is missing but a “no” you haven't said. A small step: tonight, write down which one you would choose if nobody were upset.|Die Acht der Münzen liegt neben der Zwei der Schwerter: Du kannst die Arbeit, aber du schiebst die Entscheidung vor dir her. Vielleicht fehlt nicht die Kraft, sondern ein «Nein», das du nicht ausgesprochen hast. Kleiner Schritt: Schreib heute Abend auf, was du wählen würdest, wenn niemand gekränkt wäre.|Le Huit de Deniers est à côté du Deux d'Épées : tu sais faire le travail, mais tu repousses la décision. Ce n'est peut-être pas la force qui manque, mais un « non » que tu n'as pas dit. Un petit pas : écris ce soir ce que tu choisirais si personne n'en était blessé.
+یک نگاه روشن، بی‌مقدمه|One clear look, straight away|Ein klarer Blick, ohne Umwege|Un regard clair, sans détour
+وقتی پرسشت کوتاه است و می‌خواهی زود زاویهٔ تازه‌ای ببینی.|When your question is short and you want a fresh angle soon.|Wenn deine Frage kurz ist und du schnell einen neuen Blickwinkel möchtest.|Quand ta question est courte et que tu veux vite un autre angle.
+یک تا چند کارت|One card or a few|Eine Karte oder mehrere|Une carte ou plusieurs
+چیدمان را خودت انتخاب می‌کنی.|You choose the spread yourself.|Das Legesystem wählst du selbst.|Tu choisis toi-même le tirage.
+لحظه با توست|The moment is yours|Den Moment bestimmst du|Le moment t'appartient
+کارت همان وقتی می‌آید که تو لمس کنی.|The card comes exactly when you touch.|Die Karte kommt genau dann, wenn du tippst.|La carte vient au moment où tu touches.
+روایت مُروا|Morva's reading|Morvas Deutung|La lecture de Morva
+معنای هر کارت و یک پرسش برای فکر کردن.|The meaning of every card and one question to think about.|Die Bedeutung jeder Karte und eine Frage zum Nachdenken.|Le sens de chaque carte et une question à méditer.
+این کارت برای روزِ تو چه می‌گوید؟|What does this card say about your day?|Was sagt diese Karte zu deinem Tag?|Que dit cette carte de ta journée ?
+کارت امروزت را دیدی؛ دیدنش همیشه رایگان است. اینجا معنایش باز می‌شود.|You have seen your card for today; seeing it is always free. Here its meaning opens up.|Du hast deine Karte für heute gesehen; das ist immer gratis. Hier erfährst du, was sie bedeutet.|Tu as vu ta carte du jour ; la voir est toujours gratuit. Ici, son sens s'ouvre.
+معنای همین کارت برای امروز.|What this card means for today.|Was diese Karte für heute bedeutet.|Ce que cette carte veut dire pour aujourd'hui.
+یک پرسش و یک قدم|One question and one step|Eine Frage und ein Schritt|Une question et un pas
+چیزی که تا شب همراهت بماند.|Something to keep with you until tonight.|Etwas, das dich bis heute Abend begleitet.|De quoi t'accompagner jusqu'à ce soir.
+→ برگشت|← Back|← Zurück|← Retour
+ مُهر| seals| Siegeln| sceaux
+ مُهر تا یک فال حافظِ هدیه.| to go until your next gift reading.| Siegel bis zur nächsten geschenkten Legung.| de plus et un tirage t'est offert.
+دو مُهرِ اولت را برای تأیید شماره گرفتی؛ |Your first two seals came with confirming your number; |Die ersten beiden Siegel gab es für die Bestätigung deiner Nummer; noch |Tes deux premiers sceaux viennent de la confirmation de ton numéro ; encore 
+ فال کامل ۳ مُهر دارد، تاروت ۲، حافظ و فال امروز ۱.| A full reading earns 3 seals, a short one 2, the reading of the day 1.| Eine grosse Legung bringt 3 Siegel, eine kurze 2, die Tagesdeutung 1.| Un grand tirage donne 3 sceaux, un petit 2, la lecture du jour 1.
+ارزان‌ترین|Lowest price each|Günstigster Einzelpreis|Le moins cher à l'unité
+لحظه‌ای…|One moment…|Einen Moment…|Un instant…
+یک تکه تفسیر ببین (نمونه)|See a piece of a reading (example)|Ein Stück Deutung ansehen (Beispiel)|Voir un extrait de lecture (exemple)
+اگر پرسشت همان قبلی است، بهتر است اول قدمش را برداری و بعد دوباره بپرسی. برای پرسشِ تازه، این در باز است.|If your question is the same as last time, it is better to take that step first and then ask again. For a new question, this door is open.|Wenn es dieselbe Frage ist wie letztes Mal, mach besser zuerst den Schritt und frag dann noch einmal. Für eine neue Frage steht diese Tür offen.|Si ta question est la même que la dernière fois, mieux vaut d'abord faire le pas, puis redemander. Pour une nouvelle question, cette porte est ouverte.
+سه فالِ اولت هدیهٔ مُرواست. |Your first three readings are a gift from Morva. |Deine ersten drei Legungen schenkt dir Morva. |Tes trois premiers tirages sont offerts par Morva. 
+هر کدام را خواستی بردار؛ پیشنهاد من این است که حتماً یکی‌اش فال کامل تاروت باشد، چون کامل‌ترین فالِ اینجاست.|Take whichever you like. My advice: make one of them the full tarot reading, because it is the most complete one here.|Nimm, welche du möchtest. Mein Rat: Eine davon sollte die grosse Tarot-Legung sein, denn sie ist hier die vollständigste.|Prends ceux que tu veux. Mon conseil : que l'un d'eux soit le grand tirage, c'est le plus complet ici.
+۱۸ سالم تمام شده و شرایط را می‌پذیرم.|I am 18 or older and accept the terms.|Ich bin mindestens 18 und akzeptiere die Bedingungen.|J'ai 18 ans ou plus et j'accepte les conditions.
+شرایط و بهای فال‌ها|Terms and prices|Bedingungen und Preise|Conditions et prix
+هدیه: سه فال برای هر شماره؛ فال کامل تاروت یک بار.|Gift: three readings per phone number; the full tarot reading once.|Geschenk: drei Legungen je Telefonnummer; die grosse Tarot-Legung einmal.|Cadeau : trois tirages par numéro ; le grand tirage une seule fois.
+پس از هدیه‌ها: فال کامل تاروت |After the gifts: full tarot reading |Nach den Geschenken: grosse Tarot-Legung |Après les cadeaux : grand tirage 
+، فال کوتاه تاروت |, short tarot reading |, kurze Tarot-Legung |, petit tirage 
+، تفسیر فال امروز |, reading of the day |, Deutung der Tageskarte |, lecture du jour 
+. خودِ کارت امروز رایگان است. اشتراک و برداشت خودکار نداریم.|. The card of the day itself is free. No subscription, no automatic charges.|. Die Tageskarte selbst ist gratis. Kein Abo, keine automatische Abbuchung.|. La carte du jour elle-même est gratuite. Pas d'abonnement, pas de prélèvement automatique.
+تا پیش از رو شدن نخستین کارت، انصراف آزاد است و ستاره‌ات برمی‌گردد.|Until the first card is turned you can change your mind and your Stars come back.|Bis die erste Karte aufgedeckt ist, kannst du zurücktreten und bekommst deine Sterne zurück.|Tant que la première carte n'est pas retournée, tu peux renoncer et tes étoiles reviennent.
+مُروا برای سرگرمی و تأمل است؛ آینده را تضمین نمی‌کند و جای پزشک، وکیل یا مشاور مالی را نمی‌گیرد.|Morva is for entertainment and reflection. It does not guarantee the future and does not replace a doctor, lawyer or financial adviser.|Morva dient der Unterhaltung und dem Nachdenken. Es garantiert keine Zukunft und ersetzt weder Arzt noch Anwalt noch Finanzberatung.|Morva est fait pour le plaisir et la réflexion. Il ne garantit pas l'avenir et ne remplace ni médecin, ni avocat, ni conseiller financier.
+پرسش و کارت‌هایت برای نوشتن تفسیر به سرویس هوش مصنوعی فرستاده می‌شود. خودِ شماره‌ات را نگه نمی‌داریم؛ فقط اثری رمزشده، تا هدیه‌ها برای هر شماره یک بار باشد.|Your question and cards are sent to an AI service, also in the United States, to write the reading. We don't keep your number itself, only an encrypted trace, so that the gifts are given once per number.|Deine Frage und deine Karten gehen für die Deutung an einen KI-Dienst, auch in den USA. Deine Nummer selbst bewahren wir nicht auf, nur eine verschlüsselte Spur, damit es die Geschenke je Nummer einmal gibt.|Ta question et tes cartes sont envoyées à un service d'IA, y compris aux États-Unis, pour écrire la lecture. Nous ne gardons pas ton numéro, seulement une trace chiffrée, pour que les cadeaux soient donnés une fois par numéro.
+می‌پذیرم|I accept|Ich akzeptiere|J'accepte
+شماره‌ام را تأیید می‌کنم و هدیه‌ها را می‌گیرم|Confirm my number and take the gifts|Nummer bestätigen und Geschenke annehmen|Confirmer mon numéro et recevoir les cadeaux
+این آخرین هدیه‌ات است. فال کامل تاروت |This is your last gift. A full tarot reading costs |Das ist dein letztes Geschenk. Eine grosse Tarot-Legung kostet |C'est ton dernier cadeau. Un grand tirage coûte 
+ است و این فال |, this one |, diese hier |, celui-ci 
+؛ هدیه‌ات آنجا بیشتر می‌ارزد.|; your gift is worth more there.|; dort ist dein Geschenk mehr wert.| ; ton cadeau y vaut davantage.
+پیشنهاد مُروا: یکی از هدیه‌ها را برای فال کامل تاروت بردار؛ کامل‌ترین فالِ اینجاست.|Morva suggests: use one gift for the full tarot reading; it is the most complete one here.|Morvas Vorschlag: Nimm eines der Geschenke für die grosse Tarot-Legung; sie ist hier die vollständigste.|Morva te conseille : garde un cadeau pour le grand tirage, c'est le plus complet ici.
+فال کامل تاروت را با هدیه می‌گیرم|Use the gift for the full reading|Geschenk für die grosse Legung nehmen|Utiliser le cadeau pour le grand tirage
+هدیه‌هایت برای فال کوتاه تاروت، حافظ یا فال امروز است.|Your gifts are for a short tarot reading or the reading of the day.|Deine Geschenke gelten für die kurze Tarot-Legung oder die Tagesdeutung.|Tes cadeaux valent pour un petit tirage ou la lecture du jour.
+یک بار پرداخت، بدون اشتراک. تا فالی از خریدت باز نشده، ستاره‌ات پس‌گرفتنی است.|One payment, no subscription. As long as nothing from your purchase has been opened, you can have your Stars back.|Einmal zahlen, kein Abo. Solange du nichts aus deinem Kauf geöffnet hast, bekommst du deine Sterne zurück.|Un seul paiement, sans abonnement. Tant que rien de ton achat n'a été ouvert, tes étoiles sont remboursables.
+امشب یک کارت کوچک بس است · رایگان|One small card is enough for tonight · free|Heute reicht mir eine kleine Karte · gratis|Une petite carte me suffit ce soir · gratuit
+پرسشم بزرگ‌تر است؛ فال کامل تاروت را ببینم|My question is bigger; show me the full reading|Meine Frage ist grösser; zeig mir die grosse Legung|Ma question est plus grande ; voir le grand tirage
+راه باز شد|The way is open|Der Weg ist frei|La voie est ouverte
+جایی آرام بنشین. از اینجا به بعد عجله‌ای نیست.|Sit somewhere quiet. From here on there is no hurry.|Setz dich an einen ruhigen Ort. Ab hier eilt nichts mehr.|Installe-toi au calme. À partir d'ici, rien ne presse.
+نیتت را در دل نگه دار.|Hold your question in your heart.|Behalte deine Frage im Herzen.|Garde ta question dans ton cœur.
+این نسخهٔ تلگرام تأیید شماره را ندارد. تلگرام را به‌روز کن.|This version of Telegram cannot confirm your number. Please update Telegram.|Diese Telegram-Version kann deine Nummer nicht bestätigen. Bitte aktualisiere Telegram.|Cette version de Telegram ne peut pas confirmer ton numéro. Mets Telegram à jour.
+شماره‌ای فرستاده نشد. هر وقت خواستی دوباره بزن.|No number was sent. Tap again whenever you like.|Es wurde keine Nummer gesendet. Tippe noch einmal, wenn du möchtest.|Aucun numéro n'a été envoyé. Touche encore quand tu veux.
+هنوز تأیید نرسیده است. چند ثانیه بعد دوباره بزن.|The confirmation has not arrived yet. Tap again in a few seconds.|Die Bestätigung ist noch nicht da. Tippe in ein paar Sekunden noch einmal.|La confirmation n'est pas encore arrivée. Touche encore dans quelques secondes.
+پرداخت فقط داخل تلگرام باز می‌شود.|Payment only opens inside Telegram.|Bezahlen geht nur in Telegram.|Le paiement ne s'ouvre que dans Telegram.
+پرداختت رسید؛ در را باز می‌کنم…|Your payment has arrived; opening the door…|Deine Zahlung ist da; ich öffne die Tür…|Ton paiement est arrivé ; j'ouvre la porte…
+پرداختت در راه است. لحظه‌ای بعد دوباره به همین فال بیا؛ دوباره پرداخت نکن.|Your payment is on its way. Come back to this reading in a moment; do not pay again.|Deine Zahlung ist unterwegs. Komm gleich zu dieser Legung zurück; bezahle nicht noch einmal.|Ton paiement est en route. Reviens à ce tirage dans un instant ; ne paie pas une seconde fois.
+پرداخت انجام نشد. چیزی کم نشده است.|The payment did not go through. Nothing was charged.|Die Zahlung hat nicht geklappt. Es wurde nichts abgebucht.|Le paiement n'a pas abouti. Rien n'a été débité.
+پرداختی انجام نشد.|No payment was made.|Es wurde nichts bezahlt.|Aucun paiement effectué.
+ فالِ باز داری.| waiting for you.| warten auf dich.| t'attendent.
+ باز است و منتظر توست.| is open and waiting for you.| ist offen und wartet auf dich.| t'attend.
+هدیه را پس بده|Return the gift|Geschenk zurückgeben|Rendre le cadeau
+انصراف و برگشت ستاره‌ها|Cancel and get my Stars back|Zurücktreten, Sterne zurück|Annuler et récupérer mes étoiles
+ستاره‌هایت برگشت.|Your Stars are back.|Deine Sterne sind zurück.|Tes étoiles sont revenues.
+هدیه‌ات برگشت.|Your gift is back.|Dein Geschenk ist zurück.|Ton cadeau est revenu.
+سه فالِ اولت هدیه است. پیشنهاد مُروا: یکی‌اش را حتماً برای فال کامل تاروت بردار.|Your first three readings are a gift. Morva suggests: use one of them for the full tarot reading.|Deine ersten drei Legungen sind geschenkt. Morvas Vorschlag: Nimm eine davon für die grosse Tarot-Legung.|Tes trois premiers tirages sont offerts. Morva te conseille : gardes-en un pour le grand tirage.
+یکی را برای فال کامل تاروت نگه دار؛ کامل‌ترین فالِ اینجاست.|Keep one for the full tarot reading; it is the most complete one here.|Heb dir eine für die grosse Tarot-Legung auf; sie ist hier die vollständigste.|Gardes-en un pour le grand tirage ; c'est le plus complet ici.
+برای فال کوتاه تاروت، حافظ یا فال امروز.|For a short tarot reading or the reading of the day.|Für eine kurze Tarot-Legung oder die Tagesdeutung.|Pour un petit tirage ou la lecture du jour.
+یک فال حافظ به دوستت هدیه بده؛ یکی هم برای خودت|Give a friend a short reading; get one yourself|Schenk jemandem eine kurze Legung; du bekommst auch eine|Offre un petit tirage à quelqu'un ; tu en reçois un aussi
+این را برای تو کنار گذاشتم: با اولین فالت در مُروا، یک فال حافظ هم هدیه می‌گیری.|I kept this for you: with your first reading in Morva you get a short tarot reading as a gift.|Das habe ich dir aufgehoben: Mit deiner ersten Legung in Morva bekommst du eine kurze Tarot-Legung geschenkt.|Je t'ai gardé ceci : avec ton premier tirage dans Morva, un petit tirage t'est offert.
+هفت روز دیگر بپرسم این قدم را برداشتی یا نه؟|Shall I ask you in seven days whether you took this step?|Soll ich in sieben Tagen fragen, ob du diesen Schritt gemacht hast?|Veux-tu que je te demande dans sept jours si tu as fait ce pas ?
+آره، یادم بینداز|Yes, remind me|Ja, erinnere mich|Oui, rappelle-le-moi
+یادداشت شد؛ هفت روز دیگر می‌پرسم|Noted; I'll ask in seven days|Notiert; ich frage in sieben Tagen|C'est noté ; je demanderai dans sept jours
+فقط همین یک جمله تا آن روز نگه داشته می‌شود.|Only this one sentence is kept until then.|Nur dieser eine Satz wird bis dahin aufbewahrt.|Seule cette phrase est gardée jusque-là.
+فردا کارتِ تازه‌ای داری. کِی صدایت کنم؟|Tomorrow you have a new card. When shall I call you?|Morgen gibt es eine neue Karte. Wann soll ich mich melden?|Demain, une nouvelle carte t'attend. À quelle heure te faire signe ?
+هر روز یک کارت کوچک هم داری. کِی صدایت کنم؟|You also have one small card every day. When shall I call you?|Jeden Tag gibt es auch eine kleine Karte. Wann soll ich mich melden?|Tu as aussi une petite carte chaque jour. À quelle heure te faire signe ?
+باشد؛ هر روز همان ساعت. هر وقت خواستی از خانه خاموشش کن.|Done; every day at that time. You can switch it off on the home page whenever you like.|Gut; jeden Tag um diese Zeit. Auf der Startseite kannst du es jederzeit ausschalten.|D'accord ; chaque jour à cette heure. Tu peux l'arrêter quand tu veux depuis l'accueil.
+ امروز کوتاه حرف زد. اگر پرسشی پشتش هست، فال کامل تاروت همان را تا آخر باز می‌کند.| spoke briefly today. If there is a question behind it, the full tarot reading follows it to the end.| hat heute kurz gesprochen. Wenn eine Frage dahintersteht, geht ihr die grosse Tarot-Legung bis zum Ende nach.| a parlé brièvement aujourd'hui. S'il y a une question derrière, le grand tirage la suit jusqu'au bout.
+اگر این جواب پرسش بزرگ‌تری را بیدار کرد، فال کامل تاروت همان را تا آخر باز می‌کند.|If this answer has woken a bigger question, the full tarot reading follows it to the end.|Wenn diese Antwort eine grössere Frage geweckt hat, geht ihr die grosse Tarot-Legung bis zum Ende nach.|Si cette réponse a réveillé une question plus grande, le grand tirage la suit jusqu'au bout.
+قیمت قبلی‌ات تا |You keep your earlier price until |Dein bisheriger Preis gilt für dich bis |Tu gardes ton ancien prix jusqu'au 
+ برای تو می‌ماند.|.|.|.
+از |From |Ab |À partir de 
+ این فال | this reading costs | kostet diese Legung | ce tirage coûte 
+ می‌شود.|.|.|.
+این قیمتِ آغازِ مُرواست.|This is Morva's opening price.|Das ist Morvas Startpreis.|C'est le prix de lancement de Morva.
+رایگان|free|gratis|gratuit
+هدیه|gift|Geschenk|cadeau
+باز|open|offen|ouvert

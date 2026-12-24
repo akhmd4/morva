@@ -225,7 +225,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=7"><script src="lux4.js?v=1"></script><script src="live4.js?v=3"></script>
+<link rel="stylesheet" href="lux4.css?v=8"><script src="lux4.js?v=1"></script><script src="live4.js?v=4"></script>
 </head>
 <body>
 <script>
@@ -261,12 +261,12 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
       <h1>مُروا</h1>
       <p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از فال بدانی.</p>
       <div class="doors">
-        <button id="door-h" type="button" class="door"><span class="gem"><img src="art/gem-hafez.webp" alt=""></span><b>حافظ مُروا</b><span>شعر، پند و پاسخ نیتت</span></button>
-        <button id="door-t" type="button" class="door"><span class="gem"><img src="art/gem-tarot.webp" alt=""></span><b>تاروت مُروا</b><span>کارت‌ها دربارهٔ پرسشت می‌گویند</span></button>
+        <button id="door-h" type="button" class="door"><span class="gem"><img src="art/gem-hafez.webp?v=2" alt=""></span><b>حافظ مُروا</b><span>شعر، پند و پاسخ نیتت</span></button>
+        <button id="door-t" type="button" class="door"><span class="gem"><img src="art/gem-tarot.webp?v=2" alt=""></span><b>تاروت مُروا</b><span>کارت‌ها دربارهٔ پرسشت می‌گویند</span></button>
       </div>
     </div>
-    <div class="hero edt"><div class="gem big"><img id="gem-t" src="art/gem-tarot.webp" alt=""></div><h1>تاروت مُروا</h1><p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از تاروت بدانی.</p></div>
-    <div class="hero edh"><div class="gem big"><img id="gem-h" src="art/gem-hafez.webp" alt=""></div><h1>حافظ مُروا</h1><blockquote class="vs ">به ناامیدی از این در مرو، بزن فالی<br>بُوَد که قرعهٔ دولت به نام ما افتد<cite>غزل ۹۸</cite></blockquote></div>
+    <div class="hero edt"><div class="gem big"><img id="gem-t" src="art/gem-tarot.webp?v=2" alt=""></div><h1>تاروت مُروا</h1><p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از تاروت بدانی.</p></div>
+    <div class="hero edh"><div class="gem big"><img id="gem-h" src="art/gem-hafez.webp?v=2" alt=""></div><h1>حافظ مُروا</h1><blockquote class="vs ">به ناامیدی از این در مرو، بزن فالی<br>بُوَد که قرعهٔ دولت به نام ما افتد<cite>غزل ۹۸</cite></blockquote></div>
     <div id="shopbar"></div>
     <div class="tiles home">
       <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>فال کامل تاروت</b><span>برای پرسشی که برایت مهم است. قدم‌به‌قدم همراهت می‌شویم.</span></span></button>
@@ -585,9 +585,8 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   MorvaPrelude.init({ stone: 'emerald', pulse: function (I, k) { HX.fire(I, performance.now(), k); } });
   [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); var h = $('s-home'); h.style.pointerEvents = 'none'; setTimeout(function () { h.style.pointerEvents = ''; }, 350); }; });   // لمسِ دومِ همان انگشت روی دکمه‌های تازه نیفتد
   MorvaLive.ground();
-  MorvaLive.attach(document.querySelector('#door-h img'), 'gem-hafez', 'emerald', { turn: 9 }); MorvaLive.attach(document.querySelector('#door-t img'), 'gem-tarot', 'lapis', { turn: 9 });
-  MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis', { turn: 10 }); MorvaLive.attach($('gem-h'), 'gem-hafez', 'emerald', { turn: 10 });
-  MorvaLive.attach($('live-h'), 'hafez-x', 'emerald', { turn: 7 }); MorvaLive.attach($('live-t'), 'back-x', 'lapis', { turn: 7 });
+  MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis'); MorvaLive.attach($('gem-h'), 'gem-hafez', 'emerald');
+  MorvaLive.attach($('live-h'), 'hafez-x', 'emerald'); MorvaLive.attach($('live-t'), 'back-x', 'lapis');
 
   function rid(n) {
     var a = new Uint8Array(n), s = '', al = 'abcdefghijkmnopqrstuvwxyz23456789';

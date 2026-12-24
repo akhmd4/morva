@@ -11,5 +11,5 @@
     o.body = JSON.stringify(b);
     return real(u, o).then(function (r) { return r.json().then(function (j) { return new Response(JSON.stringify(deep(j)), { status: r.status, headers: { 'Content-Type': 'application/json' } }); }); });
   };
-  window.MorvaLangs = { set: function (l) { try { localStorage.setItem('morva_lang', l); } catch (e) {} location.replace('index.' + l + '.html'); }, now: L };
+  window.MorvaLangs = { set: function (l) { try { localStorage.setItem('morva_lang', l); } catch (e) {} location.replace('index.' + l + '.html' + location.hash); }, now: L };
 })();

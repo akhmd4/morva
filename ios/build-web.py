@@ -2,8 +2,8 @@
 """صفحه‌های مُروا را برای بستهٔ آیفون آماده می‌کند. هر جایگزینی باید دقیقاً به تعداد گفته‌شده پیدا شود، وگرنه ساخت می‌ایستد."""
 import pathlib, re, shutil, sys
 # یک هسته، دو اپ: build-web.py tarot | hafez ؛ بی‌نام = درگاه هر دو (فقط برای آزمون)
-ed = sys.argv[1] if len(sys.argv) > 1 else ''; assert ed in ('', 'tarot', 'hafez')
-here = pathlib.Path(__file__).resolve().parent; src = here.parent; out = here / 'build' / ('web' + (ed and '-' + ed))
+ed = sys.argv[1] if len(sys.argv) > 1 else ''; tg = sys.argv[2:] == ['tg']; assert ed in ('', 'tarot', 'hafez')
+here = pathlib.Path(__file__).resolve().parent; src = here.parent; out = here / 'build' / ('web' + (ed and '-' + ed) + ('-tg' if tg else ''))
 shutil.rmtree(out, ignore_errors=True); (out / 'fonts').mkdir(parents=True)
 def rep(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}× statt {n}×: {a[:80]}'
@@ -21,29 +21,39 @@ for f in ['lux4.css', 'lux4.js']: shutil.copy(src / f, out / f)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)
 shutil.copy(here / 'web-src' / 'Vazirmatn-OFL.txt', out / 'fonts' / 'OFL.txt')
-HEAD = '<link rel="stylesheet" href="ios.css"><script src="ios.js"></script>'
+HEAD = '<link rel="stylesheet" href="ios.css"><script src="ios.js"></script>'; TGJS = '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
+if tg:                                                       # بی‌پلِ آیفون؛ فقط تاریخ به زبان کاربر
+    d = next(x for x in (here / 'web-src' / 'ios.js').read_text('utf8').split('\n') if x.startswith('  function date('))
+    (out / 'ios.js').write_text("(function () {\n  window.MorvaDate = { date: date };\n" + d + "\n})();\n", 'utf8')
+    (out / 'ios.css').write_text('\n'.join(x for x in (out / 'ios.css').read_text('utf8').split('\n') if 'ios-sheet' not in x), 'utf8')
+DATE = 'MorvaDate' if tg else 'MorvaIOS'
 fonts = re.compile(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?')
 i = (src / 'index.html').read_text('utf8')
 i = fonts.sub('', i)
 if ed: i = rep(i, 'var MORVA_ED = window.MORVA_ED ||', f"var MORVA_ED = '{ed}' ||"); i = re.sub(r'<title>.*?</title>', '<title>' + {'tarot': 'تاروت مُروا', 'hafez': 'حافظ مُروا'}[ed] + '</title>', i)
-i = rep(i, '<script src="https://telegram.org/js/telegram-web-app.js"></script>', HEAD)
+i = rep(i, TGJS, HEAD + (TGJS if tg else ''))
 i = rep(i, "var API = 'https://script.google.com", "var API = window.MORVA_API = 'https://script.google.com")
-i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
-i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
-i = rep(i, 'فرستادن در چت', 'هم‌رسانی', 3)
-i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
-i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
+if tg:
+    i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead">این صفحه فقط از داخل ربات کار می‌کند.</p>', i, flags=re.S); assert n == 1
+    i = rep(i, 'canShare() && state', 'false && state'); i = rep(i, 'if (canShare()) {', 'if (false) {')
+else:
+    i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
+    i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
+    i = rep(i, 'فرستادن در چت', 'هم‌رسانی', 3)
+    i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
+    i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
 # آیفون ترتیب تاریخ فارسی را به هم می‌ریزد
-i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));", "return MorvaIOS.date(day, true);")
-i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) +", "return MorvaIOS.date(m[1], false) +")
+i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));", "return " + DATE + ".date(day, true);")
+i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) +", "return " + DATE + ".date(m[1], false) +")
 r = (src / 'ritual.html').read_text('utf8')
 r = fonts.sub('', r); r = rep(r, '<style>', HEAD + '\n<style>'); r = rep(r, 'مُروا · فال کامل تاروت</title>', 'مُروا</title>')
 r = rep(r, "var s, API = 'https://script.google.com", "var s, API = window.MORVA_API = 'https://script.google.com")
-r = rep(r, "new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())", "MorvaIOS.date(new Date().toISOString().slice(0, 10), true)")
-r, n = re.subn(r"\(function \(\) \{ var x = document\.createElement\('script'\); x\.src = 'https://telegram\.org/js/telegram-web-app\.js';.*?\}\)\(\);", '', r, flags=re.S); assert n == 1
+r = rep(r, "new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())", DATE + ".date(new Date().toISOString().slice(0, 10), true)")
+if not tg: r, n = re.subn(r"\(function \(\) \{ var x = document\.createElement\('script'\); x\.src = 'https://telegram\.org/js/telegram-web-app\.js';.*?\}\)\(\);", '', r, flags=re.S); assert n == 1
 (out / 'index.html').write_text(i, 'utf8'); (out / 'ritual.html').write_text(r, 'utf8')
-with open(out / 'feel.js', 'a', encoding='utf8') as f:
-    f.write("\n;(function () { var P = MorvaFeel.Haptic.prototype, f = P.fire; P.fire = function (I, n, k) { this.I = I; return f.call(this, I, n, k); }; P.impact = function (k) { MorvaIOS.hap(this.I, k); }; })();\n")
-bad = [(p.name, m) for p in out.glob('*') if p.suffix in ('.html', '.js') for m in re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', p.read_text('utf8'))]
+if not tg:
+  with open(out / 'feel.js', 'a', encoding='utf8') as f:
+      f.write("\n;(function () { var P = MorvaFeel.Haptic.prototype, f = P.fire; P.fire = function (I, n, k) { this.I = I; return f.call(this, I, n, k); }; P.impact = function (k) { MorvaIOS.hap(this.I, k); }; })();\n")
+bad = [] if tg else [(p.name, m) for p in out.glob('*') if p.suffix in ('.html', '.js') for m in re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', p.read_text('utf8'))]
 assert not bad, bad
 print('web:', sum(1 for _ in out.rglob('*')), 'files;', sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) // 1024, 'KB')
