@@ -225,7 +225,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=2"><script src="lux4.js?v=1"></script>
+<link rel="stylesheet" href="lux4.css?v=3"><script src="lux4.js?v=1"></script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
@@ -265,6 +265,11 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>کارت امروز</b><span>امروزت چه رنگی دارد؟ هر روز یک کارت</span></span></button>
       <button id="b-history" class="tile ln" type="button"><span class="ic" data-i="book"></span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
     </div>
+    <aside class="mean" aria-label="معنی مُروا">
+      <p>مُروا واژه‌ای کهن و پهلوی است؛<br>یعنی فال نیک، دعای خیر، شگون خوب.</p>
+      <blockquote>چو بر مُروای نیک انداختی فال<br>همه نیک آمدی مُروای آن سال<cite>نظامی</cite></blockquote>
+      <button id="b-mean" type="button" class="linkbtn">داستان این نام</button>
+    </aside>
     <div class="foot">
       <p class="small" id="disc1"></p>
       <button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="b-about" type="button" class="linkbtn">توضیحات</button>
@@ -384,6 +389,9 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
   <!-- توضیحات -->
   <section id="s-about" class="screen about hidden">
     <h2>توضیحات</h2>
+    <h3 id="about-name">مُروا یعنی چه؟</h3>
+    <p>مُروا واژه‌ای اصیل فارسی، از زبان پهلوی، است؛ به معنی فال نیک، دعای خیر، شگون خوب و نیک‌اندیشی. شاعران کهن، مانند رودکی و نظامی، وقتی برای کسی آرزوی اتفاقی خوب می‌کردند این واژه را می‌آوردند. روبه‌رویش «مُرغوا» است؛ فال بد و نفرین.</p>
+    <p>«مُروای نیک» نام یکی از سی لحن باربد، موسیقی‌دان دورهٔ ساسانی، هم بوده است.</p>
     <h3>تاروت چیست؟</h3>
     <p>۷۸ کارت تصویری است و هر کارت حرفی دارد. تو پرسشی در دل داری و کارت می‌کشی؛ مُروا می‌گوید آن کارت، در آن جایگاه، دربارهٔ پرسش تو چه نشان می‌دهد. لازم نیست هیچ کارتی را بشناسی.</p>
     <h3>کدام فال برای من است؟</h3>
@@ -570,6 +578,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   /* ── راه‌اندازی ── */
   try { if (localStorage.getItem('morva-reduce') === '1') document.body.classList.add('reduce'); } catch (x) {}
   $('b-about').onclick = function () { hap('light'); show('s-about', true); };
+  $('b-mean').onclick = function () { hap('light'); show('s-about', true); };
   $('b-motion').onclick = function () { var on = document.body.classList.toggle('reduce'); try { localStorage.setItem('morva-reduce', on ? '1' : '0'); } catch (x) {} toast(on ? 'حرکت‌ها کم شد.' : 'حرکت‌ها روشن شد.'); };
   if (!AUTH) { show('s-noauth'); $('b-hist-top').classList.add('hidden'); return; }
   call({ action: 'boot' }, function (r) {
