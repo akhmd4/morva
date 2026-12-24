@@ -49,6 +49,8 @@ if key == 'x': sys.exit('Längen ok')
 app = call('GET', '/v1/apps/' + APP)
 if not app or app['data']['attributes']['bundleId'] != BID: sys.exit('falsche App')
 put('apps', APP, {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'})
+N = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec?api=1'                              # Apple meldet Rückerstattungen an den Server
+if put('apps', APP, {'subscriptionStatusUrl': N, 'subscriptionStatusUrlVersion': 'V2', 'subscriptionStatusUrlForSandbox': N, 'subscriptionStatusUrlVersionForSandbox': 'V2'}): print('Rückerstattungs-Meldung gesetzt')
 info = [i for i in every(f'/v1/apps/{APP}/appInfos') if i['attributes'].get('state', i['attributes'].get('appStoreState')) != 'READY_FOR_DISTRIBUTION'][0]['id']
 put('appInfos', info, {}, primaryCategory=rel('appCategories', 'ENTERTAINMENT'), secondaryCategory=rel('appCategories', 'LIFESTYLE'))
 have = {x['attributes']['locale']: x['id'] for x in every(f'/v1/appInfos/{info}/appInfoLocalizations')}
