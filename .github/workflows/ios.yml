@@ -34,7 +34,7 @@ jobs:
         run: |
           set -o pipefail
           if [ -z "$P8" ] || [ -z "$KID" ]; then echo "SCHLÜSSEL FEHLT: kein Upload" | tee out/upload.txt; exit 0; fi
-          umask 077; K="$RUNNER_TEMP/k.p8"; trap 'rm -f "$K"' EXIT; printf '%s\n' "$P8" > "$K"
+          umask 077; K="$RUNNER_TEMP/k.p8"; trap 'rm -f "$K"' EXIT; python3 ios/key.py "$K" | tee out/upload.txt
           A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS")
           cd ios
           python3 -c "import plistlib,os;plistlib.dump({'method':'app-store-connect','destination':'upload','signingStyle':'automatic','teamID':os.environ['TEAM'],'uploadSymbols':True,'manageAppVersionAndBuildNumber':False},open('build/e.plist','wb'))"
