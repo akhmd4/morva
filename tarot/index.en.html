@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1533">
+<meta name="referrer" content="no-referrer">
+<title>Tarot Morva</title>
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="ios.css"><script src="lang.en.js"></script><script src="ios.en.js"></script><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.en.js"></script><script src="shop4.en.js"></script><script src="sheet4.en.js"></script><script src="hafez4.en.js"></script><script src="lines4.en.js"></script><script src="orb4.en.js"></script><script src="breath4.en.js"></script><script src="prelude4.en.js"></script>
+<style>
+:root{
+  --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
+  --gold:#d4af37;--gold2:#f5d98b;--gold3:#fff3cf;--txt:#f3ecdc;--mut:#9aa6c7;--bad:#ff9b9b;--ok:#9fe3b5;
+  --r:20px;--ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif;background:var(--ink);overscroll-behavior:none}
+body{min-height:100vh;background:
+  radial-gradient(90% 55% at 50% -5%,rgba(64,96,200,.55),transparent 70%),
+  radial-gradient(60% 40% at 100% 100%,rgba(212,175,55,.10),transparent 70%),
+  linear-gradient(180deg,#0d1a45 0%,var(--navy) 45%,var(--ink) 100%);background-attachment:fixed}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff7 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 62% 34%,#f5d98bcc 50%,transparent 51%),radial-gradient(1px 1px at 30% 64%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 88% 72%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 18% 86%,#f5d98baa 50%,transparent 51%),
+  radial-gradient(1px 1px at 48% 92%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 92% 44%,#fff6 50%,transparent 51%);
+  animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+main{position:relative;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+.hidden{display:none!important}
+
+
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.top img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 4px 18px rgba(212,175,55,.25)}
+.brand{flex:1}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:.3px;background:linear-gradient(180deg,var(--gold3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:var(--mut);font-size:12px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);font-size:18px}
+
+
+.screen{animation:enter .45s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 14px;line-height:1.9;font-size:14.5px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.small{font-size:12.5px;color:var(--mut);line-height:1.8}
+
+
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;
+  font-weight:800;font-size:16.5px;letter-spacing:.2px;color:#2a1d02;text-shadow:0 1px 0 rgba(255,246,214,.7);
+  background:linear-gradient(180deg,#fff4d0 0%,#f3d483 28%,#d9b04a 62%,#b98a24 100%);
+  box-shadow:0 10px 26px rgba(212,175,55,.30),0 2px 0 #8a6414,inset 0 1px 0 #fffbe9,inset 0 -2px 6px rgba(120,80,10,.35);
+  transition:transform .12s var(--ease),box-shadow .2s,filter .2s}
+.btn::before{content:"";position:absolute;inset:3px;border-radius:15px;border:1px solid rgba(255,250,230,.55);pointer-events:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 4px 12px rgba(212,175,55,.25),0 0 0 #8a6414,inset 0 2px 6px rgba(120,80,10,.4)}
+.btn:disabled{filter:grayscale(.5) brightness(.75)}.btn:disabled::after{display:none}
+.btn .bi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(138,100,20,.35);font-size:15px;text-shadow:none}
+.btn.ghost{color:var(--gold2);text-shadow:none;background:linear-gradient(var(--navy),var(--navy)) padding-box,linear-gradient(135deg,rgba(245,217,139,.85),rgba(212,175,55,.15) 45%,rgba(245,217,139,.7)) border-box;
+  border:1.5px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 22px rgba(212,175,55,.08)}
+.btn.ghost::before{border-color:rgba(245,217,139,.12)}.btn.ghost::after{display:none}
+.btn.ghost .bi{background:rgba(245,217,139,.12);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.oracle{min-height:62px;font-size:18px;background:linear-gradient(180deg,#fff6da 0%,#f5d98b 30%,#e3bd5c 60%,#c4932c 100%)}
+.btn.oracle .bi{width:36px;height:36px;font-size:18px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 0 0 1px rgba(138,100,20,.35),0 0 18px rgba(255,240,190,.9)}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.spin-dot{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+
+.hero{text-align:center;padding:8px 0 18px}
+.emblem{width:132px;height:132px;margin:6px auto 12px;border-radius:50%;position:relative}
+.emblem img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 10px 50px rgba(212,175,55,.35)}
+.emblem::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(245,217,139,.35);animation:rot 40s linear infinite}
+.hero h1{margin:0;font-size:34px;font-weight:800;background:linear-gradient(180deg,var(--gold3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:6px 0 0;line-height:1.9}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);transition:transform .15s,border-color .2s,box-shadow .2s}
+.tile:active{transform:scale(.985)}
+.tile .ic{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 30% 25%,rgba(245,217,139,.35),rgba(28,50,121,.6));border:1px solid var(--line)}
+.tile .tx b{display:block;font-size:17px}
+.tile .tx span{color:var(--mut);font-size:13px;line-height:1.7}
+.tile.main{background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(28,50,121,.55));border-color:rgba(245,217,139,.55);box-shadow:0 10px 30px rgba(212,175,55,.16)}
+.tile.sel{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 8px 26px rgba(212,175,55,.22)}
+.tile .ck{margin-inline-start:auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent}
+.tile.sel .ck{background:var(--gold2);color:#1a1405;border-color:var(--gold2)}
+.foot{text-align:center;margin-top:22px}
+.linkbtn{color:var(--mut);font-size:12.5px;text-decoration:underline;padding:6px}
+
+
+.steps{display:flex;gap:6px;margin:2px 0 16px}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.steps i.on{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.steplbl{font-size:12px;color:var(--gold2);margin-bottom:2px;letter-spacing:.3px}
+
+
+.seg{display:flex;padding:4px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);margin-top:8px}
+.seg button{flex:1;padding:10px 6px;border-radius:11px;font-size:14.5px;color:var(--mut);transition:all .2s}
+#spread-list{display:grid;grid-template-columns:repeat(3,1fr)}
+.seg button.sel{background:linear-gradient(180deg,var(--gold3),var(--gold2));color:#1a1405;font-weight:800}
+.opt-h{margin:16px 0 2px;font-weight:600}
+.switch{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.switch .tx{flex:1;font-size:14px}.switch .tx span{display:block;color:var(--mut);font-size:12px}
+.tg{width:50px;height:30px;border-radius:30px;background:rgba(255,255,255,.18);position:relative;transition:background .2s;flex:0 0 50px}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.tg[aria-checked="true"]{background:var(--gold)}.tg[aria-checked="true"]::after{transform:translateX(-20px)}
+
+
+.coins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 10px}
+.coin{aspect-ratio:1;border-radius:50%;font-size:30px;font-weight:800;color:var(--gold2);
+  background:radial-gradient(circle at 35% 30%,rgba(245,217,139,.25),rgba(28,50,121,.65) 60%);border:1px solid var(--line);box-shadow:inset 0 0 18px rgba(212,175,55,.15);transition:transform .15s,box-shadow .2s}
+.coin:active,.coin.sel{transform:scale(.94);box-shadow:0 0 0 2px var(--gold2),0 0 28px rgba(245,217,139,.45);color:var(--gold3)}
+
+
+details.intent{margin-top:14px;border-radius:14px;border:1px dashed var(--line);padding:10px 12px;background:rgba(0,0,0,.15)}
+details.intent summary{cursor:pointer;color:var(--gold2);font-size:14px;list-style:none}
+details.intent summary::-webkit-details-marker{display:none}
+textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,38,.6);color:var(--txt);font:inherit;padding:10px;resize:vertical}
+
+
+.stage{position:relative;height:330px;margin:4px 0 6px}
+.wheel{position:absolute;left:50%;top:50%;width:290px;height:290px;margin:-145px 0 0 -145px;--dur:10s}
+.wheel.spin{animation:rot var(--dur) linear infinite}
+.cb{position:absolute;left:50%;top:50%;width:44px;height:70px;margin:-35px 0 0 -22px;border-radius:7px;
+  background:#0f1f5c url(art/back-s.webp) center/cover;border:1px solid var(--gold);box-shadow:0 0 10px rgba(212,175,55,.35);transition:transform .6s var(--ease)}
+
+.wheel.shuffle .cb{transform:rotate(var(--a)) translateY(-40px) rotate(180deg)!important}
+.wheel.cut .cb:nth-child(-n+6){transform:rotate(var(--a)) translateY(-150px)!important}
+.halo{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle,rgba(245,217,139,.22),transparent 70%)}
+.orb{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;font-weight:800;font-size:16px;line-height:1.5;color:#1a1405;
+  background:radial-gradient(circle at 35% 30%,var(--gold3),var(--gold2) 45%,var(--gold));box-shadow:0 0 0 6px rgba(245,217,139,.12),0 0 50px rgba(245,217,139,.45);z-index:2}
+.orb::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(245,217,139,.55);animation:rot 24s linear infinite;pointer-events:none}
+.orb::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(120,80,10,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.6);pointer-events:none}
+.orb:not(:disabled){animation:breathe 2.6s ease-in-out infinite}
+.orb:active{transform:scale(.96)}
+@keyframes breathe{50%{box-shadow:0 0 0 12px rgba(245,217,139,.06),0 0 70px rgba(245,217,139,.6)}}
+.orb:disabled{filter:brightness(.65)}
+.orb small{display:block;font-weight:600;font-size:12px;opacity:.8}
+#ctrl-start,#ctrl-resume,#ctrl-draw{position:absolute;inset:0;pointer-events:none;z-index:2}#ctrl-start .orb,#ctrl-resume .orb,#ctrl-draw .orb{pointer-events:auto}
+.moves{display:flex;gap:10px;margin-top:4px}
+.mv{flex:1;padding:12px 8px 10px;border-radius:18px;text-align:center;
+  background:linear-gradient(rgba(16,30,78,.92),rgba(10,20,54,.92)) padding-box,linear-gradient(160deg,rgba(245,217,139,.9),rgba(212,175,55,.12) 50%,rgba(245,217,139,.6)) border-box;border:1.5px solid transparent;
+  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s}
+.mv i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;font-style:normal;font-size:20px;
+  background:radial-gradient(circle at 35% 30%,rgba(245,217,139,.45),rgba(28,50,121,.8));box-shadow:inset 0 0 0 1px var(--line),0 0 14px rgba(212,175,55,.2)}
+.mv b{display:block;font-size:15.5px;color:var(--gold3)}.mv span{display:block;color:var(--mut);font-size:11.5px;margin-top:2px;line-height:1.6}
+.mv:disabled{opacity:.45}
+.mv:active{transform:scale(.97)}
+.status{text-align:center;color:var(--mut);min-height:1.8em;margin:4px 0 2px;font-size:14px;line-height:1.8}
+.err{text-align:center;color:var(--bad);min-height:1.2em;font-size:13.5px}
+.counter{text-align:center;font-size:13px;color:var(--gold2);margin-top:-2px}
+.help{margin-top:10px}.help summary{color:var(--mut);font-size:12.5px;text-align:center;cursor:pointer;list-style:none}
+.help p{font-size:12.5px;color:var(--mut);line-height:1.9;margin:8px 0 0}
+
+
+.drawn{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.tc{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:var(--r);background:linear-gradient(160deg,rgba(28,50,121,.55),rgba(6,13,38,.6));border:1px solid var(--line);animation:enter .5s var(--ease) both}
+.tc.big{flex-direction:column;align-items:center;text-align:center}
+.flip{flex:0 0 112px;width:112px;aspect-ratio:.558;perspective:900px}
+.tc.big .flip{width:190px;flex-basis:auto}
+.flip .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--gold)}
+.face.back{background:#0f1f5c url(art/back.webp) center/cover;display:grid;place-items:center;color:var(--gold2);font-size:28px}
+.face.front{transform:rotateY(180deg);background:#f3ead2}
+.face.front img{width:100%;height:100%;object-fit:cover;display:block}
+.face.front.rev img{transform:rotate(180deg)}
+.face.front .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;color:#3a2a08;font-weight:800;font-size:14px;background:radial-gradient(circle,#fff6dc,#e9d6a4)}
+.meta{flex:1;min-width:0}
+.chip{display:inline-block;font-size:11.5px;color:var(--gold2);border:1px solid var(--line);border-radius:20px;padding:1px 10px;margin-bottom:4px}
+.meta h3{margin:2px 0;font-size:19px;font-weight:800}
+.meta .en{color:var(--mut);font-size:12px;direction:ltr;text-align:left}
+.tc.big .meta .en{text-align:center}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tc.big .kws{justify-content:center}
+.kws span{font-size:12.5px;padding:3px 10px;border-radius:20px;background:rgba(245,217,139,.1);border:1px solid rgba(245,217,139,.22)}
+.revb{display:inline-block;font-size:11px;color:#1a1405;background:var(--gold2);border-radius:8px;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
+
+.end{text-align:center;font-size:10.5px;color:var(--mut);opacity:.7;margin-top:14px}
+.about h3{margin:18px 0 4px;color:var(--gold2);font-size:17px}.about p{margin:0 0 8px;line-height:2;font-size:14.5px;color:#d8def0}
+.tile .ic img{height:34px;border-radius:4px;display:block}
+.tc.hz{display:block;padding:18px 16px;border-radius:var(--r);background:linear-gradient(180deg,rgba(245,217,139,.10),rgba(6,13,38,.55));border:1px solid rgba(245,217,139,.45);text-align:center;animation:enter .6s var(--ease) both}
+.hz .chip{margin:0 auto 4px}
+.hz h3{margin:2px 0 0;font-size:24px;color:var(--gold2)}
+.hz .credit{font-size:12px;color:var(--mut);margin-top:2px}
+.player{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:10px 12px;border-radius:40px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.pp{flex:0 0 44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--gold3),var(--gold));color:#1a1405;font-size:16px;display:grid;place-items:center}
+.bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.15);position:relative;cursor:pointer}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+[dir=rtl] .bar i{inset:0 0 0 auto}
+.tm{font-size:12px;color:var(--mut);min-width:78px;direction:ltr;text-align:center}
+.voice{font-size:12.5px;color:var(--gold2);min-height:1.5em}
+.poem{white-space:pre-line;line-height:2.25;font-size:17.5px;margin:12px 0 2px}
+.poem-audio{display:none}
+
+
+.done{margin-top:14px}
+.reading{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.rd{padding:14px;border-radius:16px;background:rgba(6,13,38,.55);border:1px solid var(--line);line-height:2;font-size:15px;animation:enter .5s var(--ease) both}
+.rd h4{margin:0 0 4px;font-size:14px;color:var(--gold2)}
+.rd.sum{background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(6,13,38,.55))}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gold2);padding:3px 10px;border-radius:20px;border:1px solid var(--line);align-self:flex-start}
+.skel{height:72px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.10),rgba(255,255,255,.04));background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.actions{display:grid;gap:10px;margin-top:14px}
+
+
+.hist{display:flex;flex-direction:column;gap:10px}
+.hi{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:left;width:100%}
+.hi .th{display:flex}.hi .th img{width:34px;height:56px;object-fit:cover;border-radius:5px;border:1px solid var(--gold);margin-inline-start:-10px;background:#f3ead2}
+.hi .th .hzic img{all:unset;height:44px;border-radius:4px}.hi .th .hzic{width:40px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(245,217,139,.15);font-size:20px}
+.hi .tx{flex:1;min-width:0}.hi .tx b{display:block;font-size:15px}.hi .tx span{color:var(--mut);font-size:12.5px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;line-height:2}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;transition:all .3s var(--ease);
+  background:#1a2453;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:14px;font-size:14px;max-width:90%;z-index:9;box-shadow:0 10px 30px #0008}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="lux4.css?v=8"><script src="lux4.en.js"></script><script src="live4.en.js"></script>
+</head>
+<body>
+<script>
+
+var MORVA_ED = 'tarot' || (/[?&]ed=(tarot|hafez)/.exec(location.search) || [])[1] || '';
+document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = '1';
+</script>
+<div class="stars" aria-hidden="true"></div>
+<main id="app">
+  <header class="top">
+    <button id="b-back" class="icon-btn hidden" type="button" aria-label="Back" data-i="back"></button>
+    <img class="lg-t" src="art/logo-tarot.webp" alt="">
+    <div class="brand"><b class="b0">Morva</b><b class="bt4">Tarot Morva</b><b class="bh4"></b><small id="top-sub">good omen</small></div>
+    <button id="b-hist-top" class="icon-btn" type="button" aria-label="Past readings" data-i="book"></button>
+  </header>
+
+  
+  <section id="s-noauth" class="screen hidden">
+    <div class="panel">
+      <h2>Open Morva from Telegram</h2>
+      <p class="lead">This page only works inside the Telegram bot.</p>
+    </div>
+  </section>
+
+  
+  <section id="s-load" class="screen">
+    <div class="hero"><div class="emblem"><img class="lg-t" src="art/logo-tarot.webp" alt=""></div><div class="skel" style="height:22px;width:60%;margin:10px auto"></div></div>
+  </section>
+
+  
+  <section id="s-home" class="screen hidden">
+    <div class="hero ed0">
+      <h1>Morva</h1>
+      <p>Ask whatever is on your heart.<br>You don’t need to know anything about readings.</p>
+      <div class="doors">
+        <button id="door-h" type="button" class="door"><span class="gem"><img alt=""></span><b></b><span></span></button>
+        <button id="door-t" type="button" class="door"><span class="gem"><img src="art/gem-tarot.webp?v=2" alt=""></span><b>Tarot Morva</b><span>The cards speak about your question</span></button>
+      </div>
+    </div>
+    <div class="hero edt"><div class="gem big"><img id="gem-t" src="art/gem-tarot.webp?v=2" alt=""></div><h1>Tarot Morva</h1><p>Ask whatever is on your heart.<br>You don’t need to know anything about tarot.</p></div>
+    <div class="hero edh" hidden><div class="gem big"><img id="gem-h" alt=""></div><h1></h1><blockquote class="vs "><br><cite></cite></blockquote></div>
+    <div id="shopbar"></div>
+    <div class="tiles home">
+      <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>The full reading</b><span>For a question that matters to you. We walk with you, step by step.</span></span></button>
+      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img id="live-h" alt=""></span><span class="tx"><b></b><span></span></span></button>
+      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img id="live-t" src="art/back.webp" alt=""></span><span class="tx"><b>The short reading</b><span>One answer, right now</span></span></button>
+      <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>Card of the day</b><span>What colour is your day? One card, every day</span></span></button>
+      <button id="b-history" class="tile ln" type="button"><span class="ic" data-i="book"></span><span class="tx"><b>Past readings</b><span>Your last ten readings, with their stories</span></span></button>
+    </div>
+    <aside class="mean" aria-label="What Morva means">
+      <p>Morva is an ancient Persian word;<br>it means a good omen, a blessing, a wish for luck.</p>
+      <blockquote class="nh">When the omen you cast fell on the good Morva,<br>the whole of that year turned out well.<cite>Nizami, 12th century</cite></blockquote>
+      <button id="b-mean" type="button" class="linkbtn">The story of this name</button>
+    </aside>
+    <div class="langs" role="group" aria-label="Language"><button type="button" lang="en" aria-current="true" onclick="MorvaLangs.set('en')">English</button><button type="button" lang="de" onclick="MorvaLangs.set('de')">Deutsch</button><button type="button" lang="fr" onclick="MorvaLangs.set('fr')">Français</button></div>
+    <div class="foot">
+      <p class="small" id="disc1"></p>
+      <button id="b-motion" type="button" class="linkbtn">Reduce motion</button><button id="b-about" type="button" class="linkbtn">About</button>
+      <button id="b-hx" type="button" class="linkbtn hidden">Vibration test</button>
+      <p class="small hidden" id="hx-out"></p>
+    </div>
+  </section>
+
+  
+  <section id="s-deck" class="screen hidden">
+    <h2>What would you like to know?</h2>
+    <p class="lead">Choose one. Morva takes care of the cards and the layout.</p>
+    <div id="spread-list" class="asks" role="radiogroup" aria-label="What would you like to know?"></div>
+    <label class="opt-h" for="ask-q" style="display:block">What is your question? <small>Write it down if you like</small></label>
+    <textarea id="ask-q" maxlength="300" placeholder="For example: should I accept this new job?"></textarea>
+    <p class="small">What you write is not stored; it only goes to an AI service to write this answer.</p>
+    <div style="margin-top:16px"><button id="b-deck-next" class="btn" type="button">Bring the cards</button></div>
+    <details class="intent" id="deck-opts"><summary>I know tarot; let me set it up myself</summary>
+      <p class="small" id="spread-help"></p>
+      <div class="opt-h">Which cards?</div>
+      <div class="tiles" id="deck-list" role="radiogroup" aria-label="Deck"></div>
+      <div class="switch"><div class="tx">Include reversed cards<span>A reversed card shows the shadow side of the same meaning</span></div>
+        <button id="c-rev" class="tg" type="button" role="switch" aria-checked="false" aria-label="Reversed cards"></button></div>
+      <div style="margin-top:16px"><button id="b-tune" class="btn ghost" type="button">Let me choose the number and the pace too</button></div>
+    </details>
+  </section>
+
+  
+  <section id="s-num" class="screen hidden">
+        <h2>The number in your heart</h2>
+    <p class="lead">Pick the first number that feels right. It marks where the deck starts to turn.</p>
+    <div class="coins" id="num-grid"></div>
+    <div style="margin-top:16px"><button id="b-num-auto" class="btn ghost" type="button">I leave it to Morva</button></div>
+  </section>
+
+  
+  <section id="s-tempo" class="screen hidden">
+        <h2>Pace</h2>
+    <p class="lead">Which pace suits your heart today? It sets the hidden rhythm of the cards.</p>
+    <div class="tiles" id="tempo-list" role="radiogroup" aria-label="Pace">
+      <button type="button" class="tile" data-tempo="moon"><span class="ic" data-i="moon"></span><span class="tx"><b>Moon pace</b><span>Calm and slow</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile sel" data-tempo="homa"><span class="ic" data-i="feather"></span><span class="tx"><b>Homa pace</b><span>Balanced</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="sun"><span class="ic" data-i="sun"></span><span class="tx"><b>Sun pace</b><span>Fast and fiery</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="auto"><span class="ic" data-i="star"></span><span class="tx"><b>Morva’s choice</b><span>One of the three, by chance</span></span><span class="ck">✓</span></button>
+    </div>
+    <details class="intent"><summary>Do you have an intention? (optional)</summary>
+      <textarea id="intent" maxlength="300" placeholder="For example: about my new job…"></textarea>
+      <p class="small">Your intention is not stored; it only goes to an AI service to write this reading.</p>
+    </details>
+    <div style="margin-top:16px"><button id="b-tempo-next" class="btn" type="button">Prepare</button></div>
+  </section>
+
+  
+  <section id="s-play" class="screen hidden">
+    <div id="play-head"></div>
+    <div id="table">
+      <div class="counter" id="counter"></div>
+      <div class="stage" id="stage">
+        <div class="halo"></div>
+        <div id="ring" class="wheel" aria-hidden="true"></div>
+        <div id="ctrl-start"><button id="b-start" class="orb" type="button" data-op="start">Start<br>turning</button></div>
+        <div id="ctrl-resume" class="hidden"><button id="b-resume" class="orb" type="button" data-op="resume">Keep<br>turning<small>Next card</small></button></div>
+        <div id="ctrl-draw" class="hidden"><button id="b-draw" class="orb" type="button" data-op="draw">Draw<br>my card</button></div>
+      </div>
+      <p id="play-msg" class="status" aria-live="polite"></p>
+      <div id="ctrl-run" class="moves hidden" role="group" aria-label="Moves">
+        <button id="b-mix" class="mv" type="button" data-op="mix"><i data-i="mix"></i><b>Mix</b><span>The hidden order of the cards is mixed up</span></button>
+        <button id="b-cut" class="mv" type="button" data-op="cut"><i data-i="cut"></i><b>Cut</b><span>The deck is split where your moment falls</span></button>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+      <details class="help"><summary>What do these do?</summary>
+        <p>The cards turn, hidden and without pause. Each touch is recorded on the server at that very moment: “Mix” and “Cut” change the order, “Draw my card” takes the card that is in the drawing position right then. No one, not even Morva, knows the card before you touch.</p>
+      </details>
+    </div>
+    <div id="drawn" class="drawn" aria-live="polite"></div>
+    <div id="s-done" class="done hidden">
+      <div id="reading" class="reading" aria-live="polite"></div>
+      <p id="err2" class="err" role="alert"></p>
+      <div class="actions">
+        <button id="b-read" class="btn oracle" type="button">Interpret my reading</button>
+        <button id="b-share" class="btn ghost hidden" type="button">Share</button>
+        <div class="row"><button id="b-new" class="btn ghost" type="button">New reading</button><button id="b-home" class="btn plain" type="button">Home</button></div>
+      </div>
+      <p class="small" style="text-align:center;margin-top:12px" id="disc2"></p>
+    </div>
+  </section>
+
+  
+  <section id="s-hzp" class="screen hidden"></section>
+  <section id="s-hz" class="screen hidden">
+    <h2></h2>
+    <p class="lead"></p>
+    <textarea id="hz-in" maxlength="240" aria-label="Intention" placeholder="For example: should I accept this new job?"></textarea>
+    <div id="hzt" class="hzt" role="radiogroup" aria-label=""></div>
+    <p id="hz-q" class="q" aria-live="polite"></p>
+    <div id="hz-kheyr" class="hidden"><p class="vh"></p><blockquote class="vs "><br><cite></cite></blockquote></div>
+    <div id="hz-care" class="care hidden" role="alert"></div>
+    <button id="b-hz-go" class="btn" type="button"></button>
+    <p class="small" style="margin-top:12px"></p>
+  </section>
+  <section id="s-hzbook" class="screen hidden">
+    <div class="bkw"><button id="hz-bk" class="bk" type="button" aria-label=""></button></div>
+    <p id="hz-msg" class="hzmsg" aria-live="polite"></p>
+    <button id="b-hz-retry" class="btn ghost hidden" type="button">Try again</button>
+  </section>
+
+  
+  <section id="s-daily" class="screen hidden">
+    <h2>Card of the day</h2>
+    <p class="lead" id="daily-date"></p>
+    <div id="daily-card"></div>
+    <p class="status" id="daily-msg"></p>
+    <div id="daily-reading" class="reading"></div>
+    <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button">Read today’s card</button>
+      <button id="b-daily-home" class="btn plain" type="button">Home</button></div>
+    <div id="daily-after"></div>
+  </section>
+
+  
+  <section id="s-about" class="screen about hidden">
+    <h2>About</h2>
+    <h3 id="about-name">What does Morva mean?</h3>
+    <p>Morva is a true Persian word, handed down from Pahlavi, the language of the Sasanian empire. It means a good omen, a blessing, a kind wish. Old poets such as Rudaki and Nizami used it when they wished someone well. Its opposite is “morghva”: a bad omen, a curse.</p>
+    <p>“The Good Morva” was also the name of one of the thirty modes of Barbad, the great musician of the Sasanian court.</p>
+    <h3>The Morva emblem</h3>
+    <p>The bird is the Homa, the Persian bird of fortune. The star is the lucky star, and the book is the Divan of Hafez, which Persians have opened for guidance for centuries. The thirty pearls recall Barbad’s thirty modes; the one that is a coloured gem is the twenty-second: the Good Morva.</p>
+    <h3 class="ot">What is tarot?</h3>
+    <p class="ot">Tarot is a set of 78 picture cards, and each card has something to say. You hold a question in your heart and draw cards; Morva tells you what each card, in its place, shows about your question. You don’t need to know a single card.</p>
+    <h3 class="ob">Which reading is for me?</h3>
+    <p class="ob">An important question and some time: the full reading.<br>A brief answer: the short reading.</p>
+    <h3 class="ot">How Morva reads</h3>
+    <p class="ot">Your card is fixed the moment you touch it and never changes. In the full reading, each card’s place, whether it is upright or reversed, its neighbours, the numbers and your question are weighed together; no card is read apart from the rest.</p>
+    <h3>Your data</h3>
+    <p>Readings are written with the help of AI. Your cards, your question and, if you speak, your voice are sent for this purpose only to AI services of other companies, including in the United States. Morva does not store the text of your question or your voice. Cards and readings stay in your history for 30 days.</p>
+    <h3>Please note</h3>
+    <p>Morva is for entertainment and personal reflection, for people aged 18 and over. It does not guarantee the future and does not replace a doctor, therapist, lawyer or financial adviser. The decision is always yours.</p>
+  </section>
+
+  
+  <section id="s-history" class="screen hidden">
+    <h2>Past readings</h2>
+    <p class="lead">Your last ten readings. Tap one to see it again.</p>
+    <div id="hist" class="hist"></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+var API = window.MORVA_API = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec';
+</script>
+<script>
+
+
+function MorvaClock(maxUs) {
+  this.max = maxUs; this.confirmed = 0; this.segStart = null; this.running = false; this.last = 0;
+}
+MorvaClock.prototype.start = function (ts) {
+  if (!isFinite(ts)) return false;
+  this.confirmed = 0; this.segStart = ts; this.running = true; this.last = 0; return true;
+};
+
+MorvaClock.prototype.at = function (ts) {
+  if (!this.running || !isFinite(ts)) return null;
+  var d = ts - this.segStart;
+  if (!(d >= 0)) return null;
+  var us = this.confirmed + Math.round(1000 * d);
+  if (!Number.isSafeInteger(us) || us < this.last) return null;
+  if (us > this.max) return 'budget';
+  return us;
+};
+MorvaClock.prototype.accept = function (us) { this.last = us; };
+
+MorvaClock.prototype.pause = function (ts, holdUs) {
+  if (!this.running) return;
+  if (typeof holdUs === 'number') this.confirmed = holdUs;
+  else { var d = ts - this.segStart; if (isFinite(d) && d > 0) this.confirmed += Math.round(1000 * d); }
+  if (this.confirmed < this.last) this.confirmed = this.last;
+  this.running = false; this.segStart = null;
+};
+MorvaClock.prototype.resume = function (ts) {
+  if (this.running || !isFinite(ts)) return false;
+  this.segStart = ts; this.running = true; return true;
+};
+
+
+function TapGate(onCommit) {
+  this.onCommit = onCommit; this.cand = null; this.locked = false; this.keyArmed = null; this.lastDown = null;
+}
+TapGate.prototype.down = function (ctrl, e) {
+  this.lastDown = e.timeStamp;
+  if (this.locked || this.cand || !e.isPrimary || (e.button != null && e.button !== 0)) return false;
+  this.cand = { ctrl: ctrl, id: e.pointerId, ts: e.timeStamp }; return true;
+};
+TapGate.prototype.up = function (ctrl, e) {
+  var c = this.cand; if (!c) return false;
+  this.cand = null;
+  if (c.ctrl !== ctrl || c.id !== e.pointerId) return false;
+  return this.fire(ctrl, c.ts, 'pointer');
+};
+TapGate.prototype.cancel = function (e) { if (this.cand && (!e || e.pointerId === this.cand.id)) this.cand = null; };
+TapGate.prototype.key = function (ctrl, e) {
+  if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return false;
+  if (this.locked || this.cand) return true;          
+  this.keyArmed = ctrl;
+  this.fire(ctrl, e.timeStamp, 'key'); return true;
+};
+
+TapGate.prototype.click = function (ctrl, e) {
+  if (this.keyArmed === ctrl) { this.keyArmed = null; return false; }
+  if (this.locked || this.cand) return false;
+  if (e.detail > 0 && this.lastDown != null && e.timeStamp - this.lastDown < 1500) return false;   
+  
+  return this.fire(ctrl, e.timeStamp, 'a11y');
+};
+TapGate.prototype.fire = function (ctrl, ts, via) {
+  if (this.locked) return false;
+  this.locked = true;
+  this.onCommit(ctrl, ts, via);
+  return true;
+};
+TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; this.keyArmed = null; };
+
+</script>
+<script>
+(function () {
+  var MAX_US = 1800000000;
+  var $ = function (id) { return document.getElementById(id); };
+  var TG = (window.Telegram && Telegram.WebApp) || null;
+  var qs = (function () { var o = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) o[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); }); return o; })();
+  var AUTH = TG && TG.initData ? { init: TG.initData } : (qs.t ? { t: qs.t } : null);
+  var CATALOG = null;
+  var state = { deck: 'tarot', spread: 'one', reverse: false, p: null, tempo: 'homa', session: null, seq: 1, pending: null, createKey: null, intent: '', readonly: false };
+  var clock = new MorvaClock(MAX_US);
+  var gate = new TapGate(onCommit);
+  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history', 's-hzp', 's-hz', 's-hzbook', 's-about'];
+  var current = 's-load', stack = [];
+  var FA = function (n) { return Number(n).toLocaleString('en-GB'); };
+
+  
+  var HX = new MorvaFeel.Haptic(window);
+  function hap(kind) { var st = kind === 'ok' ? 'heavy' : kind === 'sel' ? 'light' : kind || 'light'; HX.fire({ light: .3, medium: .55, heavy: 1 }[st] || .5, performance.now(), st); }
+  try {
+    if (TG) {
+      TG.ready(); TG.expand();
+      if (TG.setHeaderColor) TG.setHeaderColor('#0b1533');
+      if (TG.setBackgroundColor) TG.setBackgroundColor('#060d26');
+      if (TG.setBottomBarColor) TG.setBottomBarColor('#060d26');
+      if (TG.disableVerticalSwipes) TG.disableVerticalSwipes();
+      if (TG.BackButton) TG.BackButton.onClick(back);
+    }
+  } catch (x) {}
+
+  
+  function show(id, push) {
+    if (id !== 's-hzp' && MorvaPrelude.on()) MorvaPrelude.close();
+    document.body.dataset.s = id;
+    if (push && current && current !== id) stack.push(current);
+    current = id;
+    SCREENS.forEach(function (s) { var el = $(s); var on = s === id; el.classList.toggle('hidden', !on); if (on) { el.classList.remove('screen'); void el.offsetWidth; el.classList.add('screen'); } });
+    window.scrollTo(0, 0);
+    syncBack();
+  }
+  function setEd(e) { document.body.dataset.ed = e; if (!MORVA_ED) try { if (e) sessionStorage.setItem('morva_ed', e); else sessionStorage.removeItem('morva_ed'); } catch (x) {} try { if (TG && TG.setHeaderColor) { var c = e === 'hafez' ? '#04211b' : '#0b1533'; TG.setHeaderColor(c); TG.setBackgroundColor(c); if (TG.setBottomBarColor) TG.setBottomBarColor(e === 'hafez' ? '#010d0a' : '#060d26'); } } catch (x) {} }
+  function ed() { return document.body.dataset.ed; }
+  function canBack() {
+    if (current === 's-home') return !MORVA_ED && !!ed();
+    if (['s-load', 's-noauth'].indexOf(current) >= 0) return false;
+    if (current === 's-hzbook' && MorvaHafez.locked()) return false;
+    if (current === 's-play' && state.session && !state.readonly && state.session.status !== 'COMPLETE' && state.mode !== 'start') return false;   
+    return true;
+  }
+  function syncBack() {
+    var on = canBack();
+    $('b-back').classList.toggle('hidden', !on || !!(TG && TG.BackButton && TG.initData));
+    try { if (TG && TG.BackButton) { if (on) TG.BackButton.show(); else TG.BackButton.hide(); } } catch (x) {}
+  }
+  function back() {
+    if (MorvaShop.isOpen()) { MorvaShop.back(); return; }
+    if (!canBack()) return;
+    hap('light');
+    if (current === 's-home') { setEd(''); stack = []; show('s-home'); return; }
+    if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { resetSession(); }   
+    if (current === 's-play' && state.session && state.session.status === 'COMPLETE' && !state.readonly) { resetSession(); stack = []; show('s-home'); return; }
+    var prev = stack.pop() || 's-home';
+    if (prev === 's-play' || prev === 's-load') prev = 's-home';
+    show(prev);
+  }
+  $('b-back').onclick = back;
+  if (MORVA_ED) setEd(MORVA_ED); else try { var ED0 = sessionStorage.getItem('morva_ed'); if (ED0 === 'hafez' || ED0 === 'tarot') setEd(ED0); } catch (x) {}   
+  MorvaPrelude.init({ stone: 'emerald', pulse: function (I, k) { HX.fire(I, performance.now(), k); } });
+  [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); var h = $('s-home'); h.style.pointerEvents = 'none'; setTimeout(function () { h.style.pointerEvents = ''; }, 350); }; });   
+  MorvaLive.ground();
+  MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis');
+ MorvaLive.attach($('live-t'), 'back-x', 'lapis');
+
+  function rid(n) {
+    var a = new Uint8Array(n), s = '', al = 'abcdefghijkmnopqrstuvwxyz23456789';
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    for (var i = 0; i < n; i++) s += al[a[i] % al.length]; return s;   
+  }
+  function txt(el, s) { el.textContent = s; }
+  function err(s) { txt($('err'), s || ''); }
+  var toastT = null;
+  function toast(s) { var t = $('toast'); txt(t, s); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+
+  
+  function call(req, ok, bad) {
+    if (!AUTH) { bad({ ok: false, error: 'auth', msg: 'Sign-in could not be confirmed.' }); return; }
+    var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 45000) : null;
+    fetch(API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: AUTH, req: req }), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (r) { if (timer) clearTimeout(timer); (r && r.ok ? ok : bad)(r || { ok: false, error: 'server', msg: 'Empty answer.' }); })
+      .catch(function () { if (timer) clearTimeout(timer); bad({ ok: false, error: 'network', msg: 'No connection. Please try again.' }); });
+  }
+
+  
+  try { if (localStorage.getItem('morva-reduce') === '1') document.body.classList.add('reduce'); } catch (x) {}
+  $('b-about').onclick = function () { hap('light'); show('s-about', true); };
+  $('b-mean').onclick = function () { hap('light'); show('s-about', true); };
+  $('b-motion').onclick = function () { var on = document.body.classList.toggle('reduce'); try { localStorage.setItem('morva-reduce', on ? '1' : '0'); } catch (x) {} toast(on ? 'Motion reduced.' : 'Motion on.'); };
+  if (!AUTH) { show('s-noauth'); $('b-hist-top').classList.add('hidden'); return; }
+  call({ action: 'boot' }, function (r) {
+    CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
+    buildDecks(); buildSpreads(); buildNums();
+    $('b-hafez').classList.toggle('hidden', !CATALOG.decks.hafez); $('b-ritual').classList.toggle('hidden', !((r.v4 || r.owner) && TG && TG.initData)); V4 = !!((r.v4 || r.owner) && TG && TG.initData);
+    if (r.pay) MorvaShop.load(refreshShop); else MorvaShop.off();
+    $('b-hx').classList.toggle('hidden', !r.owner);
+    show('s-home');
+    var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
+    if (sp === 'daily') { setEd('tarot'); openDaily(); } else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { setEd('hafez'); MorvaHafez.open(); }
+  }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
+
+  
+  function dark(D) { return D.some(function (d) { return !d.hafez && !d.reversed && [13,15,16,31,40,52,54,57,58,59,68].indexOf(d.card_id) >= 0; }); }
+  function aft(box, d) { MorvaShop.after(box, 'daily', { card: d.fa, main: V4 ? openRitual : null, dark: dark([d]) }); }
+  var V4 = false;
+  MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
+  function openRitual() { hap('light'); location.href = 'ritual.en.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
+  function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else if (i === 'hafez') { hap('light'); MorvaHafez.open(); } else { begin(); state.deck = 'tarot'; refreshDeckSel(); } }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'Ready: ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'tarot'); MorvaShop.tag($('b-hafez'), 'hafez'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, 'tarot'); }); }
+  function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
+  
+  $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'Path: ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · Bridge: ' + (HX.px ? 'present' : 'absent')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
+  $('b-begin').onclick = begin;
+  $('b-hafez').onclick = function () { hap('light'); if (MorvaShop.on()) MorvaShop.load(refreshShop); MorvaHafez.open(); };
+  MorvaHafez.init({ today: function () { return faDate(new Date().toISOString().slice(0, 10)); }, call: call, show: show, hap: hap, buzz: function (I) { HX.fire(I, performance.now()); }, withPass: withPass, rid: rid, unlock: unlockAudio, reset: function () { resetSession(); state.deck = 'hafez'; },
+    reduced: function () { return document.body.classList.contains('reduce'); }, topic: function (t) { if (!state.readonly) state.intent = (t ? '' + t + '. ' : '') + state.intent; },
+    done: function (s, intent) { state.session = s; state.deck = 'hafez'; state.readonly = false; state.intent = intent; stack = []; renderDrawn(false); finish(); show('s-play'); loadAudio(s.draws[0].hafez.n); } });
+  $('b-ritual').onclick = openRitual;
+  $('b-daily').onclick = openDaily;
+  $('b-history').onclick = openHistory;
+  $('b-hist-top').onclick = openHistory;
+  $('b-home').onclick = function () { resetSession(); stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
+  $('b-daily-home').onclick = function () { stack = []; show('s-home'); if (MorvaShop.on()) MorvaShop.load(refreshShop); };
+
+  function begin() { hap('light'); if (state.deck === 'hafez') state.deck = 'tarot'; if (MorvaShop.on()) MorvaShop.load(refreshShop); resetSession(); refreshDeckSel(); show('s-deck', true); }
+
+  
+  function buildDecks() {
+    var icons = { tarot: '<img src="art/back-s.webp" alt="">', major: MorvaIcon('crown'), minor: MorvaIcon('swords') };
+    var subs = { tarot: 'All 78 cards of the classic deck', major: '22 cards; life’s great lessons', minor: '56 cards; everyday events' };
+    var box = $('deck-list'); box.innerHTML = '';
+    Object.keys(CATALOG.decks).forEach(function (k) { if (k === 'hafez') return;
+      var d = CATALOG.decks[k], b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.k = k;
+      b.setAttribute('role', 'radio');
+      var name = d.hafez ? '' : d.fa;
+      var sub = d.hafez ? FA(d.n) + '' : (subs[k] || FA(d.n) + ' cards');
+      b.innerHTML = '<span class="ic"></span><span class="tx"><b></b><span></span></span><span class="ck">✓</span>';
+      b.querySelector('.ic').innerHTML = icons[k] || '✦'; b.querySelector('b').textContent = name; b.querySelector('.tx span').textContent = sub;
+      b.onclick = function () { state.deck = k; refreshDeckSel(); hap('sel'); };
+      box.appendChild(b);
+    });
+  }
+  function refreshDeckSel() {
+    Array.prototype.forEach.call($('deck-list').children, function (b) { var on = b.dataset.k === state.deck; b.classList.toggle('sel', on); b.setAttribute('aria-checked', String(on)); });
+    $('deck-opts').classList.toggle('hidden', state.deck === 'hafez');
+  }
+  
+  var ASKS = { one: ['Some guidance for now', 'One card'], three: ['Where is my story heading?', 'Three cards: background, now, next step'], love: ['How is my relationship doing?', 'Four cards: the matter, you within, the other towards you, advice'], step: ['What is my next step?', 'Four cards for the days ahead'], decision: ['I am torn between two paths', 'Seven cards; see both paths to the end'], cross: ['What should I do, and what not?', 'Four cards: the matter, don’t, do, outcome'] };
+  function buildSpreads() {
+    var box = $('spread-list'); box.innerHTML = '';
+    Object.keys(ASKS).concat(Object.keys(CATALOG.spreads).filter(function (k) { return !ASKS[k]; })).forEach(function (k) {
+      var sp = CATALOG.spreads[k]; if (!sp) return; var b = document.createElement('button'), t = document.createElement('b'), d = document.createElement('span'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio');
+      t.textContent = (ASKS[k] || [sp.fa])[0]; d.textContent = (ASKS[k] || ['', FA(sp.k) + ' cards'])[1]; b.appendChild(t); b.appendChild(d);
+      b.onclick = function () { state.spread = k; refreshSpread(); hap('sel'); };
+      box.appendChild(b);
+    });
+    refreshSpread();
+  }
+  function refreshSpread() {
+    Array.prototype.forEach.call($('spread-list').children, function (b) { var on = b.dataset.k === state.spread; b.classList.toggle('sel', on); b.setAttribute('aria-checked', String(on)); });
+    var sp = CATALOG.spreads[state.spread]; txt($('spread-help'), sp.k > 1 ? (sp.about ? sp.about + ' · ' + FA(sp.k) + (sp.k === 1 ? ' card · ' : ' cards · ') : '') + 'Positions: ' + sp.pos.join(', ') : 'One card: ' + sp.pos[0]);
+  }
+  $('c-rev').onclick = function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', String(on)); hap('sel'); };
+  $('b-deck-next').onclick = function () {
+    state.reverse = state.deck === 'hafez' ? false : $('c-rev').getAttribute('aria-checked') === 'true';
+    if (state.deck === 'hafez') state.spread = 'one';
+    var quick = this !== $('b-tune'); hap('light'); withPass('tarot', function () { if (!quick) return show('s-num', true); state.p = 'auto'; state.tempo = 'homa'; createSession($('b-deck-next')); });
+  };
+  $('b-tune').onclick = $('b-deck-next').onclick;
+
+  
+  function buildNums() {
+    var box = $('num-grid'); box.innerHTML = '';
+    for (var n = 1; n <= 9; n++) (function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'coin'; b.textContent = FA(n); b.setAttribute('aria-label', 'Number ' + n);
+      b.onclick = function () { state.p = n; Array.prototype.forEach.call(box.children, function (x) { x.classList.toggle('sel', x === b); }); hap('medium'); setTimeout(function () { show('s-tempo', true); }, 220); };
+      box.appendChild(b);
+    })(n);
+  }
+  $('b-num-auto').onclick = function () { state.p = 'auto'; hap('medium'); show('s-tempo', true); };
+
+  
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tempo]'), function (b) {
+    b.onclick = function () { state.tempo = b.dataset.tempo; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', String(x === b)); }); hap('sel'); };
+  });
+  $('b-tempo-next').onclick = createSession;
+
+  function createSession(from) {
+    var quick = from === $('b-deck-next'), btn = quick ? from : $('b-tempo-next'), label = quick ? 'Bring the cards' : 'Prepare'; btn.disabled = true; btn.innerHTML = '<span class="spin-dot"></span> Morva is preparing the deck…';
+    state.intent = (quick && $('ask-q').value || $('intent').value || $('ask-q').value).trim();
+    if (!state.createKey) state.createKey = 'c' + rid(14);
+    call({ action: 'create', deck: state.deck, spread: state.spread, p: state.p, tempo: state.tempo, reverse: state.reverse, create_key: state.createKey },
+      function (r) {
+        btn.disabled = false; btn.textContent = label;
+        state.session = r.session; state.seq = r.session.next_seq; state.readonly = false;
+        buildRing(); renderDrawn(); $('s-done').classList.add('hidden'); $('reading').innerHTML = ''; $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
+        show('s-play', true); hap('ok');
+        setMode('start'); updateCounter();
+        txt($('play-msg'), 'Take a breath and think of your question. When you are ready, tap “Start turning”.');
+      },
+      function (r) { btn.disabled = false; txt(btn, 'Try again'); toast(r.msg || 'Error.'); });
+  }
+
+  
+  var DUR = { moon: '16s', homa: '11s', sun: '6.5s', auto: '11s' };
+  function buildRing() {
+    var ring = $('ring'); ring.innerHTML = ''; ring.style.setProperty('--dur', DUR[state.tempo] || '11s');
+    for (var i = 0; i < 12; i++) {
+      var d = document.createElement('div'); d.className = 'cb'; var a = (i * 30) + 'deg';
+      d.style.setProperty('--a', a); d.style.transform = 'rotate(' + a + ') translateY(-118px)'; ring.appendChild(d);
+    }
+  }
+  function pulse(cls) { var r = $('ring'); r.classList.remove('shuffle', 'cut'); void r.offsetWidth; r.classList.add(cls); setTimeout(function () { r.classList.remove(cls); }, 650); }
+  function updateCounter() {
+    var s = state.session; if (!s) return;
+    var done = s.draws.length, k = s.k, pos = s.deck === 'hafez' ? null : (CATALOG.spreads[s.spread] || { pos: [] }).pos[done];
+    txt($('counter'), s.status === 'COMPLETE' ? '' : (s.deck === 'hafez' ? '' + FA(s.remaining) + '' : 'Card ' + FA(done + 1) + ' of ' + FA(k) + (pos ? ' · ' + pos : '')));
+  }
+  function setMode(m) {
+    state.mode = m;
+    $('ctrl-start').classList.toggle('hidden', m !== 'start');
+    $('ctrl-run').classList.toggle('hidden', m !== 'run');
+    $('ctrl-draw').classList.toggle('hidden', m !== 'run');
+    $('ctrl-resume').classList.toggle('hidden', m !== 'resume');
+    $('ring').classList.toggle('spin', m === 'run');
+    setDisabled(false); syncBack();
+  }
+  function setDisabled(on) { ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) { $(id).disabled = on; }); }
+
+  ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) {
+    var b = $(id);
+    b.addEventListener('pointerdown', function (e) { if (gate.down(b, e)) { lockOthers(b); } });
+    b.addEventListener('pointerup', function (e) { if (!gate.up(b, e)) unlockOthersIfIdle(); });
+    b.addEventListener('pointercancel', function (e) { gate.cancel(e); unlockOthersIfIdle(); });
+    b.addEventListener('pointerleave', function (e) { gate.cancel(e); unlockOthersIfIdle(); });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    b.addEventListener('keydown', function (e) { if (gate.key(b, e)) e.preventDefault(); });
+    b.addEventListener('click', function (e) { e.preventDefault(); gate.click(b, e); });
+  });
+  function lockOthers(b) { ['b-start', 'b-mix', 'b-cut', 'b-draw', 'b-resume'].forEach(function (id) { if ($(id) !== b) $(id).disabled = true; }); }
+  function unlockOthersIfIdle() { if (!gate.locked && !gate.cand) setDisabled(false); }
+
+  function onCommit(btn, ts, via) {
+    setDisabled(true); err('');
+    var op = btn.dataset.op;
+    if (op === 'start') {
+      clock.start(ts); setMode('run'); gate.unlock(); hap('medium');
+      txt($('play-msg'), 'The cards are turning. Mix, cut or draw whenever you like. The moment is yours.');
+      return;
+    }
+    if (op === 'resume') { clock.resume(ts); setMode('run'); gate.unlock(); hap('light'); txt($('play-msg'), 'The cards keep turning. Draw your next card whenever you like.'); return; }
+    if (op === 'draw' && state.deck === 'hafez') unlockAudio();
+    if (op === 'mix') { pulse('shuffle'); hap('medium'); } else if (op === 'cut') { pulse('cut'); hap('medium'); } else hap('heavy');
+    var us = clock.at(ts);
+    if (us === 'budget') { err('This session has ended. Your earlier cards are safe; start a new reading.'); setMode('none'); setDisabled(true); return; }
+    if (us === null) { err('That touch came too late. Tap again.'); gate.unlock(); setDisabled(false); return; }
+    var body = { action: 'event', session_id: state.session.id, event_id: 'e' + state.seq + '-' + rid(8), seq: state.seq,
+      expected_version: state.session.version, op: op, active_us: us };
+    state.pending = body;
+    send(body, 0);
+  }
+
+  
+  function send(body, tries) {
+    txt($('play-msg'), body.op === 'draw' ? 'Morva is picking up your card…' : (body.op === 'cut' ? 'Cutting…' : 'Mixing…'));
+    call(body, function (r) {
+      state.pending = null; clock.accept(body.active_us);
+      var before = state.session.draws.length;
+      state.session = r.session; state.seq = r.session.next_seq;
+      if (r.session.draws.length > before) {
+        clock.pause(null, body.active_us);
+        renderDrawn(true); hap('ok');
+        var last = r.session.draws[r.session.draws.length - 1];
+        if (last && last.hafez) loadAudio(last.hafez.n);
+        if (r.session.status === 'COMPLETE') { finish(); return; }
+        setMode('resume'); gate.unlock(); updateCounter();
+        txt($('play-msg'), 'Your card is fixed and will not change. Tap “Keep turning” for the next one.');
+      } else { gate.unlock(); setDisabled(false); txt($('play-msg'), body.op === 'cut' ? 'Cut. The cards keep turning.' : 'Mixed. The cards keep turning.'); }
+    }, function (r) {
+      if ((r.error === 'network' || r.error === 'busy' || r.error === 'server') && tries < 5) {
+        txt($('play-msg'), 'Slow connection; sending the same move again…');
+        setTimeout(function () { send(body, tries + 1); }, 800 * (tries + 1)); return;
+      }
+      state.pending = null;
+      if (r.error === 'stale' && r.session) { state.session = r.session; state.seq = r.session.next_seq; renderDrawn(); }
+      err(r.msg || 'Error.');
+      if (r.error === 'expired' || r.error === 'time' || r.error === 'auth' || r.error === 'state' && state.session.status === 'COMPLETE') { setMode('none'); setDisabled(true); return; }
+      if (r.error === 'network' || r.error === 'busy' || r.error === 'server') {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Try again'; b.className = 'btn ghost'; b.style.marginTop = '8px';
+        b.onclick = function () { b.remove(); state.pending = body; send(body, 0); }; $('err').appendChild(b);
+        return;
+      }
+      gate.unlock(); setDisabled(false);
+    });
+  }
+
+  document.addEventListener('visibilitychange', function (e) {
+    if (document.visibilityState === 'hidden' && clock.running) {
+      gate.cancel();
+      clock.pause(e.timeStamp);
+      if (!state.pending) { gate.unlock(); setMode('resume'); txt($('play-msg'), 'Paused. Tap “Keep turning” when you are back.'); }
+    }
+  });
+
+  
+  var AUD = null, SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function audioEl() {
+    if (!AUD) {
+      AUD = document.createElement('audio'); AUD.className = 'poem-audio'; AUD.preload = 'auto'; AUD.setAttribute('playsinline', '');
+      AUD.addEventListener('timeupdate', paint); AUD.addEventListener('play', paint); AUD.addEventListener('pause', paint); AUD.addEventListener('ended', paint); AUD.addEventListener('loadedmetadata', paint);
+    }
+    return AUD;
+  }
+  function mmss(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function paint() {
+    var a = AUD; if (!a) return;
+    var pp = document.querySelector('.pp'), fill = document.querySelector('.bar i'), tm = document.querySelector('.tm');
+    if (pp) pp.innerHTML = MorvaIcon(a.paused ? 'play' : 'pause');
+    if (fill && a.duration) fill.style.width = (100 * a.currentTime / a.duration) + '%';
+    if (tm) tm.textContent = a.duration && isFinite(a.duration) ? mmss(a.currentTime) + ' / ' + mmss(a.duration) : '';
+  }
+  function unlockAudio() { try { var a = audioEl(); a.src = SILENT; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
+  function loadAudio(n, sid) {
+    if (!MorvaHafez.voiced(n)) return;
+    var a = audioEl(), note = $('voice-note');
+    call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
+      try {
+        var bin = atob(r.b64), buf = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+        var url = URL.createObjectURL(new Blob([buf], { type: r.mime || 'audio/mpeg' }));
+        a.dataset.url = url; a.src = url; MorvaHafez.heard();
+        var p = a.play();
+        if (note) txt(note, '');
+        if (p && p.catch) p.catch(function () { if (note) txt(note, ''); paint(); });
+      } catch (x) {}
+    }, function () {});
+  }
+
+  
+  
+  function cardSrc(d) { return isFinite(d.card_id) && d.card_id >= 0 && d.card_id < 78 ? 'cards/' + ('0' + d.card_id).slice(-2) + '.webp' : (d.img || ''); }
+  function kwChips(s) { var w = document.createElement('div'); w.className = 'kws'; String(s || '').split(/[,]\s*/).filter(Boolean).forEach(function (k) { var c = document.createElement('span'); c.textContent = k.trim(); w.appendChild(c); }); return w; }
+  function flipCard(d, open) {
+    var f = document.createElement('div'); f.className = 'flip' + (open ? ' open' : '');
+    var inner = document.createElement('div'); inner.className = 'inner';
+    var back = document.createElement('div'); back.className = 'face back';
+    var front = document.createElement('div'); front.className = 'face front' + (d.reversed ? ' rev' : '');
+    var fb = document.createElement('div'); fb.className = 'fb'; fb.textContent = d.fa;
+    front.appendChild(fb);
+    var src = cardSrc(d);
+    if (src) { var im = document.createElement('img'); im.alt = d.fa + ' — ' + d.en; im.loading = 'eager'; im.referrerPolicy = 'no-referrer'; im.src = src;
+      im.onload = function () { fb.remove(); }; im.onerror = function () { im.remove(); }; front.appendChild(im); }
+    inner.appendChild(back); inner.appendChild(front); f.appendChild(inner);
+    return f;
+  }
+  function cardEl(d, big, animate) {
+    if (d.hafez) return hafezEl(d);
+    var el = document.createElement('div'); el.className = 'tc' + (big ? ' big' : '');
+    var f = flipCard(d, !animate); el.appendChild(f);
+    var m = document.createElement('div'); m.className = 'meta';
+    var chip = document.createElement('span'); chip.className = 'chip pos'; chip.textContent = d.position;
+    var h = document.createElement('h3'); h.className = 'name'; h.textContent = d.fa;
+    if (d.reversed) { var rv = document.createElement('span'); rv.className = 'revb'; rv.textContent = 'Reversed'; h.appendChild(rv); }
+    var en = document.createElement('div'); en.className = 'en'; en.textContent = d.en;
+    m.appendChild(chip); m.appendChild(h); m.appendChild(en); m.appendChild(kwChips(d.keywords));
+    el.appendChild(m);
+    if (animate) setTimeout(function () { f.classList.add('open'); }, 120);
+    return el;
+  }
+  var CREDIT = '';
+  function hafezEl(d) {
+    var el = MorvaHafez.view(d, state.session.id), a = audioEl(); a.removeAttribute('src'); el.appendChild(a);
+    el.querySelector('.pp').onclick = function () { hap('light'); if (!a.src || a.src.slice(0, 5) === 'data:') return; if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
+    el.querySelector('.bar').onclick = function (e) { if (!a.duration) return; var r = this.getBoundingClientRect(), x = (r.right - e.clientX) / r.width; a.currentTime = Math.max(0, Math.min(1, x)) * a.duration; };
+    setTimeout(paint, 0);
+    return el;
+  }
+  function renderDrawn(animateLast) {
+    var box = $('drawn'); box.innerHTML = '';
+    var ds = (state.session && state.session.draws) || [], big = state.session && state.session.k === 1;
+    ds.forEach(function (d, i) { box.appendChild(cardEl(d, big, animateLast && i === ds.length - 1)); });
+  }
+  function finish() {
+    setMode('none'); setDisabled(true); $('ring').classList.remove('spin');
+    $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
+    $('s-done').classList.remove('hidden'); syncBack();
+    $('b-read').classList.remove('hidden'); $('reading').innerHTML = ''; readLabel();
+    if (false && state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), 'Share'); }
+  }
+  function canShare() { var d = state.session && state.session.draws[0]; return !(d && d.hafez && !MorvaHafez.voiced(d.hafez.n)); }   
+  function readLabel() { $('b-read').lastChild.textContent = state.session && state.session.deck === 'hafez' ? '' : 'Interpret my reading'; }
+  $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
+
+  
+  function readingSkeleton(box) { box.innerHTML = ''; var b = document.createElement('span'); b.className = 'badge'; b.innerHTML = '<span class="spin-dot"></span> Morva is reading your cards…'; box.appendChild(b); for (var i = 0; i < 2; i++) { var s = document.createElement('div'); s.className = 'skel'; box.appendChild(s); } }
+  function renderReading(box, rd, draws) {
+    box.innerHTML = '';
+    var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? 'Morva’s reading' : 'Short reading'; box.appendChild(badge);
+    rd.readings.forEach(function (x) {
+      var d = draws[x.draw_no - 1] || {}, c = document.createElement('div'); c.className = 'rd';
+      var h = document.createElement('h4'); h.textContent = (d.hafez ? MorvaHafez.name(d.fa) : (d.position + ' · ' + d.fa)); c.appendChild(h);
+      var p = document.createElement('div'); p.textContent = x.text; c.appendChild(p); box.appendChild(c);
+    });
+    [['All together', rd.synthesis, 'rd sum'], ['To reflect on', rd.reflection, 'rd'], ['A small step', rd.optional_step, 'rd']].forEach(function (x) {
+      if (!x[1]) return; var c = document.createElement('div'); c.className = x[2];
+      var h = document.createElement('h4'); h.textContent = x[0]; c.appendChild(h); var p = document.createElement('div'); p.textContent = x[1]; c.appendChild(p); box.appendChild(c);
+    });
+    if (rd.source === 'local') { var n = document.createElement('p'); n.className = 'small'; n.textContent = 'The AI reading was not available; this short one comes from the recorded card meanings.'; box.appendChild(n); }
+  }
+  function loadReading(intent) {
+    var box = $('reading'); readingSkeleton(box); txt($('err2'), '');
+    var sid = state.session.id;
+    call(state.session.ritual ? { action: 'interpret4', session_id: sid } : { action: 'interpret', session_id: sid, intent: intent || '' }, function (r) {
+      if (!state.session || state.session.id !== sid) return;
+      renderReading(box, r.reading, state.session.draws);
+      if (!state.readonly) MorvaShop.after(box, state.session.deck === 'hafez' ? 'hafez' : 'tarot', { main: V4 ? openRitual : null, dark: dark(state.session.draws) });
+      box.appendChild(MorvaSheet.button('btn ghost', function () { return sheetOf(r.reading); }, call));
+      if (false) { $('b-share').classList.remove('hidden'); txt($('b-share'), 'Share'); $('b-share').disabled = false; }
+    }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'The reading could not be prepared.'); $('b-read').classList.remove('hidden'); });
+  }
+  
+  function sheetOf(rd) {
+    var s = state.session, ds = s.draws, hz = ds[0] && ds[0].hafez, sec = [];
+    rd.readings.forEach(function (x) { var d = ds[x.draw_no - 1] || {}; sec.push([hz ? '' : d.position + ' · ' + d.fa + (d.reversed ? ' (reversed)' : ''), x.text]); });
+    sec.push(['All together', rd.synthesis], ['To reflect on', rd.reflection], ['A small step', rd.optional_step]);
+    return { kind: hz ? 'hafez' : 'tarot', id: s.id, sub: hz ? (MorvaHafez.title(s.id) || ds[0].fa) : (s.deck_fa || ''), date: faDate(new Date().toISOString().slice(0, 10)), cards: hz ? [] : ds.map(function (d) { return { id: d.card_id, fa: d.fa, pos: d.position, rev: d.reversed }; }), poem: hz ? MorvaHafez.parse(ds[0].hafez.text).poem : '', sections: sec, credit: hz ? CREDIT : '', note: hz ? '' : 'Each card was fixed the moment you touched it and has not changed since.' };
+  }
+  $('b-share').onclick = function () {
+    var b = this; b.disabled = true; hap('light');
+    call({ action: 'share', session_id: state.session.id }, function () { txt(b, '✓ Sent'); hap('ok'); toast('Your reading was sent.'); },
+      function (r) { b.disabled = false; txt($('err2'), r.msg || 'Error'); });
+  };
+  function resetSession() {
+    state.session = null; state.createKey = null; state.pending = null; state.readonly = false; state.mode = null;
+    $('reading').innerHTML = ''; $('b-share').classList.add('hidden'); $('b-read').classList.add('hidden');
+    $('drawn').innerHTML = ''; err(''); if (AUD) { try { AUD.pause(); } catch (x) {} } txt($('err2'), ''); gate.unlock(); clock = new MorvaClock(MAX_US);
+    $('s-done').classList.add('hidden'); $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
+  }
+  $('b-new').onclick = function () { if (state.session && state.session.deck === 'hafez') { hap('light'); stack = ['s-home']; MorvaHafez.open(); return; } resetSession(); stack = ['s-home']; refreshDeckSel(); show('s-deck'); hap('light'); };
+
+  
+  function faDate(day) {
+    try { return MorvaDate.date(day, true); } catch (x) { return day; }
+  }
+  function openDaily() {
+    hap('light'); show('s-daily', true);
+    $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('daily-after').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
+    call({ action: 'daily' }, function (r) {
+      var v = r.daily, d = v.draws[0];
+      txt($('daily-date'), faDate(v.day) + ' · Today’s card stays with you until tomorrow.');
+      var el = cardEl(d, true, false), f = el.querySelector('.flip'); f.classList.remove('open');
+      $('daily-card').innerHTML = ''; $('daily-card').appendChild(el); MorvaLive.attach(el.querySelector('.face.back'), 'back-x', 'lapis');
+      var meta = el.querySelector('.meta'); meta.style.visibility = 'hidden';
+      var go = function () {
+        if (f.classList.contains('open')) return;
+        f.classList.add('open'); hap('ok'); setTimeout(function () { meta.style.visibility = ''; }, 500); txt($('daily-msg'), '');
+        var box = $('daily-reading');
+        if (r.reading) { renderReading(box, r.reading, v.draws); aft(box, d); return; }
+        var rb = $('b-daily-read'), pr = MorvaShop.price('daily'), hx = document.createElement('div'); rb.classList.remove('hidden'); rb.lastChild.textContent = 'Read today’s card' + (pr && pr !== 'open' ? ' · ' + pr : ''); $('daily-after').innerHTML = ''; $('daily-after').appendChild(hx); MorvaShop.after(hx, 'daily', { quiet: true });
+        rb.onclick = function () { hap('medium'); withPass('daily', readDaily); };
+        function readDaily() { rb.classList.add('hidden'); $('daily-after').innerHTML = ''; readingSkeleton(box);
+          call({ action: 'daily_read' }, function (x) { renderReading(box, x.reading, v.draws); aft(box, d); }, function (x) { box.innerHTML = ''; rb.classList.remove('hidden'); txt($('daily-msg'), x.msg || 'The reading could not be prepared.'); }); };
+      };
+      f.style.cursor = 'pointer'; f.onclick = go; txt($('daily-msg'), 'Tap the card to see it.');
+      if (r.reading) go();
+    }, function (r) { $('daily-card').innerHTML = ''; txt($('daily-msg'), r.msg || 'Error.'); });
+  }
+
+  
+  function faWhen(s) {
+    var m = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d)$/.exec(s || ''); if (!m) return s;
+    try { return MorvaDate.date(m[1], false) + ' · ' + m[2].replace(/\d/g, function (x) { return '0123456789'[x]; }); } catch (x) { return s; }
+  }
+  function openHistory() {
+    if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { toast('Finish the current reading first.'); return; }
+    hap('light'); show('s-history', true);
+    var box = $('hist'); box.innerHTML = '<div class="skel"></div><div class="skel"></div>';
+    call({ action: 'history' }, function (r) {
+      box.innerHTML = '';
+      if (ed()) r.items = r.items.filter(function (it) { return (it.deck === 'hafez') === (ed() === 'hafez'); });
+      if (!r.items.length) { box.innerHTML = '<div class="empty">No reading yet.<br>Your first one will be kept here.</div>'; return; }
+      r.items.forEach(function (it) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hi';
+        var th = document.createElement('div'); th.className = 'th';
+        if (it.deck === 'hafez') { var hz = document.createElement('div'); hz.className = 'hzic'; hz.innerHTML = '<img src="art/hafez-s.webp" alt="">'; th.appendChild(hz); }
+        else it.cards.forEach(function (c) { var src = cardSrc(c); if (!src) return; var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; if (c.reversed) im.style.transform = 'rotate(180deg)'; th.appendChild(im); });
+        var tx = document.createElement('div'); tx.className = 'tx';
+        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return it.deck === 'hafez' ? MorvaHafez.name(c.fa) : c.fa; }).join(', ');
+        var t2 = document.createElement('span'); t2.textContent = (it.deck === 'hafez' ? '' : it.deck_fa) + ' · ' + faWhen(it.when);
+        tx.appendChild(t1); tx.appendChild(t2); b.appendChild(th); b.appendChild(tx);
+        b.onclick = function () { openPast(it.id, it.has_reading); };
+        box.appendChild(b);
+      });
+    }, function (r) { box.innerHTML = ''; toast(r.msg || 'Error.'); });
+  }
+  function openPast(id, has) {
+    hap('light');
+    call({ action: 'view', session_id: id }, function (r) {
+      resetSession(); state.session = r.session; state.readonly = true; state.deck = r.session.deck; state.intent = state.deck === 'hafez' ? MorvaHafez.topicOf(id) : ''; readLabel();
+      $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
+      renderDrawn(false); show('s-play', true);
+      $('s-done').classList.remove('hidden');
+      var d0 = r.session.draws[0]; if (d0 && d0.hafez) loadAudio(d0.hafez.n, r.session.id);
+      if (has) { $('b-read').classList.add('hidden'); loadReading(''); } else $('b-read').classList.remove('hidden');
+    }, function (r) { toast(r.msg || 'Error.'); });
+  }
+
+  window.__morva = { state: state, clock: function () { return clock; }, gate: gate };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tarot Morva</title><style>html{background:#04081c}</style><script>
+(function(){var A=['en','de','fr'],l=null;try{l=localStorage.getItem('morva_lang')}catch(e){}
+if(A.indexOf(l)<0){l=null;try{var u=JSON.parse(new URLSearchParams(new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')).get('user'));u=String(u.language_code).slice(0,2);if(A.indexOf(u)>=0)l=u}catch(e){}}
+if(!l){(navigator.languages||[navigator.language||'en']).some(function(x){x=String(x).slice(0,2).toLowerCase();if(A.indexOf(x)>=0){l=x;return true}});l=l||'en'}
+location.replace('index.'+l+'.html'+location.search+location.hash)})();
+</script></head><body></body></html>
