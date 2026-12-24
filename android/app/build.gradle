@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.akhmd4.morva'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.akhmd4.morva'
+        minSdk 26
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0.0'
+        resourceConfigurations += ['en', 'de', 'fr', 'fa']
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs { upload { def f = System.getenv('UPLOAD_KEYSTORE'); if (f) { storeFile file(f); storePassword System.getenv('UPLOAD_PASS'); keyAlias 'upload'; keyPassword System.getenv('UPLOAD_PASS') } } }
+    buildTypes { release { minifyEnabled false; if (System.getenv('UPLOAD_KEYSTORE')) signingConfig signingConfigs.upload } }
+    sourceSets { main { assets.srcDirs = ["$rootDir/build-assets"] } }
+    androidResources { noCompress 'mp3', 'webp', 'woff2' }
+    bundle { language { enableSplit = false } }
+}
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'com.android.billingclient:billing:9.2.1'
+}

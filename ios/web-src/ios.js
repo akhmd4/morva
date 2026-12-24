@@ -30,16 +30,16 @@
   /* ── App Store: گوشی خرید می‌کند، سرور رسید امضاشده را می‌سنجد، بعد خرید بسته می‌شود. رسیدِ ناتمام هر بار دوباره فرستاده می‌شود. ── */
   var PR = {}, asked = 0, loadCb = [], buyCb = null, busy = {}, pre = I.bundle ? I.bundle + '.' : '';
   function loaded() { asked = 2; loadCb.splice(0).forEach(function (f) { f(); }); }
-  function send(jws, id, n) {
+  function send(rec, id, n) {   // rec: رسید اپل {jws} یا گوگل {data, sig}
     if (busy[id]) return; busy[id] = 1; if (buyCb) buyCb('wait');
-    window.fetch(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ req: { action: 'shop', op: 'apple', jws: jws } }) }).then(function (r) { return r.json(); }).then(function (r) {
+    window.fetch(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ req: Object.assign({ action: 'shop', op: rec.jws ? 'apple' : 'google' }, rec) }) }).then(function (r) { return r.json(); }).then(function (r) {
       busy[id] = 0; if (r.ok && r.done || r.error === 'revoked') post({ t: 'store', op: 'finish', id: id });
       if (buyCb && (r.ok || !n)) { var f = buyCb; buyCb = null; f(r.ok ? 'ok' : 'err', r); }
-    }).catch(function () { busy[id] = 0; if (n > 0) return setTimeout(function () { send(jws, id, n - 1); }, 2500); if (buyCb) { var f = buyCb; buyCb = null; f('err'); } });
+    }).catch(function () { busy[id] = 0; if (n > 0) return setTimeout(function () { send(rec, id, n - 1); }, 2500); if (buyCb) { var f = buyCb; buyCb = null; f('err'); } });
   }
   window.MorvaIOS._store = function (m) {
     if (m.op === 'products') { m.list.forEach(function (x) { PR[x.id] = x; }); loaded(); }
-    if (m.op === 'tx') send(m.jws, m.id, buyCb ? 3 : 0);
+    if (m.op === 'tx') send(m.jws ? { jws: m.jws } : { data: m.data, sig: m.sig }, m.id, buyCb ? 3 : 0);
     if (m.op === 'bought' && buyCb) { var f = buyCb; buyCb = null; f(m.st); }
   };
   window.MorvaIOS.store = {
