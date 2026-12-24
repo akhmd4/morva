@@ -33,7 +33,7 @@ textarea:focus{outline:2px solid var(--gold2)}textarea::placeholder{color:#8792b
 .orb{display:block;width:min(96vw,62vh);aspect-ratio:1;flex:none}.orb.sm{width:min(74vw,250px);margin:-14px auto -26px}
 .cap{min-height:4.2em;max-width:20em;margin:0;text-align:center;font-size:21px;line-height:1.9;opacity:0;text-wrap:balance}.cap.in{opacity:1;animation:capin 1.1s ease both}@keyframes capin{from{opacity:0;transform:translateY(8px);filter:blur(5px)}}
 .cnt{height:1.6em;color:var(--mut);font-size:15px;text-align:center}
-.sc-t{position:absolute;top:calc(8px + var(--t));left:12px;right:12px;display:flex;justify-content:space-between}.sc-t button,#vo,#back{min-height:44px;min-width:44px;padding:4px 12px;color:var(--mut);font-size:14.5px}
+.sc-t{position:absolute;top:calc(8px + var(--t));left:12px;right:12px;display:flex;justify-content:space-between}.sc-t button,#back{min-height:44px;min-width:44px;padding:4px 12px;color:var(--mut);font-size:14.5px}
 .start{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;font-size:19px;color:var(--gold2)}
 @media (max-height:500px){.scene{flex-direction:row;gap:24px}.orb{width:min(46vw,88vh)}.cap{flex:0 1 18em}.orb.sm{width:130px}.cnt{position:absolute;bottom:14px}}
 .tw{position:relative}.tw textarea{padding-bottom:64px;min-height:170px;display:block}
@@ -86,10 +86,10 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
 </head>
 <body>
 <main>
-  <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="vo" aria-label="صدای راهنما"></button><button type="button" id="back" hidden>برگشت</button></span></div>
+  <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=6"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=7"></script>
+<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=7"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=7"></script>
 <script>
 (function () {
 'use strict';
@@ -144,11 +144,8 @@ function img(id) { var i = el('img'); i.src = 'cards/' + ('0' + id).slice(-2) + 
 /* ── آیین آغاز (ص ۲۷۷، ۲۷۸، ۵۱۷، ۵۳۷، ۵۶۰): نشستن، پنج دقیقه نفس ۶-۳-۱-۱۲، ریشه در زمین، نه بخواه نه بترس ── */
 MorvaGuide.lines(MORVA_LINES);
 var met = false, opened = false; try { met = localStorage.getItem('morva_met') === '1'; } catch (e) {}
-var VO = { f: 'صدا: زن', m: 'صدا: مرد', off: 'بی‌صدا' };
-function voBtn(b) { b.textContent = VO[MorvaGuide.voice()]; b.onclick = function (e) { e.stopPropagation(); var n = { f: 'm', m: 'off', off: 'f' }[MorvaGuide.voice()]; MorvaGuide.unlock(); MorvaGuide.voice(n); document.querySelectorAll('.vo').forEach(function (x) { x.textContent = VO[n]; }); if (n !== 'off' && sc) MorvaGuide.bed(true); }; b.classList.add('vo'); }
-voBtn(document.getElementById('vo'));
 var sc = null;
-function scene(skip) { closeScene(); var e = el('div', 'scene'); MorvaOrb.mount(e); var c = el('p', 'cap'), n = el('div', 'cnt'), t = el('div', 'sc-t'), v = el('button'), k = el('button', '', 'رد شدن'); c.setAttribute('aria-live', 'polite'); voBtn(v); t.appendChild(v); if (skip) { t.appendChild(k); k.onclick = function () { MorvaStage.pulse(0.2); skip(); }; } e.appendChild(c); e.appendChild(n); e.appendChild(t); document.body.appendChild(e); document.documentElement.classList.add('locked');
+function scene(skip) { closeScene(); var e = el('div', 'scene'); MorvaOrb.mount(e); var c = el('p', 'cap'), n = el('div', 'cnt'), t = el('div', 'sc-t'), k = el('button', '', 'رد شدن'); c.setAttribute('aria-live', 'polite'); if (skip) { t.appendChild(k); k.onclick = function () { MorvaStage.pulse(0.2); skip(); }; } e.appendChild(c); e.appendChild(n); e.appendChild(t); document.body.appendChild(e); document.documentElement.classList.add('locked');
   MorvaGuide.caption(c); MorvaOrb.level(MorvaGuide.level); sc = { e: e, n: n, live: true }; return sc; }
 function closeScene() { if (!sc) return; sc.live = false; MorvaGuide.hush(); MorvaGuide.caption(null); MorvaGuide.bed(false); sc.e.remove(); sc = null; document.documentElement.classList.remove('locked'); }
 function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
@@ -165,7 +162,7 @@ async function breathe(me, sec, from) {
 }
 /** گام‌ها؛ آنچه کار فالگیر است را مُروا می‌گوید و می‌کند، آنچه کار پرسشگر است را از او می‌خواهد. */
 async function prelude(first) {
-  var me = scene(null), G = MorvaGuide; MorvaOrb.breath(0.3); MorvaOrb.warm(0.15); G.bed(true); G.preload(['cup', 'how', 'drift', 'earth', 'light', 'open', 'ask', first ? 'sit' : 'back']); MorvaStage.pulse(0.5);
+  var me = scene(null), G = MorvaGuide; G.draw(); MorvaOrb.breath(0.3); MorvaOrb.warm(0.15); G.bed(true); G.preload(['cup', 'how', 'drift', 'earth', 'light', 'open', 'ask', first ? 'sit' : 'back']); MorvaStage.pulse(0.5);
   function finish() { if (sc !== me) return; closeScene(); met = true; try { localStorage.setItem('morva_met', '1'); } catch (e) {} ask(); }
   async function line(k, gap) { if (!me.live) return; await G.say(k); if (me.live) await sleep(gap || 700); }
   if (first) { await line('hello', 500); await line('sit', 2200); await line('trust', 900); } else await line('back', 500);
