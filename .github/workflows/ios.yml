@@ -12,6 +12,7 @@ jobs:
         run: |
           mkdir -p out; { sw_vers; xcodebuild -version; } | tee out/env.txt
           for e in tarot hafez; do python3 ios/build-web.py $e | tee -a out/env.txt; done
+          node ios/i18n/build-world.js 2>&1 | tail -20 | tee -a out/env.txt
           command -v xcodegen || brew install xcodegen
           cd ios && xcodegen generate
       - name: Simulator-Test
@@ -21,7 +22,7 @@ jobs:
           set -o pipefail
           DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];x=[v for k in sorted(d) if 'iOS' in k for v in d[k] if v['name'].startswith('iPhone')];print(x[-1]['udid'])")
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
-          cd ios; rc=0; for S in Morva Hafez; do TEST_RUNNER_SHOTS=/tmp/morva-shots xcodebuild test -project Morva.xcodeproj -scheme $S -destination "id=$DEV" -derivedDataPath build/dd 2>&1 | tee -a /tmp/test.log | grep -E "error|warning: |Test Case|TEST|MORVA-JS|نبود" | tail -60 >> ../out/test.txt || rc=1; done; exit $rc
+          cd ios; rc=0; for S in Morva Hafez World; do TEST_RUNNER_SHOTS=/tmp/morva-shots xcodebuild test -project Morva.xcodeproj -scheme $S -destination "id=$DEV" -derivedDataPath build/dd 2>&1 | tee -a /tmp/test.log | grep -E "error|warning: |Test Case|TEST|MORVA-JS|نبود" | tail -60 >> ../out/test.txt || rc=1; done; exit $rc
       - name: Archivieren und zu TestFlight laden
         if: steps.test.outcome == 'success'
         id: upload
@@ -37,7 +38,7 @@ jobs:
           A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS")
           cd ios
           python3 -c "import plistlib,os;plistlib.dump({'method':'app-store-connect','destination':'upload','signingStyle':'automatic','teamID':os.environ['TEAM'],'uploadSymbols':True,'manageAppVersionAndBuildNumber':False},open('build/e.plist','wb'))"
-          rc=0; for S in Morva Hafez; do echo "== $S" >> ../out/upload.txt
+          rc=0; for S in Morva Hafez World; do echo "== $S" >> ../out/upload.txt
           xcodebuild archive -project Morva.xcodeproj -scheme $S -destination 'generic/platform=iOS' -archivePath build/$S.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${A[@]}" 2>&1 | grep -E "error|warning: |ARCHIVE" | tail -40 >> ../out/upload.txt || rc=1
           xcodebuild -exportArchive -archivePath build/$S.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x$S "${A[@]}" 2>&1 | grep -vE "^$" | tail -40 >> ../out/upload.txt || rc=1; done; exit $rc
       - name: Bericht in Branch ios-ci

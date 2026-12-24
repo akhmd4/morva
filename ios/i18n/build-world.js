@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), here = __dirname, src = path.j
 const P = /[\u0600-\u06ff]/, LANGS = ['en', 'de', 'fr'], LOC = { en: 'en-GB', de: 'de-DE', fr: 'fr-FR' }, STT = { en: 'en-US', de: 'de-DE', fr: 'fr-FR' }, names = require('./names'), route = require('./route');
 const NB = '\u00a0', FAD = '۰۱۲۳۴۵۶۷۸۹';
 /* ß: «ss» سوئیسی در جدول؛ در بسته املای رایج آلمان */
-const SZ = [[/\b(G|g)ross(?=e|\b|zügig|artig)/g, '$1roß'], [/größere?/g, m => m], [/(gr|Gr)össe/g, '$1öße'], [/chliess/g, 'chließ'], [/\bhiess\b/g, 'hieß'], [/liess(?=en|t|e\b)/g, 'ließ'], [/\b(h|H)eiss(?=t|en|e\b)/g, '$1eiß'], [/\b(w|W)eiss\b/g, '$1eiß'], [/Fusssohle/g, 'Fußsohle'], [/dreissig/g, 'dreißig'], [/\b(F|f)leiss/g, '$1leiß'], [/usssen/g, 'ußen'], [/\b(a|A)ussen/g, '$1ußen'], [/\b(ä|Ä)usser/g, '$1ußer'], [/(ü|Ü)bermass/g, '$1bermaß'], [/\bMass\b/g, 'Maß'], [/Mässig/g, 'Mäßig'], [/miss alles/g, 'miss alles']];
+const SZ = [[/\b(G|g)ross(?=e|\b|zügig|artig)/g, '$1roß'], [/größere?/g, m => m], [/(gr|Gr)össe/g, '$1öße'], [/chliess/g, 'chließ'], [/\bhiess\b/g, 'hieß'], [/liess(?=en|t|e\b)/g, 'ließ'], [/\b(h|H)eiss(?=t|en|e\b)/g, '$1eiß'], [/\b(w|W)eiss\b/g, '$1eiß'], [/Fusssohle/g, 'Fußsohle'], [/Füsse/g, 'Füße'], [/dreissig/g, 'dreißig'], [/\b(F|f)leiss/g, '$1leiß'], [/usssen/g, 'ußen'], [/\b(a|A)ussen/g, '$1ußen'], [/\b(ä|Ä)usser/g, '$1ußer'], [/(ü|Ü)bermass/g, '$1bermaß'], [/\bMass\b/g, 'Maß'], [/Mässig/g, 'Mäßig'], [/miss alles/g, 'miss alles']];
 function typo(l, t) {
   t = t.replace(/'/g, '’');
   if (l === 'fr') t = t.replace(/« /g, '«' + NB).replace(/ (»)/g, NB + '$1').replace(/ ([;:?!])/g, NB + '$1');
@@ -17,6 +17,8 @@ const T = { en: new Map(), de: new Map(), fr: new Map() };
 const rows = f => fs.readFileSync(path.join(here, f), 'utf8').split('\n').filter(Boolean).map(r => r.split('|'));
 ['t1.txt', 't2.txt', 't3.txt'].forEach(f => rows(f).forEach(c => { if (c.length !== 4) throw Error(f + ': ' + c.join('|')); LANGS.forEach((l, i) => T[l].set(byId.get(+c[0]), c[i + 1] === '-' ? '' : typo(l, c[i + 1]))); }));
 rows('extra.txt').forEach(c => LANGS.forEach((l, i) => T[l].set(c[0], typo(l, c[i + 1]))));
+/* گفته‌های راهنما: متن بومیِ هر زبان، نه ترجمه (voice-lines.py) */
+{ const V = JSON.parse(fs.readFileSync(path.join(here, 'voice-lines.json'), 'utf8')), M = new Function(fs.readFileSync(path.join(src, 'lines4.js'), 'utf8') + ';return MORVA_LINES')(); Object.keys(V).forEach(k => { if (!M[k]) throw Error('line ' + k); LANGS.forEach(l => T[l].set(M[k], typo(l, V[k][l]))); }); }
 const OOPS = { en: 'That did not work. Please try again.', de: 'Das hat nicht geklappt. Versuch es noch einmal.', fr: typo('fr', "Cela n'a pas marché. Réessaie.") };
 const missing = new Set();
 function tr(l, t, f) {
@@ -112,6 +114,7 @@ for (const l of LANGS) {
   F['spreads4.js'] = sp;
   let v = F['voice4.js']; const v1 = v.indexOf('  function tidy(t) {'), v2 = v.indexOf('  function joinResults'); v = v.slice(0, v1) + "  function tidy(t) { t = String(t || '').replace(/\\s+/g, ' ').trim(); return t.slice(0, 400); }\n" + v.slice(v2); F['voice4.js'] = rep(v, "r.lang = 'fa-IR'", `r.lang = '${STT[l]}'`);
   F['book4.js'] = rep(rep(F['book4.js'], "'عدد ' + ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده'][r]", { en: "'The number ' + r", de: "'Die Zahl ' + r", fr: "'Le nombre ' + r" }[l]), "SUIT4_[as][0] + 'ی نیامد", "SUIT4_[as][0] + 'ی نیامد");
+  F['orb4.js'] = rep(F['orb4.js'], "fetch('voice/' + id + '.mp3?v=3')", `fetch('voice/${l}/' + id + '.mp3')`);
   F['ios.js'] = rep(F['ios.js'], "return full ? o.weekday + ' ' + o.day + ' ' + o.month + ' ' + o.year : o.day + ' ' + o.month;", `return new Intl.DateTimeFormat('${loc}', full ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));`);
   let sh = F['sheet4.js']; sh = rep(sh, "c.direction = 'rtl'", "c.direction = 'ltr'", 2); sh = rep(sh, "o[3] === 'c' ? 'center' : 'right'", "o[3] === 'c' ? 'center' : 'left'"); sh = rep(sh, "o[3] === 'c' ? W / 2 : W - P", "o[3] === 'c' ? W / 2 : P"); sh = rep(sh, 'x = (W + tot) / 2 - (i % per + 1) * cw - (i % per) * gx', 'x = (W - tot) / 2 + (i % per) * (cw + gx)'); sh = rep(sh, "'art/t-fal.webp'", "'art/t-world.webp'"); sh = sh.replace("/[ا-ی]/.test(e.message)", 'e instanceof Error && !/undefined|null|not a/.test(e.message)'); F['sheet4.js'] = sh;
   let st = F['stage4.js']; if (l === 'en') st = rep(st, "</b> بار' + (S.ops.length", "</b> ' + (S.ops.length === 1 ? 'time' : 'times') + (S.ops.length"); F['stage4.js'] = st;

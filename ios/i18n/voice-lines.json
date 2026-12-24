@@ -1,0 +1,117 @@
+{
+ "hello": {
+  "en": "Hello. I'm Morva. I'll be with you from here to the end.",
+  "de": "Hallo. Ich bin Morva. Ich begleite dich, von hier bis zum Schluss.",
+  "fr": "Bonjour. Je suis Morva. Je reste avec toi, du début à la fin."
+ },
+ "back": {
+  "en": "Good to have you back.",
+  "de": "Schön, dass du wieder da bist.",
+  "fr": "Quel plaisir de te retrouver."
+ },
+ "sit": {
+  "en": "Find a comfortable seat, and hold your phone in both hands.",
+  "de": "Setz dich so hin, dass es bequem ist. Nimm das Handy in beide Hände.",
+  "fr": "Installe-toi, là où tu es bien. Prends ton téléphone au creux de tes mains."
+ },
+ "trust": {
+  "en": "There's no rush, and nothing to get right. Just be here.",
+  "de": "Wir haben Zeit. Du musst nichts leisten und nichts erklären. Sei einfach da.",
+  "fr": "Rien ne presse, et personne ne te juge ici. Sois là, simplement."
+ },
+ "cup": {
+  "en": "A cup that's already full has no room for an answer. Let's take five minutes to empty it.",
+  "de": "In ein volles Glas passt nichts mehr hinein, auch keine Antwort. Nehmen wir uns fünf Minuten und leeren es.",
+  "fr": "Une tasse pleine ne peut plus rien recevoir. Prenons cinq minutes, pour faire un peu de place."
+ },
+ "how": {
+  "en": "As the light and the pulse rise, breathe in. As they fade, let it go. You can close your eyes if you like.",
+  "de": "Wird das Licht heller und das Vibrieren stärker, atme ein. Wird es schwächer, atme aus. Du kannst die Augen auch schliessen.",
+  "fr": "Quand la lumière grandit et que la vibration monte, inspire. Quand elles s'éloignent, laisse aller. Tu peux fermer les yeux."
+ },
+ "drift": {
+  "en": "A thought came by? That's fine. Let it pass, and come back to your breath.",
+  "de": "Kommt ein Gedanke? Das ist ganz normal. Lass ihn weiterziehen, und komm zurück zum Atem.",
+  "fr": "Une pensée passe ? Laisse-la passer, comme un nuage. Et reviens à ton souffle."
+ },
+ "earth": {
+  "en": "With every breath out, let a little weight go. From your jaw, from your shoulders, down through your feet. The ground can hold it.",
+  "de": "Gib mit jedem Ausatmen etwas Gewicht ab. Im Kiefer, in den Schultern, bis in die Füsse. Der Boden trägt dich.",
+  "fr": "À chaque expiration, dépose un peu de ce que tu portes. Le visage se détend, les épaules descendent, les pieds se posent. La terre te porte."
+ },
+ "light": {
+  "en": "Imagine a warm light, just between your eyebrows. Let it sink slowly, all the way to your heart. That's where your question is.",
+  "de": "Stell dir ein warmes Licht vor, mitten auf der Stirn. Lass es langsam sinken, bis zum Herzen. Dort liegt deine Frage.",
+  "fr": "Imagine une lumière douce, au milieu du front. Elle descend lentement, jusqu'au cœur. C'est là que vit ta question."
+ },
+ "open": {
+  "en": "Don't hope for one answer. Don't fear another.",
+  "de": "Wünsch dir keine bestimmte Antwort, und fürchte auch keine.",
+  "fr": "N'attends pas une réponse. N'en redoute aucune."
+ },
+ "ask": {
+  "en": "So, what's on your mind? Say it in one sentence, the way you'd tell a good friend. Or write it down.",
+  "de": "Was beschäftigt dich? Sag es in einem Satz, so wie du es einer guten Freundin erzählen würdest. Oder schreib es auf.",
+  "fr": "Alors, qu'as-tu sur le cœur ? Dis-le en une phrase, comme à quelqu'un de proche. Ou bien écris-le."
+ },
+ "heard": {
+  "en": "I hear you. Keep your question close to your heart.",
+  "de": "Ich habe verstanden. Behalt deine Frage bei dir, ganz nah.",
+  "fr": "J'ai entendu. Garde ta question tout près de toi."
+ },
+ "silent": {
+  "en": "You don't have to say it. The cards will show us.",
+  "de": "Du musst es nicht aussprechen. Die Karten zeigen es uns.",
+  "fr": "Tu n'as rien à dire. Les cartes nous le montreront."
+ },
+ "who": {
+  "en": "Which of these feels like you?",
+  "de": "In welcher erkennst du dich wieder?",
+  "fr": "Laquelle te ressemble ?"
+ },
+ "mine": {
+  "en": "First, I'll shuffle the cards.",
+  "de": "Zuerst mische ich die Karten.",
+  "fr": "D'abord, c'est moi qui mélange."
+ },
+ "yours": {
+  "en": "Now it's your turn. Rest both thumbs on the screen. The harder you press, the faster they go.",
+  "de": "Jetzt bist du dran. Leg beide Daumen auf. Je fester du drückst, desto schneller geht es.",
+  "fr": "À toi maintenant. Pose tes deux pouces. Plus tu appuies, plus les cartes filent."
+ },
+ "cut": {
+  "en": "With your left thumb, cut the deck three times. From what you know… to what you don't.",
+  "de": "Heb mit dem linken Daumen dreimal ab. Vom Bekannten… ins Unbekannte.",
+  "fr": "Du pouce gauche, coupe trois fois. De ce que tu sais… vers ce que tu ignores."
+ },
+ "find": {
+  "en": "Let's see where your card is hiding.",
+  "de": "Schauen wir, wo deine Karte steckt.",
+  "fr": "Voyons où se cache ta carte."
+ },
+ "again": {
+  "en": "Once more… this time without your own card.",
+  "de": "Noch einmal… diesmal ohne deine eigene Karte.",
+  "fr": "Encore une fois… sans ta carte, à présent."
+ },
+ "gather": {
+  "en": "Pick up the piles, in whatever order feels right.",
+  "de": "Nimm die Stapel wieder auf, in der Reihenfolge, die sich richtig anfühlt.",
+  "fr": "Rassemble les tas, dans l'ordre qui te vient."
+ },
+ "fan": {
+  "en": "Slide your finger along the cards. When one calls you, draw it.",
+  "de": "Fahr mit dem Finger langsam über die Karten. Wenn dich eine anspricht, zieh sie.",
+  "fr": "Fais glisser ton doigt sur les cartes. Quand l'une t'appelle, tire-la."
+ },
+ "top": {
+  "en": "Touch the deck.",
+  "de": "Berühr das Deck.",
+  "fr": "Touche le jeu."
+ },
+ "see": {
+  "en": "This is your reading. Take all the time you need.",
+  "de": "Das sind deine Karten. Lass dir Zeit mit ihnen.",
+  "fr": "Voici ton tirage. Prends le temps de le regarder."
+ }
+}

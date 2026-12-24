@@ -12,6 +12,11 @@ enum Session {
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
         return String(data: d, encoding: .utf8)
     }
+    /// پیام به زبان همان اپ؛ در نسخهٔ خارجی زبانِ گوشی.
+    private static func say(_ fa: String, _ en: String, _ de: String, _ fr: String) -> String {
+        guard Bundle.main.object(forInfoDictionaryKey: "MorvaWeb") as? String == "web-world" else { return fa }
+        switch Bundle.main.preferredLocalizations.first?.prefix(2) { case "de": return de; case "fr": return fr; default: return en }
+    }
     static func clear() { SecItemDelete(query as CFDictionary) }
     private static func save(_ t: String) {
         clear()
@@ -31,7 +36,7 @@ enum Session {
             let (d, _) = try await URLSession.shared.data(for: r)
             let j = try JSONSerialization.jsonObject(with: d) as? [String: Any]
             if let t = j?["token"] as? String { save(t); return (t, "") }
-            return ("", j?["msg"] as? String ?? "سرور پاسخ درستی نداد.")
-        } catch { return ("", "به اینترنت یا سرور نرسیدم.") }
+            return ("", j?["msg"] as? String ?? say("سرور پاسخ درستی نداد.", "The server gave no valid answer.", "Der Server hat nicht richtig geantwortet.", "Le serveur n’a pas répondu correctement."))
+        } catch { return ("", say("به اینترنت یا سرور نرسیدم.", "No connection to the internet or the server.", "Keine Verbindung zum Internet oder zum Server.", "Pas de connexion à internet ou au serveur.")) }
     }
 }
