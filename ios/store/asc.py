@@ -34,6 +34,14 @@ def new(path, t, attrs, soft=False, inc=None, **r):
     if attrs is not None: b['data']['attributes'] = attrs
     if inc: b['included'] = inc
     return call('POST', path, b, soft)
+def upload(path, t, f, r):
+    d = open(f, 'rb').read(); j = new(path, t, {'fileName': hashlib.md5(d).hexdigest()[:12] + '.jpg', 'fileSize': len(d)}, **r)
+    if not j: return
+    for o in j['data']['attributes']['uploadOperations']:
+        urllib.request.urlopen(urllib.request.Request(o['url'], method=o['method'], data=d[o['offset']:o['offset'] + o['length']], headers={h['name']: h['value'] for h in o['requestHeaders']}), timeout=120).read()
+    put(t, j['data']['id'], {'uploaded': True, 'sourceFileChecksum': hashlib.md5(d).hexdigest()})
+def mark(f): return hashlib.md5(open(f, 'rb').read()).hexdigest()[:12] + '.jpg'
+PIC = os.path.join(os.path.dirname(__file__), 'pics')
 for l, x in T.items():                                    # Längen prüfen, bevor irgendetwas gesendet wird
     assert len(x['subtitle']) <= 30 and len(x['keywords']) <= 100 and len(x['promo']) <= 170 and len(x['description']) <= 4000, l
     for k, (n, d) in x['items'].items(): assert 2 <= len(n) <= 30 and len(d) <= 45 and k in PRICE, (l, k, len(d))
@@ -62,6 +70,17 @@ for l, x in T.items():
     a = {'description': x['description'], 'keywords': x['keywords'], 'promotionalText': x['promo'], 'supportUrl': P + 'support.html?l=' + l[:2]}
     if l in have: put('appStoreVersionLocalizations', have[l], a)
     else: new('/v1/appStoreVersionLocalizations', 'appStoreVersionLocalizations', dict(a, locale=l), appStoreVersion=rel('appStoreVersions', ver['id']))
+for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations"):
+    l = x['attributes']['locale']; fs = sorted(glob.glob(f'{PIC}/{l}/*.jpg'))
+    if not fs: continue
+    sets = [z for z in every(f"/v1/appStoreVersionLocalizations/{x['id']}/appScreenshotSets") if z['attributes']['screenshotDisplayType'] == 'APP_IPHONE_67']
+    sid = sets[0]['id'] if sets else new('/v1/appScreenshotSets', 'appScreenshotSets', {'screenshotDisplayType': 'APP_IPHONE_67'}, appStoreVersionLocalization=rel('appStoreVersionLocalizations', x['id']))['data']['id']
+    old = every(f'/v1/appScreenshotSets/{sid}/appScreenshots')
+    if [z['attributes']['fileName'] for z in old] != [mark(f) for f in fs] or any((z['attributes'].get('assetDeliveryState') or {}).get('state') == 'FAILED' for z in old):
+        for z in old: call('DELETE', '/v1/appScreenshots/' + z['id'])
+        for f in fs: upload('/v1/appScreenshots', 'appScreenshots', f, {'appScreenshotSet': rel('appScreenshotSets', sid)})
+        time.sleep(15)
+    print('Bilder', l, [(z['attributes'].get('assetDeliveryState') or {}).get('state') for z in every(f'/v1/appScreenshotSets/{sid}/appScreenshots')])
 terr = [t['id'] for t in every('/v1/territories?limit=200')]; sell = [t for t in terr if t != 'CHN']; print('Länder', len(terr), 'ohne CHN', len(sell))
 if not (call('GET', f'/v1/appPriceSchedules/{APP}/manualPrices', soft=True) or {}).get('data'):
     p0 = [p for p in every(f'/v1/apps/{APP}/appPricePoints?filter[territory]=CHE&limit=200') if float(p['attributes']['customerPrice']) == 0][0]['id']
@@ -82,6 +101,8 @@ for k, chf in PRICE.items():
         else: new('/v1/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', {'locale': l, 'name': n, 'description': d}, inAppPurchaseV2=rel('inAppPurchases', i))
     if not call('GET', f'/v2/inAppPurchases/{i}/inAppPurchaseAvailability', soft=True):
         new('/v1/inAppPurchaseAvailabilities', 'inAppPurchaseAvailabilities', {'availableInNewTerritories': True}, inAppPurchase=rel('inAppPurchases', i), availableTerritories={'data': [{'type': 'territories', 'id': t} for t in sell]})
+    pic = f"{PIC}/{k.rstrip('0123456789')}.jpg"; shot = call('GET', f'/v2/inAppPurchases/{i}/appStoreReviewScreenshot', soft=True)
+    if not (shot and shot.get('data')): upload('/v1/inAppPurchaseAppStoreReviewScreenshots', 'inAppPurchaseAppStoreReviewScreenshots', pic, {'inAppPurchaseV2': rel('inAppPurchases', i)})
     def price(i):
         j = call('GET', f'/v1/inAppPurchasePriceSchedules/{i}/manualPrices?include=inAppPurchasePricePoint,territory', soft=True) or {}
         return [(z['relationships']['territory']['data']['id'], [q['attributes']['customerPrice'] for q in j.get('included', []) if q['id'] == z['relationships']['inAppPurchasePricePoint']['data']['id']][0]) for z in j.get('data') or []]
