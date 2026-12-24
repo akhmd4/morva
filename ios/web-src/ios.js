@@ -1,0 +1,52 @@
+/* مُروا · پل آیفون. پیش از همهٔ فایل‌ها بار می‌شود و جای کتابخانهٔ تلگرام را می‌گیرد. */
+(function () {
+  'use strict';
+  var I = window.__MORVA_IOS__ || { token: '', message: '' }, API = 'https://script.google.com/', KEY = 'morva_ai_ok';
+  function post(o) { try { window.webkit.messageHandlers.morva.postMessage(o); } catch (e) {} }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data };
+  window.Telegram = { WebApp: { initData: I.token, initDataUnsafe: {}, platform: 'ios', version: '8.0', ready: function () {}, expand: function () {}, isVersionAtLeast: function () { return true; }, HapticFeedback: { impactOccurred: function (k) { window.MorvaIOS.hap(0.6, k); } } } };
+  window.addEventListener('error', function (e) { post({ t: 'log', s: String(e.message) + ' @' + String(e.filename).split('/').pop() + ':' + e.lineno }); });
+  try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: function () { post({ t: 'awake', on: true }); return Promise.resolve({ release: function () { post({ t: 'awake', on: false }); return Promise.resolve(); }, addEventListener: function () {} }); } } }); } catch (e) {}
+
+  /* ── سرور: نشان آیفون به جای ورود تلگرام؛ هوش مصنوعی فقط با اجازه ── */
+  var AI = { interpret: 1, interpret4: 1, daily_read: 1, stt4: 1 }, real = window.fetch.bind(window);
+  function reply(o) { return Promise.resolve(new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } })); }
+  window.fetch = function (u, o) {
+    if (typeof u !== 'string' || u.indexOf(API) !== 0) return real(u, o);
+    var b = JSON.parse(o.body), a = b.req && b.req.action;
+    if (a === 'share') { share(); return reply({ ok: true }); }
+    if (AI[a] && get(KEY) !== '1') { consent(); return reply({ ok: false, error: 'consent', msg: 'برای این کار اجازهٔ تو لازم است. پس از انتخاب، دوباره بزن.' }); }
+    b.auth = { ios: I.token }; o.body = JSON.stringify(b); return real(u, o);
+  };
+  function share() { var r = document.getElementById('reading'), s = r ? r.innerText.trim() : ''; post({ t: 'share', s: 'فال مُروا\n\n' + s.slice(0, 6000) + '\n\nبرای سرگرمی و تأمل شخصی.' }); }
+
+  /* ── برگه‌ها ── */
+  function sheet(title, paras, btns) {
+    var old = document.getElementById('ios-sheet'); if (old) old.remove();
+    var w = document.createElement('div'), p = document.createElement('div'), h = document.createElement('h2'); w.id = 'ios-sheet'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); h.id = 'ios-h'; w.setAttribute('aria-labelledby', 'ios-h');
+    h.textContent = title; p.className = 'p'; p.appendChild(h);
+    paras.forEach(function (t) { var e = document.createElement('p'); e.textContent = t; p.appendChild(e); });
+    btns.forEach(function (b, i) { var e = document.createElement('button'); e.type = 'button'; e.textContent = b[0]; e.className = i ? 'q' : 'g'; e.onclick = function () { w.remove(); b[1](); }; p.appendChild(e); });
+    w.appendChild(p); document.body.appendChild(w); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true });
+  }
+  function consent() {
+    sheet('اجازه برای تفسیر', ['برای نوشتن تفسیر، کارت‌ها و پرسشی که می‌نویسی به OpenAI فرستاده می‌شود. اگر OpenAI جواب ندهد، همان‌ها به Google Gemini می‌رود.', 'اگر به جای نوشتن حرف بزنی، صدایت فقط برای نوشته شدن به Google Gemini می‌رود.', 'نام، شماره و مکانت گرفته نمی‌شود. بهتر است در پرسش نام کامل کسی را ننویسی.', 'بی این اجازه هم می‌توانی کارت بکشی و معنای کارت‌ها را ببینی.'],
+      [['اجازه می‌دهم', function () { set(KEY, '1'); }], ['بدون هوش مصنوعی', function () { set(KEY, '0'); }]]);
+  }
+  function data() {
+    var on = get(KEY) === '1';
+    sheet('حریم خصوصی و داده‌ها', ['مُروا بدون نام و بدون حساب کار می‌کند. سرور فقط یک شناسهٔ تصادفی، کارت‌ها و تفسیر فال‌هایت را نگه می‌دارد و پس از ۳۰ روز پاک می‌کند.', 'متن پرسش ذخیره نمی‌شود و تبلیغ و ردیابی نداریم.', 'هوش مصنوعی: ' + (on ? 'روشن است.' : 'خاموش است.')],
+      [['بستن', function () {}], [on ? 'اجازهٔ هوش مصنوعی را پس می‌گیرم' : 'اجازهٔ هوش مصنوعی', on ? function () { set(KEY, '0'); } : consent], ['همهٔ داده‌هایم را پاک کن', wipe]]);
+  }
+  function wipe() {
+    sheet('همه چیز پاک شود؟', ['همهٔ فال‌ها از سرور و همهٔ تنظیم‌ها از این گوشی پاک می‌شود. برگشت ندارد.'], [['نه، نگه دار', function () {}], ['بله، پاک کن', function () {
+      real(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { ios: I.token }, req: { action: 'erase' } }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; try { localStorage.clear(); } catch (e) {} post({ t: 'reset' }); }).catch(function () { sheet('پاک نشد', ['به سرور نرسیدم. چیزی پاک نشده است.'], [['باشه', function () {}]]); });
+    }]]);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var m = document.getElementById('ios-msg'); if (m && I.message) m.textContent = I.message; var r = document.getElementById('ios-retry'); if (r) r.onclick = window.MorvaIOS.retry; var d = document.getElementById('ios-data'); if (d) d.onclick = data;
+    if (I.token && get(KEY) === null) consent();
+  });
+})();

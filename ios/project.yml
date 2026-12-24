@@ -1,0 +1,47 @@
+name: Morva
+options: { bundleIdPrefix: com.akhmd4, deploymentTarget: { iOS: "16.0" }, developmentLanguage: fa }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Morva:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Assets.xcassets
+      - path: build/web
+        type: folder
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: مُروا
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [fa]
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: اگر بخواهی به جای نوشتن حرف بزنی، صدایت برای نوشته شدن فرستاده می‌شود و نگه داشته نمی‌شود.
+        UILaunchScreen: { UIColorName: Night }
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.akhmd4.morva
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  MorvaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Morva }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.akhmd4.morva.uitests, ENABLE_USER_SCRIPT_SANDBOXING: NO } }
+schemes:
+  Morva:
+    build: { targets: { Morva: all, MorvaUITests: [test] } }
+    test: { targets: [MorvaUITests] }
+    archive: { config: Release }

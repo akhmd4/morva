@@ -1,0 +1,50 @@
+name: ios
+on: { push: { branches: [ios] } }
+permissions: { contents: write }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt erzeugen
+        run: |
+          mkdir -p out; { sw_vers; xcodebuild -version; } | tee out/env.txt
+          python3 ios/build-web.py | tee -a out/env.txt
+          command -v xcodegen || brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Simulator-Test
+        id: test
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];x=[v for k in sorted(d) if 'iOS' in k for v in d[k] if v['name'].startswith('iPhone')];print(x[-1]['udid'])")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          cd ios && TEST_RUNNER_SHOTS=/tmp/morva-shots xcodebuild test -project Morva.xcodeproj -scheme Morva -destination "id=$DEV" -derivedDataPath build/dd 2>&1 | tee /tmp/test.log | grep -E "error|warning: |Test Case|TEST|MORVA-JS|نبود" | tail -80 > ../out/test.txt
+      - name: Archivieren und zu TestFlight laden
+        if: steps.test.outcome == 'success'
+        id: upload
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KID: ""            # Key-ID des Schlüssels im Secret (nicht geheim)
+          ISS: 76e3e2ba-00d0-4e83-b306-756069bc0e4b
+          TEAM: G83B25MHK4
+        run: |
+          set -o pipefail
+          if [ -z "$P8" ] || [ -z "$KID" ]; then echo "SCHLÜSSEL FEHLT: kein Upload" | tee out/upload.txt; exit 0; fi
+          umask 077; K="$RUNNER_TEMP/k.p8"; trap 'rm -f "$K"' EXIT; printf '%s\n' "$P8" > "$K"
+          A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS")
+          cd ios
+          xcodebuild archive -project Morva.xcodeproj -scheme Morva -destination 'generic/platform=iOS' -archivePath build/Morva.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${A[@]}" 2>&1 | grep -E "error|warning: |ARCHIVE" | tail -40 > ../out/upload.txt
+          python3 -c "import plistlib,os;plistlib.dump({'method':'app-store-connect','destination':'upload','signingStyle':'automatic','teamID':os.environ['TEAM'],'uploadSymbols':True,'manageAppVersionAndBuildNumber':False},open('build/e.plist','wb'))"
+          xcodebuild -exportArchive -archivePath build/Morva.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x "${A[@]}" 2>&1 | grep -vE "^$" | tail -40 >> ../out/upload.txt
+      - name: Bericht in Branch ios-ci
+        if: always()
+        run: |
+          echo "test=${{ steps.test.outcome }} upload=${{ steps.upload.outcome }} run=$GITHUB_RUN_NUMBER sha=$GITHUB_SHA" > out/result.txt
+          mkdir -p out/shots; for f in /tmp/morva-shots/*.png; do [ -f "$f" ] && sips -Z 1100 -s format jpeg "$f" --out "out/shots/$(basename "$f" .png).jpg" >/dev/null; done; tail -c 15000 /tmp/test.log > out/test-tail.txt 2>/dev/null || true
+          cd out; git init -q -b ios-ci; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ios-ci
+      - if: steps.test.outcome == 'failure' || steps.upload.outcome == 'failure'
+        run: exit 1
