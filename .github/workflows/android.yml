@@ -24,7 +24,7 @@ jobs:
         run: |
           exec > >(tee out/emu.txt) 2>&1; set -x
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          ls -la /dev/kvm; df -h / | tail -1; S=$ANDROID_HOME/cmdline-tools/latest/bin; IMG='system-images;android-35;google_apis;x86_64'
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME; S=$ANDROID_HOME/cmdline-tools/latest/bin; IMG='system-images;android-35;google_apis;x86_64'
           "$S/sdkmanager" "$IMG" emulator platform-tools 2>&1 | tail -3; echo no | "$S/avdmanager" create avd -n t -k "$IMG" -d pixel_6 --force
           "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
           A=$ANDROID_HOME/platform-tools/adb; timeout 400 "$A" wait-for-device; timeout 400 sh -c "until [ \"\$($A shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
