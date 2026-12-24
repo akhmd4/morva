@@ -104,14 +104,13 @@ var MorvaLive = (function () {
     gl.viewport(0, cv.height - H, W, H); gl.disable(gl.BLEND); [A, N, D].forEach(function (t, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t.t); });
     gl.uniform2f(U.t, tx, ty); gl.uniform3fv(U.deep, o.deep); gl.uniform2f(U.a, 1, H / W); gl.uniform1f(U.k, o.grain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     var c = r.getContext('2d'); c.clearRect(0, 0, W, H); c.drawImage(cv, 0, 0, W, H, 0, 0, W, H);
-    if (o.turn) o.w.style.transform = 'perspective(900px) rotateX(' + (-ty * o.turn).toFixed(2) + 'deg) rotateY(' + (tx * o.turn).toFixed(2) + 'deg)';
     if (!o.w.classList.contains('on')) o.w.classList.add('on');
   }
   /** img = عکس ثابت؛ name = art/<name>.webp + art/<name>-n.webp ؛ stone = emerald | lapis */
   function attach(img, name, stone, opt) {
     if (!img || img.dataset.live) return; opt = opt || {}; img.dataset.live = 1; if (!init()) return;
     var w, c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); if (img.tagName === 'IMG') { w = document.createElement('span'); img.parentNode.insertBefore(w, img); w.appendChild(img); } else w = img; w.classList.add('live'); w.appendChild(c);
-    items.push({ w: w, cv: c, at: performance.now(), seen: performance.now(), c: 'art/' + name + '.webp', n: 'art/' + name + '-n.webp', d: 'art/' + stone + '.webp', deep: stone === 'emerald' ? [.10, .95, .46] : [.20, .38, 1.], turn: opt.turn || 0, grain: opt.grain || 46, max: opt.max || 760 }); kick();
+    items.push({ w: w, cv: c, at: performance.now(), seen: performance.now(), c: 'art/' + name + '.webp', n: 'art/' + name + '-n.webp', d: 'art/' + stone + '.webp', deep: stone === 'emerald' ? [.10, .95, .46] : [.20, .38, 1.], grain: opt.grain || 46, max: opt.max || 760 }); kick();
   }
   function focus(v) { FM = v == null ? 0 : 1; if (v != null) FV = v; kick(); }
   return { focus: focus, attach: attach, ground: ground, tilt: tilt, _t: function (x, y) { hasT = true; sx = tx = x; sy = ty = y; }, _on: function () { return !dead && items.length; } };
