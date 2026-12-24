@@ -120,3 +120,10 @@ body .bar{height:2px;border-radius:0;background:rgba(214,180,110,.25)}body .bar:
 .mean blockquote{margin:14px 0 0;font:400 18px/2 MorvaTitle,Vazirmatn,sans-serif;color:#e3c58a}
 .mean cite{display:block;font:13px/2 Vazirmatn,sans-serif;color:var(--mut)}
 .mean .linkbtn{margin-top:4px}
+
+/* دنیای حافظ: زمرد و فیروزه؛ دنیای تاروت همان لاجورد شب است */
+body[data-s=s-hz],body[data-s=s-hzbook]{--navy:#05211f;--lapis:#0f4a45;--glass:rgba(16,74,68,.30);--line:rgba(214,186,120,.28);--mut:#9fc0b8;background:radial-gradient(120% 60% at 50% -12%,#14695f 0%,rgba(12,70,64,.38) 45%,transparent 72%),linear-gradient(#06262a,#021312 70%);background-attachment:fixed}
+body[data-s=s-play]:has(#s-play .hzr){--navy:#05211f;--lapis:#0f4a45;--glass:rgba(16,74,68,.30);--line:rgba(214,186,120,.28);--mut:#9fc0b8;background:radial-gradient(120% 60% at 50% -12%,#14695f 0%,rgba(12,70,64,.38) 45%,transparent 72%),linear-gradient(#06262a,#021312 70%);background-attachment:fixed}
+body .bk .cov{background:#04302c}body .hza{background:#06302d url(art/band-h.webp) 50% 0/cover}
+.home .tile.obj .ic img{border-radius:5px}
+body[data-s=s-play] .hzr .player{background:rgba(4,34,32,.95)}
