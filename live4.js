@@ -27,7 +27,7 @@ var MorvaLive = (function () {
     'vec2 L=vec2(.5+t.x*.46,a.y*(.24+t.y*.30)),r=(vec2(x,y)-.35)*.22,q=p+r-L;float D=length(q*vec2(1.,.82)),g=exp(-D*D*4.2),h=exp(-D*1.55);' +
     'vec3 o=deep*vec3(.030,.034,.040)+A*(.055+.40*g+.10*h)+B*deep*(.62*g+.10*h)+deep*g*.075;o+=pow(x,2.4)*deep*g*.55;' +
     'vec2 S=p-L-vec2(.16,.10);o+=vec3(1.,.86,.55)*pow(max(y-.42,0.),1.6)*exp(-dot(S,S)*9.)*.5;' +
-    'float M=max(o.g,o.b),K=deep.b>deep.g?.80:.30;o*=K/(K+M);if(deep.g>deep.b)o.rb*=vec2(.55,.92);o*=mix(1.,.72,smoothstep(.35,1.,v.y));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(o+(n-.5)/200.,1.);}';
+    'float M=max(o.g,o.b),K=deep.b>deep.g?.85:.60;o*=K/(K+M);if(deep.g>deep.b)o.rb*=vec2(.6,.95);o*=mix(1.,.72,smoothstep(.35,1.,v.y));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(o+(n-.5)/200.,1.);}';
   var bgs = null;
   function program(f) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw 0; return p; }
   function world() { var b = document.body; return b.dataset.ed === 'hafez' || /^s-hz/.test(b.dataset.s || '') || (b.dataset.s === 's-play' && !!document.querySelector('#s-play .hzr')) ? 'emerald' : 'lapis'; }
