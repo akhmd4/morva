@@ -1,0 +1,92 @@
+"""App Store Connect: Texte, Alterseinstufung, Preise und Käufe von Tarot Morva. Wiederholbar; reicht NICHTS zur Prüfung ein."""
+import json, os, sys, time, urllib.request, urllib.error, urllib.parse, hashlib, glob, jwt
+APP, BID, B = '6851740866', 'com.akhmd4.morva', 'https://api.appstoreconnect.apple.com'
+P = 'https://akhmd4.github.io/morva/'
+T = json.load(open(os.path.join(os.path.dirname(__file__), 'texts.json'), encoding='utf8'))
+PRICE = {'main1': 2, 'main3': 5, 'tarot1': 1, 'tarot3': 2.5, 'daily7': 1, 'daily30': 3}   # CHF
+key = open(sys.argv[1]).read(); bad = 0
+def tok(): return jwt.encode({'iss': os.environ['ISS'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'}, key, algorithm='ES256', headers={'kid': os.environ['KID']})
+def call(m, path, body=None, soft=False):
+    global bad
+    r = urllib.request.Request(path if path.startswith('http') else B + path, method=m, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + tok(), 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as x: t = x.read(); return json.loads(t) if t else {}
+    except urllib.error.HTTPError as e:
+        t = e.read().decode('utf8', 'ignore')
+        try: t = ' | '.join(f"{x.get('code')}: {x.get('detail')}" for x in json.loads(t)['errors'])
+        except Exception: t = t[:300]
+        if not soft: bad += 1
+        print('FEHLER' if not soft else '  (weich)', m, path.split('?')[0][-90:], e.code, t[:700]); return None
+def every(path):
+    out = []
+    while path:
+        j = call('GET', path)
+        if not j: break
+        out += j['data']; path = j.get('links', {}).get('next')
+    return out
+def rel(t, i): return {'data': {'type': t, 'id': i}}
+def put(t, i, attrs, **r):
+    d = {'type': t, 'id': i, 'attributes': attrs}
+    if r: d['relationships'] = r
+    return call('PATCH', f'/v1/{t}/{i}', {'data': d})
+def new(path, t, attrs, soft=False, inc=None, **r):
+    b = {'data': {'type': t, 'relationships': r}}
+    if attrs is not None: b['data']['attributes'] = attrs
+    if inc: b['included'] = inc
+    return call('POST', path, b, soft)
+for l, x in T.items():                                    # Längen prüfen, bevor irgendetwas gesendet wird
+    assert len(x['subtitle']) <= 30 and len(x['keywords']) <= 100 and len(x['promo']) <= 170 and len(x['description']) <= 4000, l
+    for k, (n, d) in x['items'].items(): assert 2 <= len(n) <= 30 and len(d) <= 45 and k in PRICE, (l, k, len(d))
+if key == 'x': sys.exit('Längen ok')
+app = call('GET', '/v1/apps/' + APP)
+if not app or app['data']['attributes']['bundleId'] != BID: sys.exit('falsche App')
+put('apps', APP, {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'})
+info = [i for i in every(f'/v1/apps/{APP}/appInfos') if i['attributes'].get('state', i['attributes'].get('appStoreState')) != 'READY_FOR_DISTRIBUTION'][0]['id']
+put('appInfos', info, {}, primaryCategory=rel('appCategories', 'ENTERTAINMENT'), secondaryCategory=rel('appCategories', 'LIFESTYLE'))
+have = {x['attributes']['locale']: x['id'] for x in every(f'/v1/appInfos/{info}/appInfoLocalizations')}
+for l, x in T.items():
+    a = {'name': 'Tarot Morva', 'subtitle': x['subtitle'], 'privacyPolicyUrl': P + 'privacy.html?l=' + l[:2]}
+    if l in have: put('appInfoLocalizations', have[l], a)
+    else: new('/v1/appInfoLocalizations', 'appInfoLocalizations', dict(a, locale=l), appInfo=rel('appInfos', info))
+age = call('GET', f'/v1/appInfos/{info}/ageRatingDeclaration')['data']
+cur = age['attributes']; print('Alter-Felder:', ', '.join(sorted(cur)))
+want = {k: 'NONE' for k in ['alcoholTobaccoOrDrugUseOrReferences', 'contests', 'gamblingSimulated', 'gunsOrOtherWeapons', 'medicalOrTreatmentInformation', 'profanityOrCrudeHumor', 'sexualContentGraphicAndNudity', 'matureOrSuggestiveThemes', 'violenceRealistic', 'violenceRealisticProlongedGraphicOrSadistic']}
+want.update({k: 'INFREQUENT' for k in ['sexualContentOrNudity', 'horrorOrFearThemes', 'violenceCartoonOrFantasy']})   # klassische Kartenbilder
+want.update({k: False for k in ['advertising', 'ageAssurance', 'gambling', 'healthOrWellnessTopics', 'lootBox', 'messagingAndChat', 'parentalControls', 'unrestrictedWebAccess', 'userGeneratedContent', 'socialMedia', 'socialMediaAgeRestricted']})
+want['ageRatingOverrideV2'] = 'EIGHTEEN_PLUS'
+put('ageRatingDeclarations', age['id'], {k: v for k, v in want.items() if k in cur})
+ver = [v for v in every(f'/v1/apps/{APP}/appStoreVersions') if v['attributes']['platform'] == 'IOS'][0]
+put('appStoreVersions', ver['id'], {'copyright': '2026 Amir Khosravi', 'releaseType': 'MANUAL', 'versionString': '1.0.0'})
+have = {x['attributes']['locale']: x['id'] for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")}
+for l, x in T.items():
+    a = {'description': x['description'], 'keywords': x['keywords'], 'promotionalText': x['promo'], 'supportUrl': P + 'support.html?l=' + l[:2]}
+    if l in have: put('appStoreVersionLocalizations', have[l], a)
+    else: new('/v1/appStoreVersionLocalizations', 'appStoreVersionLocalizations', dict(a, locale=l), appStoreVersion=rel('appStoreVersions', ver['id']))
+terr = [t['id'] for t in every('/v1/territories?limit=200')]; sell = [t for t in terr if t != 'CHN']; print('Länder', len(terr), 'ohne CHN', len(sell))
+if not call('GET', f'/v1/apps/{APP}/appPriceSchedule/baseTerritory', soft=True):
+    p0 = [p for p in every(f'/v1/apps/{APP}/appPricePoints?filter[territory]=CHE&limit=200') if float(p['attributes']['customerPrice']) == 0][0]['id']
+    new('/v1/appPriceSchedules', 'appPriceSchedules', None, inc=[{'type': 'appPrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'appPricePoint': rel('appPricePoints', p0)}}], app=rel('apps', APP), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'appPrices', 'id': '${p}'}]}); print('App gratis')
+if not call('GET', f'/v1/apps/{APP}/appAvailabilityV2', soft=True):
+    new('/v2/appAvailabilities', 'appAvailabilities', {'availableInNewTerritories': True}, inc=[{'type': 'territoryAvailabilities', 'id': '${%s}' % t, 'attributes': {'available': t != 'CHN'}, 'relationships': {'territory': rel('territories', t)}} for t in terr], app=rel('apps', APP), territoryAvailabilities={'data': [{'type': 'territoryAvailabilities', 'id': '${%s}' % t} for t in terr]})
+iaps = {x['attributes']['productId']: x for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200')}
+for k, chf in PRICE.items():
+    pid = BID + '.' + k; x = iaps.get(pid)
+    if not x:
+        r = new('/v2/inAppPurchases', 'inAppPurchases', {'name': 'Morva ' + T['en-GB']['items'][k][0], 'productId': pid, 'inAppPurchaseType': 'CONSUMABLE', 'reviewNote': 'Consumable. Opens the reading(s) named here inside the app. The first three readings are free, then this offer appears before a reading starts.'}, app=rel('apps', APP))
+        if not r: continue
+        x = r['data']
+    i = x['id']; have = {y['attributes']['locale']: y['id'] for y in every(f'/v2/inAppPurchases/{i}/inAppPurchaseLocalizations')}
+    for l in T:
+        n, d = T[l]['items'][k]
+        if l in have: put('inAppPurchaseLocalizations', have[l], {'name': n, 'description': d})
+        else: new('/v1/inAppPurchaseLocalizations', 'inAppPurchaseLocalizations', {'locale': l, 'name': n, 'description': d}, inAppPurchaseV2=rel('inAppPurchases', i))
+    if not call('GET', f'/v2/inAppPurchases/{i}/inAppPurchaseAvailability', soft=True):
+        new('/v1/inAppPurchaseAvailabilities', 'inAppPurchaseAvailabilities', {'availableInNewTerritories': True}, inAppPurchase=rel('inAppPurchases', i), availableTerritories={'data': [{'type': 'territories', 'id': t} for t in sell]})
+    if not call('GET', f'/v2/inAppPurchases/{i}/iapPriceSchedule/baseTerritory' if False else f'/v1/inAppPurchasePriceSchedules/{i}/baseTerritory', soft=True):
+        pts = every(f'/v2/inAppPurchases/{i}/pricePoints?filter[territory]=CHE&limit=8000')
+        if pts:
+            p = min(pts, key=lambda q: abs(float(q['attributes']['customerPrice']) - chf)); print(k, 'CHF', p['attributes']['customerPrice'], 'Erlös', p['attributes'].get('proceeds'))
+            new('/v1/inAppPurchasePriceSchedules', 'inAppPurchasePriceSchedules', None, inc=[{'type': 'inAppPurchasePrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'inAppPurchasePricePoint': rel('inAppPurchasePricePoints', p['id']), 'inAppPurchaseV2': rel('inAppPurchases', i)}}], inAppPurchase=rel('inAppPurchases', i), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'inAppPurchasePrices', 'id': '${p}'}]})
+for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'): print(x['attributes']['productId'], x['attributes']['state'])
+for x in every(f'/v1/builds?filter[app]={APP}&limit=5'): print('Build', x['attributes']['version'], x['attributes']['processingState'])
+print('Fehler:', bad); sys.exit(1 if bad else 0)

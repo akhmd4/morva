@@ -1,0 +1,21 @@
+name: store
+on: { push: { branches: [ios], paths: ['ios/store/**', '.github/workflows/store.yml'] } }
+permissions: { contents: write }
+concurrency: { group: store }
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: App Store Connect füllen
+        id: s
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}", KID: "896MQFF583", ISS: 76e3e2ba-00d0-4e83-b306-756069bc0e4b }
+        run: |
+          set -o pipefail; mkdir -p out; umask 077; K="$RUNNER_TEMP/k.p8"; trap 'rm -f "$K"' EXIT
+          pip install -q "pyjwt[crypto]"; python3 ios/key.py "$K" >/dev/null; python3 ios/store/asc.py "$K" 2>&1 | tee out/store.txt
+      - name: Bericht
+        if: always()
+        run: |
+          cd out; git init -q -b ios-store; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "store $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ios-store
