@@ -39,7 +39,7 @@ jobs:
           cd ios
           python3 -c "import plistlib,os;plistlib.dump({'method':'app-store-connect','destination':'upload','signingStyle':'automatic','teamID':os.environ['TEAM'],'uploadSymbols':True,'manageAppVersionAndBuildNumber':False},open('build/e.plist','wb'))"
           rc=0; for S in Morva Hafez World; do echo "== $S" >> ../out/upload.txt
-          xcodebuild archive -project Morva.xcodeproj -scheme $S -destination 'generic/platform=iOS' -archivePath build/$S.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${A[@]}" 2>&1 | grep -E "error|warning: |ARCHIVE" | tail -40 >> ../out/upload.txt || rc=1
+          xcodebuild archive -project Morva.xcodeproj -scheme $S -destination 'generic/platform=iOS' -archivePath build/$S.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error|ARCHIVE" | tail -40 >> ../out/upload.txt || rc=1
           xcodebuild -exportArchive -archivePath build/$S.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x$S "${A[@]}" 2>&1 | grep -vE "^$" | tail -40 >> ../out/upload.txt || rc=1; done; exit $rc
       - name: Bericht in Branch ios-ci
         if: always()
