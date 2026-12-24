@@ -8,12 +8,15 @@ shutil.rmtree(out, ignore_errors=True); (out / 'fonts').mkdir(parents=True)
 def rep(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}× statt {n}×: {a[:80]}'
     return s.replace(a, b)
-JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'live4.js', 'sheet4.js', 'hafez4.js']
+JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'live4.js', 'prelude4.js', 'sheet4.js', 'hafez4.js']
 for f in JS: shutil.copy(src / f, out / f)
 for f in ['apple-touch-icon.png']: shutil.copy(src / f, out / f)
 for d in ['cards', 'voice', 'art', 'hz']:
-    if d not in {'tarot': ['hz'], 'hafez': ['cards', 'voice']}.get(ed, []): shutil.copytree(src / d, out / d)
+    if d not in {'tarot': ['hz'], 'hafez': ['cards']}.get(ed, []): shutil.copytree(src / d, out / d)
 for p in {'tarot': 'hafez hafez-x hafez-x-n hafez-s gem-hafez gem-hafez-n logo-hafez seal-h emerald-bg emerald t-hfz band-h lining'.split(), 'hafez': 'back back-x back-x-n back-s gem-tarot gem-tarot-n logo-tarot seal lapis-bg lapis t-fal band'.split()}.get(ed, []): (out / 'art' / (p + '.webp')).unlink()
+if ed == 'hafez':
+    for f in (out / 'voice').glob('*.mp3'):
+        if f.stem[2:] not in 'hello sit trust back cup how drift earth light open'.split(): f.unlink()
 for f in ['lux4.css', 'lux4.js']: shutil.copy(src / f, out / f)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)

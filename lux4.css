@@ -94,12 +94,11 @@ body .hzr .player{background:rgba(6,12,38,.94)}body .pp{background:var(--satin);
 body .bar{height:2px;border-radius:0;background:rgba(214,180,110,.25)}body .bar::after{content:"";position:absolute;inset:-16px 0}
 
 /* آیین و میز بُر */
-.scene{background:radial-gradient(90% 55% at 50% 42%,#142a78,#081134 58%,#03061a)}
 .ch button{border-radius:14px;background:none}.ch button[aria-pressed=true]{background:var(--satin);border-color:transparent;color:#1c1504;font-weight:600}
 .rc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}.rc h2{font-size:24px}.flip i,.flip img{border:0;border-radius:5px}.flip i{background:url(art/back.webp) center/100% 100%}.fc{border:0;border-radius:5px;background:url(art/back-s.webp) center/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.4)}
 .lens,.ts.k{border:1px solid rgba(214,180,110,.5);background:#0b1748 url(art/enamel.webp) 50% 0/cover}
 .pk{border:0;border-radius:3px;background:repeating-linear-gradient(#0a1440 0 2px,#c9a35a 2px 3px);box-shadow:0 18px 22px -12px #000}.pk::before{border:0;border-radius:4px 4px 0 0;background:linear-gradient(#2447a6,#0d1b56);box-shadow:inset 0 1.5px 0 var(--gold),inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold);left:0;right:0}
-.stage4{background:radial-gradient(70% 60% at 50% 46%,#16307f,#081134 60%,#04081c)}
+.stage4{background:radial-gradient(80% 60% at 50% 46%,rgba(8,17,52,.15),rgba(4,8,28,.72)),url(art/lapis-bg.webp) 50% 30%/cover}
 .stage4 button{background:none;border-radius:12px;color:var(--gold2)}.stage4 button.g,.stage4 .st-ok{background:var(--satin);color:#1c1504;border-radius:14px;padding:4px 20px;font-family:var(--tt);font-weight:400;font-size:18px}
 .st-t{font-size:22px}.st-pad{border:0;border-radius:26px;background:radial-gradient(70% 26% at 50% 52%,rgba(92,132,236,.34),transparent 75%),rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}.st-pad.on{box-shadow:inset 0 0 0 1.5px var(--gold2),inset 0 0 50px rgba(230,203,143,.16)}
 .shop{background:radial-gradient(120% 50% at 50% -8%,#1d3a94,transparent 70%),linear-gradient(#081130,#04081c 70%)}.shop .cta{background:linear-gradient(transparent,#050a22 26%)}

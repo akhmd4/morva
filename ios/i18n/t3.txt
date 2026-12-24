@@ -1,0 +1,216 @@
+992|a fresh start, trust, lightness|Neubeginn, Vertrauen, Leichtigkeit|nouveau départ, confiance, légèreté
+993|carelessness, hesitation at the start, a leap without a plan|Leichtsinn, Zögern am Anfang, Sprung ohne Plan|imprudence, hésitation au départ, saut sans plan
+995|will, skill, tools at hand|Wille, Geschick, Werkzeug zur Hand|volonté, habileté, outils en main
+996|scattered energy, misuse of ability|Zerstreuung, falsch genutzte Kraft|dispersion, mauvais usage de ses moyens
+998|intuition, silence, inner knowing|Intuition, Stille, inneres Wissen|intuition, silence, savoir intérieur
+999|ignoring the inner voice, a hidden secret|überhörte innere Stimme, verborgenes Geheimnis|voix intérieure ignorée, secret caché
+1001|birth, love, abundance|Fruchtbarkeit, Liebe, Fülle|fécondité, amour, abondance
+1002|dependence, creative standstill|Abhängigkeit, schöpferischer Stillstand|dépendance, panne créative
+1004|structure, order, responsibility|Struktur, Ordnung, Verantwortung|structure, ordre, responsabilité
+1005|harshness, too much control|Härte, zu viel Kontrolle|dureté, excès de contrôle
+1007|tradition, teaching, a guide|Tradition, Lehre, Wegweiser|tradition, enseignement, guide
+1008|breaking rules, questioning habits|Regelbruch, Hinterfragen von Gewohnheiten|rupture des règles, habitudes remises en question
+1010|bond, a choice of the heart, harmony|Bindung, Herzenswahl, Harmonie|lien, choix du cœur, harmonie
+1011|disharmony, a divided choice|Missklang, zwiespältige Wahl|désaccord, choix partagé
+1013|progress, will, control|Vorankommen, Wille, Beherrschung|avancée, volonté, maîtrise
+1014|lack of direction, inner struggle|Richtungslosigkeit, innerer Kampf|absence de direction, lutte intérieure
+1015|gentle courage, patience, kind restraint|sanfter Mut, Geduld, gütige Beherrschung|courage doux, patience, maîtrise bienveillante
+1016|self-doubt, tiredness|Selbstzweifel, Müdigkeit|doute de soi, fatigue
+1018|solitude, reflection, inner lamp|Rückzug, Besinnung, inneres Licht|retrait, réflexion, lampe intérieure
+1019|isolation, too much distance|Isolation, zu viel Abstand|isolement, trop de distance
+1021|a turn, an opportunity, change|Wendung, Chance, Wandel|tournant, occasion, changement
+1022|resisting change, a repeating cycle|Widerstand gegen Wandel, Wiederholung|résistance au changement, cycle répété
+1024|fairness, clarity, consequence|Fairness, Klarheit, Folge|équité, clarté, conséquence
+1025|imbalance, hasty judgement|Ungleichgewicht, vorschnelles Urteil|déséquilibre, jugement hâtif
+1027|a pause, another angle, letting go|Innehalten, anderer Blickwinkel, Loslassen|pause, autre regard, lâcher-prise
+1028|stagnation, fruitless sacrifice|Stillstand, vergebliches Opfer|surplace, sacrifice inutile
+1030|the end of a phase, transformation, making room|Ende einer Zeit, Wandlung, Raum schaffen|fin d'une étape, métamorphose, place faite au neuf
+1031|clinging to the past, delayed change|Festhalten am Alten, verschobener Wandel|attachement au passé, changement retardé
+1033|moderation, blending, patience|Mass, Verbindung, Geduld|mesure, alliance, patience
+1034|excess, disharmony|Übermass, Unstimmigkeit|excès, désaccord
+1036|attachment, temptation, a repeating pattern|Abhängigkeit, Versuchung, wiederkehrendes Muster|attachement, tentation, schéma répété
+1037|breaking free, awareness of a habit|Befreiung, erkannte Gewohnheit|libération, habitude reconnue
+1039|sudden shake, the old collapses, awakening|plötzliche Erschütterung, Altes fällt, Erwachen|secousse soudaine, chute de l'ancien, éveil
+1040|avoiding a crisis, inner change|vermiedene Krise, innerer Wandel|crise évitée, changement intérieur
+1042|hope, healing, inspiration|Hoffnung, Heilung, Inspiration|espoir, guérison, inspiration
+1043|discouragement, forgotten hope|Mutlosigkeit, vergessene Hoffnung|découragement, espoir oublié
+1045|uncertainty, dream, the unconscious|Ungewissheit, Traum, Unbewusstes|incertitude, rêve, inconscient
+1046|things clear up, freedom from fear|Klärung, Befreiung von Angst|éclaircissement, libération de la peur
+1048|joy, clarity, vitality|Freude, Klarheit, Lebendigkeit|joie, clarté, vitalité
+1049|joy that comes late, too much optimism|späte Freude, zu viel Optimismus|joie tardive, excès d'optimisme
+1051|awakening, a calling, review|Erwachen, Ruf, Rückschau|éveil, appel, bilan
+1052|harsh self-judgement, doubting the call|strenges Selbsturteil, Zweifel am Ruf|sévérité envers soi, doute face à l'appel
+1054|completion, wholeness, arrival|Vollendung, Ganzheit, Ankommen|accomplissement, unité, arrivée
+1055|unfinished work, a cycle to close|Unvollendetes, ein Kreis, der sich schliessen will|travail inachevé, cycle à fermer
+1056|Fire: drive, work, passion|Feuer: Antrieb, Arbeit, Begeisterung|Feu : élan, travail, passion
+1057|Water: feeling, relationship, heart|Wasser: Gefühl, Beziehung, Herz|Eau : sentiment, relation, cœur
+1058|Air: thought, speech, decision|Luft: Denken, Sprache, Entscheidung|Air : pensée, parole, décision
+1059|Earth: work, money, body, matter|Erde: Arbeit, Geld, Körper, Materie|Terre : travail, argent, corps, matière
+1073|a new spark, inspiration, starting work|neuer Funke, Inspiration, Arbeitsbeginn|étincelle nouvelle, inspiration, début d'un projet
+1074|delay, low drive|Verzögerung, wenig Antrieb|retard, manque d'élan
+1075|planning, a wide view, choosing a route|Planung, Weitblick, Wahl des Weges|projet, vision lointaine, choix d'une voie
+1076|fear of the unknown, a vague plan|Angst vor dem Unbekannten, unklarer Plan|peur de l'inconnu, plan flou
+1077|expansion, outlook, awaiting results|Ausweitung, Aussicht, Warten auf Ergebnisse|expansion, perspective, attente des résultats
+1078|blocked growth, impatience|gehemmtes Wachstum, Ungeduld|croissance freinée, impatience
+1079|celebration, home, happy stability|Feier, Zuhause, frohe Beständigkeit|fête, foyer, stabilité heureuse
+1080|unrest at home, transition|Unruhe zu Hause, Übergang|agitation au foyer, transition
+1081|competition, struggle, friction|Wettstreit, Gerangel, Reibung|compétition, lutte, friction
+1082|avoiding conflict, making peace|Streit vermeiden, Versöhnung|conflit évité, réconciliation
+1083|victory, being seen, confidence|Sieg, Anerkennung, Zuversicht|victoire, reconnaissance, confiance
+1084|pride, doubting one's worth|Stolz, Zweifel am eigenen Wert|orgueil, doute de sa valeur
+1085|standing firm, defending one's place|Standhalten, die eigene Stellung verteidigen|tenir bon, défendre sa place
+1086|tiredness, giving in|Ermüdung, Nachgeben|fatigue, renoncement
+1087|speed, a message, quick movement|Tempo, Nachricht, rasche Bewegung|vitesse, message, mouvement rapide
+1088|haste, delayed news|Hast, verspätete Nachricht|précipitation, nouvelle retardée
+1089|perseverance, boundary, last effort|Ausdauer, Grenze, letzte Anstrengung|persévérance, limite, dernier effort
+1090|exhaustion, mistrust|Erschöpfung, Misstrauen|épuisement, méfiance
+1091|a heavy load, much responsibility|schwere Last, viel Verantwortung|lourde charge, beaucoup de responsabilités
+1092|lightening the load, handing over|Last abwerfen, abgeben|charge allégée, délégation
+1093|curiosity, discovery, fresh news|Neugier, Entdeckung, Neuigkeit|curiosité, découverte, nouvelle fraîche
+1094|restlessness, a half-finished idea|Ungeduld, halbfertige Idee|impatience, idée inachevée
+1095|adventure, passion, action|Abenteuer, Leidenschaft, Tatkraft|aventure, passion, action
+1096|recklessness, instability|Übereifer, Unbeständigkeit|excès, instabilité
+1097|self-confidence, warmth, charm|Selbstvertrauen, Wärme, Ausstrahlung|confiance en soi, chaleur, charme
+1098|jealousy, low self-worth|Eifersucht, Selbstzweifel|jalousie, manque d'estime de soi
+1099|leadership, vision, enterprise|Führung, Weitblick, Unternehmergeist|leadership, vision, esprit d'entreprise
+1100|bossiness, expecting too much|Herrschsucht, überzogene Erwartung|autoritarisme, attentes excessives
+1101|a feeling begins, open heart, kindness|Beginn eines Gefühls, offenes Herz, Güte|naissance d'un sentiment, cœur ouvert, bonté
+1102|suppressed feeling, emptiness|unterdrücktes Gefühl, Leere|sentiment refoulé, vide
+1103|a mutual bond, empathy|gegenseitige Bindung, Einfühlung|lien réciproque, empathie
+1104|disharmony, distance|Missklang, Abstand|désaccord, distance
+1105|friendship, celebration, togetherness|Freundschaft, Feier, Zusammenhalt|amitié, fête, solidarité
+1106|excess, keeping away from others|Übermass, Rückzug von anderen|excès, éloignement du groupe
+1107|boredom, looking inward, an unseen chance|Überdruss, Blick nach innen, übersehene Chance|lassitude, regard intérieur, occasion ignorée
+1108|ready again, new attention|neue Bereitschaft, neue Aufmerksamkeit|nouvelle ouverture, attention retrouvée
+1109|sorrow, loss, eyes on what is gone|Trauer, Verlust, Blick auf das Vergangene|chagrin, perte, regard sur ce qui est parti
+1110|acceptance, seeing what remains|Annehmen, sehen, was geblieben ist|acceptation, voir ce qui reste
+1111|memory, childhood, simple affection|Erinnerung, Kindheit, schlichte Zuneigung|souvenir, enfance, tendresse simple
+1112|stuck in the past, moving on|im Gestern festhängen, nach vorn gehen|prise au passé, aller de l'avant
+1113|imagination, many options, dream|Fantasie, viele Möglichkeiten, Traum|imagination, choix multiples, rêve
+1114|a clearer choice, realism|klarere Wahl, Wirklichkeitssinn|choix plus clair, réalisme
+1115|leaving behind, seeking deeper meaning|Zurücklassen, Suche nach tieferem Sinn|laisser derrière soi, quête de sens
+1116|fear of leaving, staying without reason|Angst zu gehen, Bleiben ohne Grund|peur de partir, rester sans raison
+1117|contentment, a wish fulfilled|Zufriedenheit, erfüllter Wunsch|satisfaction, vœu exaucé
+1118|shallow contentment, dissatisfaction|oberflächliche Zufriedenheit, Unzufriedenheit|satisfaction de surface, insatisfaction
+1119|family peace, lasting harmony|Familienfrieden, dauerhafte Harmonie|paix familiale, harmonie durable
+1120|clashing values, tension at home|unvereinbare Werte, Spannung zu Hause|valeurs divergentes, tension au foyer
+1121|a message of feeling, intuition, daydreaming|Botschaft des Gefühls, Intuition, Träumerei|message du cœur, intuition, rêverie
+1122|emotional immaturity, touchiness|unreifes Gefühl, Empfindlichkeit|immaturité affective, susceptibilité
+1123|a proposal, romance, following the heart|Antrag, Romantik, dem Herzen folgen|proposition, romance, suivre son cœur
+1124|empty dreams, changing moods|haltlose Träume, wechselnde Stimmung|rêves sans fondement, humeur changeante
+1125|empathy, care, intuition|Einfühlung, Fürsorge, Intuition|empathie, soin, intuition
+1126|drowning in others' feelings|in den Gefühlen anderer versinken|se noyer dans les émotions d'autrui
+1127|emotional balance, calm, wisdom|Gefühl im Gleichgewicht, Ruhe, Weisheit|équilibre affectif, calme, sagesse
+1128|hiding feelings, cold control|verborgene Gefühle, kühle Kontrolle|sentiments cachés, contrôle froid
+1129|clear mind, truth, a new idea|klarer Kopf, Wahrheit, neue Idee|esprit clair, vérité, idée nouvelle
+1130|confused mind, misunderstanding|verwirrter Kopf, Missverständnis|esprit confus, malentendu
+1131|deadlock, a hard decision, truce|Patt, schwere Entscheidung, Waffenstillstand|impasse, décision difficile, trêve
+1132|out of the deadlock, truth revealed|Ausweg aus dem Patt, Wahrheit kommt ans Licht|sortie de l'impasse, vérité révélée
+1133|heartbreak, sorrow, hurtful words|gebrochenes Herz, Kummer, verletzende Worte|cœur brisé, chagrin, paroles blessantes
+1134|healing, forgiving|Heilung, Vergebung|guérison, pardon
+1135|rest, recovery, pause|Ruhe, Erholung, Pause|repos, récupération, pause
+1136|restlessness, back to work|Rastlosigkeit, zurück an die Arbeit|agitation, retour au travail
+1137|conflict, a costly win|Streit, teurer Sieg|conflit, victoire coûteuse
+1138|reconciliation, regret|Versöhnung, Reue|réconciliation, regret
+1139|transition, leaving turbulence|Übergang, weg aus der Unruhe|transition, s'éloigner des remous
+1140|unfinished transition, heavy baggage|unvollendeter Übergang, schweres Gepäck|transition inachevée, bagage lourd
+1141|cunning, strategy, secrecy|List, Strategie, Heimlichkeit|ruse, stratégie, dissimulation
+1142|honesty, coming to light|Aufrichtigkeit, Aufdeckung|franchise, mise au jour
+1143|feeling restricted, a trapped mind|Gefühl der Enge, gefangener Kopf|sentiment d'enfermement, esprit prisonnier
+1144|release, seeing the way out|Befreiung, den Ausweg sehen|libération, issue en vue
+1145|worry, sleeplessness, fear in the mind|Sorge, Schlaflosigkeit, Angst im Kopf|inquiétude, insomnie, peur mentale
+1146|worry eases, asking for help|nachlassende Sorge, Hilfe suchen|inquiétude apaisée, demander de l'aide
+1147|a bitter ending, rock bottom|bitteres Ende, Tiefpunkt|fin amère, le point le plus bas
+1148|rising again, slow recovery|Aufstehen, langsame Erholung|se relever, rétablissement progressif
+1149|a curious mind, questions, alertness|wacher Geist, Fragen, Aufmerksamkeit|esprit curieux, questions, vigilance
+1150|too much talk, quick judgement|zu viel Gerede, schnelles Urteil|bavardage, jugement hâtif
+1151|swift action, bluntness, haste|rasches Handeln, Direktheit, Eile|action rapide, franc-parler, hâte
+1152|recklessness, sharpness|Rücksichtslosigkeit, Schärfe|imprudence, brusquerie
+1153|clear sight, healthy boundary, independence|klarer Blick, gesunde Grenze, Unabhängigkeit|lucidité, saine limite, indépendance
+1154|coldness, a bitter tongue|Kälte, scharfe Zunge|froideur, langue acérée
+1155|clear judgement, wisdom, truth|klares Urteil, Weisheit, Wahrheit|jugement clair, sagesse, vérité
+1156|harshness, misuse of power|Härte, Machtmissbrauch|dureté, abus de pouvoir
+1157|a material chance, safe start, sowing seeds|materielle Chance, sicherer Anfang, Aussaat|chance matérielle, début sûr, semailles
+1158|a missed chance, a weak plan|verpasste Chance, schwacher Plan|chance manquée, plan fragile
+1159|juggling tasks, flexibility, priorities|Aufgaben im Gleichgewicht, Beweglichkeit, Prioritäten|équilibre des tâches, souplesse, priorités
+1160|overload, disorder|Überlastung, Unordnung|surcharge, désordre
+1161|cooperation, skill, teamwork|Zusammenarbeit, Können, Teamarbeit|coopération, savoir-faire, travail d'équipe
+1162|a team out of step, poor work|uneiniges Team, schlechte Arbeit|équipe désaccordée, travail bâclé
+1163|holding on, security, caution|Festhalten, Sicherheit, Vorsicht|conserver, sécurité, prudence
+1164|stinginess, clinging too tightly|Geiz, zu festes Klammern|avarice, attachement excessif
+1165|lack, hardship, alone in difficulty|Mangel, Not, allein in Schwierigkeiten|manque, épreuve, solitude dans la difficulté
+1166|recovery, finding help|Besserung, Hilfe finden|amélioration, aide trouvée
+1167|giving and receiving, generosity, balance|Geben und Nehmen, Grosszügigkeit, Ausgleich|donner et recevoir, générosité, équilibre
+1168|debt, inequality|Schulden, Ungleichheit|dette, inégalité
+1169|patience, long-term investment, review|Geduld, langfristiger Einsatz, Bestandsaufnahme|patience, investissement à long terme, bilan
+1170|impatience, effort without return|Ungeduld, Mühe ohne Ertrag|impatience, effort sans retour
+1171|careful work, learning a skill, diligence|sorgfältige Arbeit, Lernen, Fleiss|travail soigné, apprentissage, assiduité
+1172|perfectionism, monotony|Perfektionismus, Eintönigkeit|perfectionnisme, monotonie
+1173|independence, comfort, enjoying one's work|Unabhängigkeit, Wohlstand, Früchte der Arbeit|indépendance, aisance, fruit de son travail
+1174|dependence, overwork|Abhängigkeit, Überarbeitung|dépendance, surmenage
+1175|legacy, family stability, lasting wealth|Erbe, Familienbeständigkeit, dauerhafter Wohlstand|héritage, stabilité familiale, richesse durable
+1176|unstable finances, family dispute|unsichere Finanzen, Familienstreit|finances instables, différend familial
+1177|learning, a new plan, a chance to train|Lernen, neuer Plan, Ausbildungschance|apprentissage, nouveau projet, occasion de se former
+1178|delay, lack of planning|Verzögerung, Planlosigkeit|retard, manque d'organisation
+1179|perseverance, routine, reliability|Ausdauer, Routine, Verlässlichkeit|persévérance, routine, fiabilité
+1180|slowness, monotony|Langsamkeit, Eintönigkeit|lenteur, monotonie
+1181|practical care, comfort, home|tätige Fürsorge, Wohlbefinden, Zuhause|soin concret, bien-être, foyer
+1182|neglecting oneself, money worries|Selbstvernachlässigung, Geldsorgen|négligence de soi, soucis d'argent
+1183|security, abundance, management|Sicherheit, Fülle, gutes Wirtschaften|sécurité, abondance, bonne gestion
+1184|materialism, tightness with money|Materialismus, Strenge beim Geld|matérialisme, rigueur excessive avec l'argent
+1185|Full tarot|Ganzes Tarot|Tarot complet
+1186|Major Arcana|Grosse Arkana|Arcanes majeurs
+1187|Minor Arcana|Kleine Arkana|Arcanes mineurs
+1188|Today's message|Botschaft für heute|Message du jour
+1189|Background|Hintergrund|Contexte
+1190|Next step|Nächster Schritt|Prochain pas
+1191|Cross|Kreuz|Croix
+1192|How is my work, relationship or plan doing, and what should I do?|Wie steht es um Arbeit, Beziehung oder Vorhaben, und was soll ich tun?|Où en est mon travail, ma relation ou mon projet, et que faire ?
+1193|The matter|Thema|Le sujet
+1194|Don't|Lass es|À éviter
+1195|Do|Tu es|À faire
+1196|Where it leads|Wohin es führt|Où cela mène
+1197|the matter itself|worum es geht|le sujet lui-même
+1198|what is not wise now (not necessarily bad)|was jetzt nicht klug ist (nicht unbedingt schlecht)|ce qui n'est pas sage maintenant (pas forcément mauvais)
+1199|what needs to be done (not necessarily easy)|was zu tun ist (nicht unbedingt leicht)|ce qu'il faut faire (pas forcément facile)
+1200|where things are heading for now|wohin es vorerst führt|où cela mène pour l'instant
+1201|The main advice lies in the difference between cards 2 and 3.|Der wichtigste Rat liegt im Unterschied zwischen Karte 2 und 3.|Le conseil principal est dans la différence entre les cartes 2 et 3.
+1202|Love oracle|Liebesorakel|Oracle d'amour
+1203|How is the other towards me, and what can I do for the relationship?|Wie steht der andere zu mir, und was kann ich für die Beziehung tun?|Comment l'autre est-il envers moi, et que faire pour la relation ?
+1204|The relationship|Die Beziehung|La relation
+1205|Within me|In mir|En moi
+1206|The other towards me|Der andere zu mir|L'autre envers moi
+1207|Advice|Rat|Conseil
+1208|what is at stake in the relationship now|worum es in der Beziehung jetzt geht|ce qui se joue maintenant dans la relation
+1209|the inner force of the person asking, perhaps unaware|die innere Kraft der fragenden Person, vielleicht unbewusst|la force intérieure de la personne qui demande, peut-être inconsciente
+1210|the other's relation to the person asking, not their whole attitude|das Verhältnis des anderen zur fragenden Person, nicht seine ganze Haltung|le lien de l'autre avec la personne qui demande, pas toute son attitude
+1211|the next step; the advice is only for the person asking|der nächste Schritt; der Rat gilt nur der fragenden Person|le prochain pas ; le conseil ne s'adresse qu'à la personne qui demande
+1212|Read in order from 1 to 4; do not underestimate card 2.|Lies der Reihe nach von 1 bis 4; unterschätze Karte 2 nicht.|Lis dans l'ordre de 1 à 4 ; ne sous-estime pas la carte 2.
+1213|The decision game|Das Entscheidungsspiel|Le jeu de la décision
+1214|What happens if I take path A, and what if path B? Before you draw, name the two paths in your heart.|Was geschieht auf Weg A, und was auf Weg B? Benenne vor dem Ziehen beide Wege im Stillen.|Que se passe-t-il si je prends le chemin A, et le chemin B ? Avant de tirer, nomme les deux chemins dans ton cœur.
+1215|Path A: then|Weg A: weiter|Chemin A : suite
+1216|Path B: then|Weg B: weiter|Chemin B : suite
+1217|Path A: start|Weg A: Anfang|Chemin A : début
+1218|Path B: start|Weg B: Anfang|Chemin B : début
+1219|Path A: end|Weg A: Ende|Chemin A : fin
+1220|Path B: end|Weg B: Ende|Chemin B : fin
+1221|Background of the decision|Hintergrund der Entscheidung|Contexte de la décision
+1222|middle step of path A|mittlerer Schritt auf Weg A|étape du milieu, chemin A
+1223|middle step of path B|mittlerer Schritt auf Weg B|étape du milieu, chemin B
+1224|first step of path A|erster Schritt auf Weg A|premier pas, chemin A
+1225|first step of path B|erster Schritt auf Weg B|premier pas, chemin B
+1226|where path A ends (most important)|wohin Weg A führt (am wichtigsten)|aboutissement du chemin A (le plus important)
+1227|where path B ends (most important)|wohin Weg B führt (am wichtigsten)|aboutissement du chemin B (le plus important)
+1228|the background of the question and how hard the decision is|der Hintergrund der Frage und wie schwer die Entscheidung ist|le contexte de la question et la difficulté de la décision
+1229|Start with card 7; then path A 3, 1, 5 and path B 4, 2, 6 in order of time. Do not decide for the person; make both paths and their consequences clear.|Beginne mit Karte 7; dann Weg A 3, 1, 5 und Weg B 4, 2, 6 in zeitlicher Folge. Entscheide nicht für die Person; mach beide Wege und ihre Folgen klar.|Commence par la carte 7 ; puis chemin A 3, 1, 5 et chemin B 4, 2, 6 dans l'ordre du temps. Ne décide pas à la place de la personne ; éclaire les deux chemins et leurs conséquences.
+1230|The next step|Der nächste Schritt|Le prochain pas
+1231|What is my next step? Only the near one, not the whole way.|Was ist mein nächster Schritt? Nur der nahe, nicht der ganze Weg.|Quel est mon prochain pas ? Seulement le plus proche, pas tout le chemin.
+1232|Where I am|Wo ich bin|Où je suis
+1233|Not important now|Jetzt unwichtig|Sans importance
+1234|Only this matters|Nur das zählt|Seul cela compte
+1235|Where the step leads|Wohin der Schritt führt|Où mène ce pas
+1236|the starting point|die Ausgangslage|la situation de départ
+1237|neither to fear nor to hope for; energy is wasted in this direction|weder zu fürchten noch zu erhoffen; hier geht Kraft verloren|ni à craindre ni à espérer ; l'énergie se perd dans cette direction
+1238|the most important card; what to keep in mind throughout this time|die wichtigste Karte; was in dieser ganzen Zeit zu beachten ist|la carte la plus importante ; ce qu'il faut garder à l'esprit durant toute cette période
+1239|the next station, not the final result|die nächste Station, nicht das Endergebnis|la prochaine étape, pas le résultat final
+1240|Name only the next step; it usually holds for 14 days at most.|Nenne nur den nächsten Schritt; er gilt meist höchstens 14 Tage.|Ne dis que le prochain pas ; il vaut en général 14 jours au plus.

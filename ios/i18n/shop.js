@@ -1,0 +1,2 @@
+/* No purchases in this edition yet: same doors as shop4.js, all open. */
+var MorvaShop = { init: function () {}, load: function (f) { f(); }, off: function () {}, gate: function (i, ok) { ok(); }, bar: function () {}, tag: function () {}, price: function () { return ''; }, after: function () {}, teaser: function () { return ''; }, on: function () { return false; }, isOpen: function () { return false; }, back: function () {}, cancel: function () {} };

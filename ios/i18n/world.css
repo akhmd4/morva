@@ -1,0 +1,11 @@
+.langs{display:flex;justify-content:center;gap:6px;margin:18px 0 2px}.langs button{min-height:44px;padding:6px 14px;color:var(--mut);font-size:15px}.langs [aria-current]{color:var(--gold2);border-bottom:1px solid var(--gold)}
+body{line-height:1.55}.lead,.hero p,.small,.mean p,.about p,.st-msg,.mut{line-height:1.55}
+.home #b-ritual .fan3{left:auto;right:-6px}.home #b-ritual .pr{right:auto;left:20px}
+.icon-btn.flipx svg,.icon-btn#b-back svg{transform:scaleX(-1)}
+.tg::after{right:auto;left:3px}.tg[aria-checked=true]::after{transform:translateX(22px)}
+.mean blockquote{max-width:none;font-size:19px;line-height:1.5}
+.home #b-ritual{background:linear-gradient(90deg,rgba(4,8,28,.62),rgba(4,8,28,.1) 70%),url(art/band.webp) center/cover}
+.home #b-ritual .tx b{line-height:1.2;margin-bottom:6px}.home #b-ritual .tx>span,.hero p,.mean p{line-height:1.55}
+.rd,.rd.sum,.help p,.status,.about p,.tile .tx span,.start,.cap,.empty,#ios-sheet .p{line-height:1.6}h2,.asks b,.tc.big .meta h3,.rd h4{line-height:1.3}.vs,.mean blockquote{font-size:19px;line-height:1.5}
+html[lang=en] .meta .en{display:none}.hi .th{padding-left:12px;box-sizing:content-box}
+.note{justify-content:flex-start}

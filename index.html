@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=3"></script><script src="hafez4.js?v=5"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=4"></script><script src="hafez4.js?v=6"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -225,7 +225,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=6"><script src="lux4.js?v=1"></script><script src="live4.js?v=2"></script>
+<link rel="stylesheet" href="lux4.css?v=7"><script src="lux4.js?v=1"></script><script src="live4.js?v=3"></script>
 </head>
 <body>
 <script>
@@ -369,6 +369,7 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
   </section>
 
   <!-- فال حافظ: نیت و دیوان -->
+  <section id="s-hzp" class="screen hidden"></section>
   <section id="s-hz" class="screen hidden">
     <h2>نیتت چیست؟</h2>
     <p class="lead">بنویس یا یکی را انتخاب کن. اگر دوست نداری بگویی، فقط در دل نگهش دار.</p>
@@ -526,7 +527,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   var state = { deck: 'tarot', spread: 'one', reverse: false, p: null, tempo: 'homa', session: null, seq: 1, pending: null, createKey: null, intent: '', readonly: false };
   var clock = new MorvaClock(MAX_US);
   var gate = new TapGate(onCommit);
-  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history', 's-hz', 's-hzbook', 's-about'];
+  var SCREENS = ['s-noauth', 's-load', 's-home', 's-deck', 's-num', 's-tempo', 's-play', 's-daily', 's-history', 's-hzp', 's-hz', 's-hzbook', 's-about'];
   var current = 's-load', stack = [];
   var FA = function (n) { return Number(n).toLocaleString('fa-IR'); };
 
@@ -546,6 +547,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
 
   /* ── ناوبری ── */
   function show(id, push) {
+    if (id !== 's-hzp' && MorvaPrelude.on()) MorvaPrelude.close();
     document.body.dataset.s = id;
     if (push && current && current !== id) stack.push(current);
     current = id;
@@ -553,7 +555,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     window.scrollTo(0, 0);
     syncBack();
   }
-  function setEd(e) { document.body.dataset.ed = e; try { if (TG && TG.setHeaderColor) { var c = e === 'hafez' ? '#04211b' : '#0b1533'; TG.setHeaderColor(c); TG.setBackgroundColor(c); if (TG.setBottomBarColor) TG.setBottomBarColor(e === 'hafez' ? '#010d0a' : '#060d26'); } } catch (x) {} }
+  function setEd(e) { document.body.dataset.ed = e; if (!MORVA_ED) try { if (e) sessionStorage.setItem('morva_ed', e); else sessionStorage.removeItem('morva_ed'); } catch (x) {} try { if (TG && TG.setHeaderColor) { var c = e === 'hafez' ? '#04211b' : '#0b1533'; TG.setHeaderColor(c); TG.setBackgroundColor(c); if (TG.setBottomBarColor) TG.setBottomBarColor(e === 'hafez' ? '#010d0a' : '#060d26'); } } catch (x) {} }
   function ed() { return document.body.dataset.ed; }
   function canBack() {
     if (current === 's-home') return !MORVA_ED && !!ed();
@@ -579,8 +581,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     show(prev);
   }
   $('b-back').onclick = back;
-  if (MORVA_ED) setEd(MORVA_ED);
-  [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); }; });
+  if (MORVA_ED) setEd(MORVA_ED); else try { var ED0 = sessionStorage.getItem('morva_ed'); if (ED0 === 'hafez' || ED0 === 'tarot') setEd(ED0); } catch (x) {}   // بار دوباره یا برگشت از آیین: همان در باز می‌ماند
+  MorvaPrelude.init({ stone: 'emerald', pulse: function (I, k) { HX.fire(I, performance.now(), k); } });
+  [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); var h = $('s-home'); h.style.pointerEvents = 'none'; setTimeout(function () { h.style.pointerEvents = ''; }, 350); }; });   // لمسِ دومِ همان انگشت روی دکمه‌های تازه نیفتد
   MorvaLive.ground();
   MorvaLive.attach(document.querySelector('#door-h img'), 'gem-hafez', 'emerald', { turn: 9 }); MorvaLive.attach(document.querySelector('#door-t img'), 'gem-tarot', 'lapis', { turn: 9 });
   MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis', { turn: 10 }); MorvaLive.attach($('gem-h'), 'gem-hafez', 'emerald', { turn: 10 });

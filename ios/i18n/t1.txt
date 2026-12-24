@@ -1,0 +1,506 @@
+0|Sign-in could not be confirmed.|Anmeldung nicht bestätigt.|La connexion n'a pas pu être confirmée.
+1|Empty answer.|Leere Antwort.|Réponse vide.
+2|No connection. Please try again.|Keine Verbindung. Versuch es noch einmal.|Pas de connexion. Réessaie.
+3|Motion reduced.|Bewegung reduziert.|Mouvements réduits.
+4|Motion on.|Bewegung an.|Mouvements activés.
+5|Ready: |Bereit: |Prêt : 
+6|Path: |Weg: |Chemin : 
+7| · Bridge: | · Brücke: | · Pont : 
+8|present|vorhanden|présent
+9|absent|fehlt|absent
+10|-|-|-
+11|All 78 cards of the classic deck|Alle 78 Karten des klassischen Decks|Les 78 cartes du jeu classique
+12|22 cards; life's great lessons|22 Karten; die grossen Lektionen des Lebens|22 cartes ; les grandes leçons de la vie
+13|56 cards; everyday events|56 Karten; die Ereignisse des Alltags|56 cartes ; les événements du quotidien
+14|-|-|-
+15|-|-|-
+16| cards| Karten| cartes
+17|Some guidance for now|Ein Hinweis für jetzt|Un conseil pour maintenant
+18|One card|Eine Karte|Une carte
+19|Where is my story heading?|Wohin führt meine Geschichte?|Où va mon histoire ?
+20|Three cards: background, now, next step|Drei Karten: Hintergrund, Jetzt, nächster Schritt|Trois cartes : contexte, présent, prochain pas
+21|How is my relationship doing?|Wie steht es um meine Beziehung?|Où en est ma relation ?
+22|Four cards: the matter, you within, the other towards you, advice|Vier Karten: Thema, dein Inneres, der andere zu dir, Rat|Quatre cartes : le sujet, toi au fond, l'autre envers toi, le conseil
+23|What is my next step?|Was ist mein nächster Schritt?|Quel est mon prochain pas ?
+24|Four cards for the days ahead|Vier Karten für die nächsten Tage|Quatre cartes pour les jours à venir
+25|I am torn between two paths|Ich stehe zwischen zwei Wegen|J'hésite entre deux chemins
+26|Seven cards; see both paths to the end|Sieben Karten; du siehst beide Wege bis zum Ende|Sept cartes ; tu vois les deux chemins jusqu'au bout
+27|What should I do, and what not?|Was soll ich tun, was lassen?|Que faire et que ne pas faire ?
+28|Four cards: the matter, don't, do, outcome|Vier Karten: Thema, lass es, tu es, Ergebnis|Quatre cartes : le sujet, à éviter, à faire, le résultat
+29| cards · | Karten · | cartes · 
+30|Positions: |Plätze: |Positions : 
+31|, |, |, 
+32|One card: |Eine Karte: |Une carte : 
+33|Number |Zahl |Nombre 
+34|Bring the cards|Karten holen|Apporte les cartes
+35|Prepare|Vorbereiten|Préparer
+36|<span class="spin-dot"></span> Morva is preparing the deck…|<span class="spin-dot"></span> Morva bereitet das Deck vor…|<span class="spin-dot"></span> Morva prépare le jeu…
+37|Take a breath and think of your question. When you are ready, tap “Start turning”.|Atme einmal durch und denk an deine Frage. Wenn du bereit bist, tippe auf «Drehung starten».|Respire et pense à ta question. Quand tu veux, touche « Lancer la ronde ».
+38|Try again|Noch einmal|Réessayer
+39|Error.|Fehler.|Erreur.
+40|-|-|-
+41|Card |Karte |Carte 
+42| of | von | sur 
+43|The cards are turning. Mix, cut or draw whenever you like. The moment is yours.|Die Karten kreisen. Misch, heb ab oder zieh, wann du willst. Der Moment gehört dir.|Les cartes tournent. Mélange, coupe ou tire quand tu veux. L'instant t'appartient.
+44|The cards keep turning. Draw your next card whenever you like.|Die Karten kreisen weiter. Zieh die nächste, wann du willst.|La ronde continue. Tire la carte suivante quand tu veux.
+45|This session has ended. Your earlier cards are safe; start a new reading.|Diese Sitzung ist abgelaufen. Deine Karten bleiben erhalten; beginne eine neue Legung.|Cette séance est terminée. Tes cartes sont conservées ; commence un nouveau tirage.
+46|That touch came too late. Tap again.|Diese Berührung kam zu spät. Tippe noch einmal.|Ce toucher n'a pas été pris en compte. Touche encore.
+47|Morva is picking up your card…|Morva nimmt deine Karte auf…|Morva prend ta carte…
+48|Cutting…|Wird abgehoben…|On coupe…
+49|Mixing…|Wird gemischt…|On mélange…
+50|Your card is fixed and will not change. Tap “Keep turning” for the next one.|Deine Karte steht fest und ändert sich nicht mehr. Für die nächste tippe auf «Weiterdrehen».|Ta carte est fixée et ne changera plus. Pour la suivante, touche « Continuer la ronde ».
+51|Cut. The cards keep turning.|Abgehoben. Die Karten kreisen weiter.|C'est coupé. La ronde continue.
+52|Mixed. The cards keep turning.|Gemischt. Die Karten kreisen weiter.|C'est mélangé. La ronde continue.
+53|Slow connection; sending the same move again…|Langsame Verbindung; derselbe Zug wird noch einmal gesendet…|Connexion lente ; le même geste est renvoyé…
+54|Try again|Noch einmal|Réessayer
+55|Paused. Tap “Keep turning” when you are back.|Angehalten. Tippe auf «Weiterdrehen», wenn du zurück bist.|En pause. Touche « Continuer la ronde » à ton retour.
+56|-|-|-
+57|Reversed|Umgekehrt|Renversée
+58|-|-|-
+59|Share|Teilen|Partager
+60|-|-|-
+61|Interpret my reading|Legung deuten|Interpréter le tirage
+62|<span class="spin-dot"></span> Morva is reading your cards…|<span class="spin-dot"></span> Morva deutet deine Karten…|<span class="spin-dot"></span> Morva lit tes cartes…
+63|Morva's reading|Morvas Deutung|La lecture de Morva
+64|Short reading|Kurze Deutung|Lecture courte
+65|All together|Zusammengefasst|En résumé
+66|To reflect on|Zum Nachdenken|À méditer
+67|A small step|Ein kleiner Schritt|Un petit pas
+68|The AI reading was not available; this short one comes from the recorded card meanings.|Die KI-Deutung war nicht erreichbar; diese kurze stammt aus den hinterlegten Kartenbedeutungen.|La lecture par IA n'était pas disponible ; celle-ci vient des significations enregistrées.
+69|The reading could not be prepared.|Die Deutung konnte nicht erstellt werden.|La lecture n'a pas pu être préparée.
+70|-|-|-
+71| (reversed)| (umgekehrt)| (renversée)
+72|-|-|-
+73|Each card was fixed the moment you touched it and has not changed since.|Jede Karte wurde im Moment deiner Berührung festgehalten und seither nicht verändert.|Chaque carte a été fixée au moment où tu l'as touchée et n'a pas changé depuis.
+74|✓ Sent|✓ Gesendet|✓ Envoyé
+75|Your reading was sent.|Deine Legung wurde gesendet.|Ton tirage a été envoyé.
+76|Error|Fehler|Erreur
+77| · Today's card stays with you until tomorrow.| · Deine Tageskarte bleibt bis morgen dieselbe.| · Ta carte du jour reste la même jusqu'à demain.
+78|Read today's card|Tageskarte deuten|Lire la carte du jour
+79|Open|Offen|Ouvrir
+80|Tap the card to see it.|Tippe auf die Karte, um sie zu sehen.|Touche la carte pour la voir.
+81|0123456789|0123456789|0123456789
+82|Finish the current reading first.|Beende zuerst die laufende Legung.|Termine d'abord le tirage en cours.
+83|<div class="empty">No reading yet.<br>Your first one will be kept here.</div>|<div class="empty">Noch keine Legung.<br>Deine erste bleibt hier erhalten.</div>|<div class="empty">Aucun tirage pour l'instant.<br>Le premier restera ici.</div>
+84|Tarot Morva|Tarot Morva|Tarot Morva
+85|Morva|Morva|Morva
+86|Tarot Morva|Tarot Morva|Tarot Morva
+87|-|-|-
+88|good omen|gutes Omen|bon présage
+89|Back|Zurück|Retour
+90|Past readings|Frühere Legungen|Tirages passés
+91|Open Morva from Telegram|Öffne Morva in Telegram|Ouvre Morva depuis Telegram
+92|This page only works inside the bot. In Telegram, go to|Diese Seite funktioniert nur im Bot. Geh in Telegram zu|Cette page ne fonctionne que dans le bot. Dans Telegram, va sur
+93|and tap “Morva” or “✨ Start”.|und tippe auf «Morva» oder «✨ Start».|et touche « Morva » ou « ✨ Commencer ».
+94|Ask whatever is on your heart.|Frag, was dir auf dem Herzen liegt.|Demande ce que tu as sur le cœur.
+95|You don't need to know anything about readings.|Du brauchst nichts über Legungen zu wissen.|Tu n'as besoin de rien connaître aux tirages.
+96|-|-|-
+97|The cards speak about your question|Die Karten sprechen über deine Frage|Les cartes parlent de ta question
+98|You don't need to know anything about tarot.|Du brauchst nichts über Tarot zu wissen.|Tu n'as besoin de rien connaître au tarot.
+99|-|-|-
+100|-|-|-
+101|-|-|-
+102|The full reading|Die grosse Legung|Le grand tirage
+103|For a question that matters to you. We walk with you, step by step.|Für eine Frage, die dir wichtig ist. Wir gehen Schritt für Schritt mit dir.|Pour une question qui compte. On t'accompagne pas à pas.
+104|-|-|-
+105|The short reading|Die kurze Legung|Le petit tirage
+106|One answer, right now|Eine Antwort, jetzt gleich|Une réponse, tout de suite
+107|Card of the day|Tageskarte|Carte du jour
+108|What colour is your day? One card, every day|Welche Farbe hat dein Tag? Jeden Tag eine Karte|Quelle couleur a ta journée ? Une carte par jour
+109|Your last ten readings, with their stories|Deine letzten zehn Legungen samt Deutung|Tes dix derniers tirages avec leur récit
+110|Morva is an ancient Persian word;|Morva ist ein uraltes persisches Wort;|Morva est un très ancien mot persan ;
+111|it means a good omen, a blessing, a wish for luck.|es heisst gutes Omen, Segen, Glückswunsch.|il signifie bon présage, bénédiction, vœu de bonheur.
+112|When the omen you cast fell on the good Morva,|Fiel dein Los auf das gute Morva,|Quand ton présage tombait sur le bon Morva,
+113|the whole of that year turned out well.|so wurde das ganze Jahr dir gut.|toute l'année tournait en bien.
+114|Nizami, 12th century|Nizami, 12. Jahrhundert|Nizami, XIIe siècle
+115|-|-|-
+116|-|-|-
+117|-|-|-
+118|The story of this name|Die Geschichte dieses Namens|L'histoire de ce nom
+119|Reduce motion|Bewegung reduzieren|Réduire les mouvements
+120|About|Über Morva|À propos
+121|Vibration test|Vibrationstest|Test de vibration
+122|What Morva means|Was Morva bedeutet|Ce que veut dire Morva
+123|What would you like to know?|Was möchtest du wissen?|Que veux-tu savoir ?
+124|Choose one. Morva takes care of the cards and the layout.|Wähl eine Frage. Um Karten und Legebild kümmert sich Morva.|Choisis. Morva s'occupe des cartes et de la disposition.
+125|What is your question?|Wie lautet deine Frage?|Quelle est ta question ?
+126|Write it down if you like|Schreib sie auf, wenn du magst|Écris-la si tu veux
+127|What you write is not stored; it only goes to an AI service to write this answer.|Dein Text wird nicht gespeichert; er geht nur für diese Antwort an einen KI-Dienst.|Ton texte n'est pas conservé ; il est envoyé à un service d'IA uniquement pour cette réponse.
+128|I know tarot; let me set it up myself|Ich kenne Tarot; ich stelle es selbst ein|Je connais le tarot ; je règle moi-même
+129|Which cards?|Mit welchen Karten?|Avec quelles cartes ?
+130|Include reversed cards|Umgekehrte Karten zulassen|Inclure les cartes renversées
+131|A reversed card shows the shadow side of the same meaning|Eine umgekehrte Karte zeigt die Schattenseite derselben Bedeutung|Une carte renversée montre la part d'ombre du même sens
+132|Let me choose the number and the pace too|Ich wähle auch Zahl und Rhythmus|Je choisis aussi le nombre et le rythme
+133|For example: should I accept this new job?|Zum Beispiel: Soll ich diese neue Stelle annehmen?|Par exemple : dois-je accepter ce nouveau travail ?
+134|Deck|Deck|Jeu
+135|Reversed cards|Umgekehrte Karten|Cartes renversées
+136|The number in your heart|Deine Zahl|Le nombre de ton cœur
+137|Pick the first number that feels right. It marks where the deck starts to turn.|Nimm die erste Zahl, die sich richtig anfühlt. Von dort beginnt das Deck zu kreisen.|Prends le premier nombre qui te parle. C'est de là que la ronde commence.
+138|I leave it to Morva|Ich überlasse es Morva|Je laisse Morva choisir
+139|Pace|Rhythmus|Rythme
+140|Which pace suits your heart today? It sets the hidden rhythm of the cards.|Welcher Rhythmus passt heute zu dir? Er bestimmt, wie die verdeckten Karten kreisen.|Quel rythme te va aujourd'hui ? Il donne la cadence cachée des cartes.
+141|Moon pace|Mondrhythmus|Rythme de la lune
+142|Calm and slow|Ruhig und langsam|Calme et lent
+143|Homa pace|Homa-Rhythmus|Rythme du Homa
+144|Balanced|Ausgewogen|Équilibré
+145|Sun pace|Sonnenrhythmus|Rythme du soleil
+146|Fast and fiery|Schnell und feurig|Vif et ardent
+147|Morva's choice|Morvas Wahl|Au choix de Morva
+148|One of the three, by chance|Einer der drei, per Zufall|L'un des trois, au hasard
+149|Do you have an intention? (optional)|Hast du ein Anliegen? (freiwillig)|As-tu une intention ? (facultatif)
+150|Your intention is not stored; it only goes to an AI service to write this reading.|Dein Anliegen wird nicht gespeichert; es geht nur für diese Deutung an einen KI-Dienst.|Ton intention n'est pas conservée ; elle est envoyée à un service d'IA uniquement pour cette lecture.
+151|Pace|Rhythmus|Rythme
+152|For example: about my new job…|Zum Beispiel: zu meiner neuen Stelle…|Par exemple : au sujet de mon nouveau travail…
+153|Start|Drehung|Lancer
+154|turning|starten|la ronde
+155|Keep|Weiter-|Continuer
+156|Next card|Nächste Karte|Carte suivante
+157|Draw|Karte|Tirer
+158|my card|ziehen|ma carte
+159|Mix|Mischen|Mélanger
+160|The hidden order of the cards is mixed up|Die verdeckte Reihenfolge wird durcheinandergebracht|L'ordre caché des cartes est bouleversé
+161|Cut|Abheben|Couper
+162|The deck is split where your moment falls|Das Deck wird geteilt, wo dein Moment hinfällt|Le jeu se divise là où tombe ton instant
+163|What do these do?|Was bewirken sie?|À quoi servent-ils ?
+164|The cards turn, hidden and without pause. Each touch is recorded on the server at that very moment: “Mix” and “Cut” change the order, “Draw my card” takes the card that is in the drawing position right then. No one, not even Morva, knows the card before you touch.|Die Karten kreisen verdeckt und ohne Pause. Jede Berührung wird im selben Moment auf dem Server festgehalten: «Mischen» und «Abheben» ändern die Reihenfolge, «Karte ziehen» nimmt die Karte, die gerade am Ziehplatz liegt. Niemand, auch Morva nicht, kennt sie vor deiner Berührung.|Les cartes tournent, cachées et sans arrêt. Chaque toucher est enregistré sur le serveur à l'instant même : « Mélanger » et « Couper » changent l'ordre, « Tirer ma carte » prend celle qui se trouve alors à la place du tirage. Personne, pas même Morva, ne la connaît avant ton toucher.
+165|New reading|Neue Legung|Nouveau tirage
+166|Home|Start|Accueil
+167|Moves|Züge|Gestes
+168|-|-|-
+169|-|-|-
+170|-|-|-
+171|-|-|-
+172|-|-|-
+173|-|-|-
+174|-|-|-
+175|-|-|-
+176|-|-|-
+177|Intention|Anliegen|Intention
+178|-|-|-
+179|-|-|-
+180|What does Morva mean?|Was heisst Morva?|Que veut dire Morva ?
+181|Morva is a true Persian word, handed down from Pahlavi, the language of the Sasanian empire. It means a good omen, a blessing, a kind wish. Old poets such as Rudaki and Nizami used it when they wished someone well. Its opposite is “morghva”: a bad omen, a curse.|Morva ist ein echtes persisches Wort, überliefert aus dem Pahlavi, der Sprache des Sasanidenreichs. Es bedeutet gutes Omen, Segen, guter Wunsch. Alte Dichter wie Rudaki und Nizami gebrauchten es, wenn sie jemandem Gutes wünschten. Sein Gegenstück ist «Morghva»: schlechtes Omen, Fluch.|Morva est un vrai mot persan, venu du pehlevi, la langue de l'empire sassanide. Il signifie bon présage, bénédiction, vœu bienveillant. Les poètes anciens, comme Roudaki et Nizami, l'employaient pour souhaiter du bien à quelqu'un. Son contraire est « morghva » : mauvais présage, malédiction.
+182|“The Good Morva” was also the name of one of the thirty modes of Barbad, the great musician of the Sasanian court.|«Das gute Morva» hiess auch eine der dreissig Weisen Barbads, des grossen Musikers am Sasanidenhof.|« Le bon Morva » était aussi le nom de l'un des trente modes de Barbad, le grand musicien de la cour sassanide.
+183|The Morva emblem|Das Zeichen von Morva|L'emblème de Morva
+184|The bird is the Homa, the Persian bird of fortune. The star is the lucky star, and the book is the Divan of Hafez, which Persians have opened for guidance for centuries. The thirty pearls recall Barbad's thirty modes; the one that is a coloured gem is the twenty-second: the Good Morva.|Der Vogel ist der Homa, der persische Glücksvogel. Der Stern ist der Glücksstern, das Buch der Divan des Hafis, den Perser seit Jahrhunderten um Rat aufschlagen. Die dreissig Perlen erinnern an Barbads dreissig Weisen; die eine, die ein farbiger Edelstein ist, steht für die zweiundzwanzigste: das gute Morva.|L'oiseau est le Homa, l'oiseau persan de la fortune. L'étoile est la bonne étoile, et le livre, le Divan de Hafez, que les Persans ouvrent depuis des siècles pour y chercher conseil. Les trente perles rappellent les trente modes de Barbad ; celle qui est une gemme colorée est la vingt-deuxième : le bon Morva.
+185|What is tarot?|Was ist Tarot?|Qu'est-ce que le tarot ?
+186|Tarot is a set of 78 picture cards, and each card has something to say. You hold a question in your heart and draw cards; Morva tells you what each card, in its place, shows about your question. You don't need to know a single card.|Tarot sind 78 Bildkarten, und jede hat etwas zu sagen. Du trägst eine Frage im Herzen und ziehst Karten; Morva sagt dir, was jede Karte an ihrem Platz über deine Frage zeigt. Du brauchst keine einzige Karte zu kennen.|Le tarot, ce sont 78 cartes illustrées, et chacune a quelque chose à dire. Tu portes une question et tu tires des cartes ; Morva te dit ce que chaque carte, à sa place, montre de ta question. Tu n'as besoin d'en connaître aucune.
+187|Which reading is for me?|Welche Legung passt zu mir?|Quel tirage est pour moi ?
+188|An important question and some time: the full reading.|Eine wichtige Frage und etwas Zeit: die grosse Legung.|Une question importante et un peu de temps : le grand tirage.
+189|A brief answer: the short reading.|Eine knappe Antwort: die kurze Legung.|Une réponse brève : le petit tirage.
+190|-|-|-
+191|How Morva reads|Wie Morva liest|Comment Morva lit
+192|Your card is fixed the moment you touch it and never changes. In the full reading, each card's place, whether it is upright or reversed, its neighbours, the numbers and your question are weighed together; no card is read apart from the rest.|Deine Karte steht im Moment der Berührung fest und ändert sich nie. In der grossen Legung werden Platz, Richtung, Nachbarkarten, Zahlen und deine Frage zusammen gewogen; keine Karte wird für sich allein gelesen.|Ta carte est fixée au moment où tu la touches et ne change plus. Dans le grand tirage, la place de chaque carte, son sens, ses voisines, les nombres et ta question sont pesés ensemble ; aucune carte n'est lue à part.
+193|-|-|-
+194|-|-|-
+195|-|-|-
+196|-|-|-
+197|-|-|-
+198|-|-|-
+199|-|-|-
+200|-|-|-
+201|-|-|-
+202|-|-|-
+203|-|-|-
+204|-|-|-
+205|-|-|-
+206|-|-|-
+207|Your data|Deine Daten|Tes données
+208|Readings are written with the help of AI. Your cards, your question and, if you speak, your voice are sent for this purpose only to AI services of other companies, including in the United States. Morva does not store the text of your question or your voice. Cards and readings stay in your history for 30 days.|Die Deutung entsteht mit Hilfe von KI. Karten, Frage und, falls du sprichst, deine Stimme gehen nur dafür an KI-Dienste anderer Unternehmen, auch in den USA. Den Text deiner Frage und deine Stimme speichert Morva nicht. Karten und Deutung bleiben 30 Tage in deinem Verlauf.|La lecture est écrite avec l'aide de l'IA. Tes cartes, ta question et, si tu parles, ta voix sont envoyées dans ce seul but à des services d'IA d'autres entreprises, y compris aux États-Unis. Morva ne conserve ni le texte de ta question ni ta voix. Les cartes et la lecture restent 30 jours dans ton historique.
+209|Please note|Zur Erinnerung|À savoir
+210|Morva is for entertainment and personal reflection, for people aged 18 and over. It does not guarantee the future and does not replace a doctor, therapist, lawyer or financial adviser. The decision is always yours.|Morva dient der Unterhaltung und dem eigenen Nachdenken, ab 18 Jahren. Es garantiert keine Zukunft und ersetzt weder Arzt, Therapeutin, Anwältin noch Finanzberater. Die Entscheidung liegt immer bei dir.|Morva est destiné au divertissement et à la réflexion personnelle, à partir de 18 ans. Il ne garantit pas l'avenir et ne remplace ni médecin, ni thérapeute, ni avocat, ni conseiller financier. La décision t'appartient toujours.
+211|Your last ten readings. Tap one to see it again.|Deine letzten zehn Legungen. Tippe eine an, um sie wieder zu sehen.|Tes dix derniers tirages. Touches-en un pour le revoir.
+212|Work and growth|Arbeit und Wachstum|Le travail et l'évolution
+213|intuition|Intuition|l'intuition
+214|setting out and building yourself|Aufbruch und der eigene Weg|le départ et la construction de soi
+215|Love and family|Liebe und Familie|L'amour et la famille
+216|feeling|Gefühl|le sentiment
+217|people and bonds|Menschen und Bindungen|les gens et les liens
+218|Community and conflict|Gemeinschaft und Konflikt|La vie en société et les conflits
+219|thought|Denken|la pensée
+220|conversation, dispute and the common good|Gespräch, Streit und Gemeinwohl|le dialogue, les différends et le bien commun
+221|Money and possessions|Geld und Besitz|L'argent et les biens
+222|practical sense|praktischer Sinn|le sens pratique
+223|foundations and resources|Fundament und Mittel|les bases et les ressources
+224|Young woman|Junge Frau|Jeune femme
+225|Young man|Junger Mann|Jeune homme
+226|Mature woman|Reife Frau|Femme mûre
+227|Mature man|Reifer Mann|Homme mûr
+228|Creative and full of energy|Kreativ und voller Energie|Créativité et énergie
+230|Sensitive and emotional|Feinfühlig und gefühlvoll|Sensibilité et émotion
+232|Sharp-minded, a fighter|Scharfsinnig und kämpferisch|Esprit vif et combatif
+234|Hard-working and practical|Fleissig und praktisch|Travail et sens pratique
+236|creative, lively|kreativ, lebendig|créatif, dynamique
+237|daring, competitive|kühn, ehrgeizig|audacieux, compétitif
+238|charming, down-to-earth|charmant, bodenständig|charmante, naturelle
+239|passionate, commanding|leidenschaftlich, bestimmend|passionné, autoritaire
+240|emotional, a dreamer|gefühlvoll, verträumt|émotif, rêveur
+241|sensitive, gracious|feinfühlig, liebenswürdig|sensible, affable
+242|nurturing, kind|fürsorglich, gütig|protectrice, tendre
+243|caring, diplomatic|mitfühlend, diplomatisch|bienveillant, diplomate
+244|ambitious, measured|ehrgeizig, überlegt|ambitieux, réfléchi
+245|dominant, combative|dominant, angriffig|dominateur, offensif
+246|striking, clever|auffallend, klug|remarquable, brillante
+247|analytical, strict|analytisch, streng|analytique, exigeant
+248|hard-working, practical|fleissig, praktisch|travailleur, pratique
+249|methodical, logical|methodisch, logisch|méthodique, logique
+250|resourceful, proud|findig, stolz|débrouillarde, fière
+251|enterprising, reliable|unternehmerisch, verlässlich|entreprenant, fiable
+252|No connection.|Keine Verbindung.|Pas de connexion.
+253|Preview error.|Fehler in der Vorschau.|Erreur dans l'aperçu.
+254|Skip|Überspringen|Passer
+255| min| Min.| min
+256|Almost there|Gleich geschafft|Presque fini
+257|Touch the light|Berühr das Licht|Touche la lumière
+258|Home: card of the day, past readings|Start: Tageskarte, frühere Legungen|Accueil : carte du jour, tirages passés
+259|What's on your heart?|Was liegt dir auf dem Herzen?|Qu'as-tu sur le cœur ?
+260|What is on your heart?|Was liegt dir auf dem Herzen?|Qu'as-tu sur le cœur ?
+261|For example: I don't know whether to change my job|Zum Beispiel: Ich weiss nicht, ob ich die Stelle wechseln soll|Par exemple : je ne sais pas si je dois changer de travail
+262|Ask|Fragen|Demander
+263|I'll write it|Ich schreibe es|Je préfère écrire
+264|I'll keep it in my heart|Ich behalte es für mich|Je le garde pour moi
+265|If you speak, your voice only goes to a speech service to be written down and is not kept.|Wenn du sprichst, geht deine Stimme nur zum Aufschreiben an einen Sprachdienst und wird nicht behalten.|Si tu parles, ta voix est envoyée à un service vocal uniquement pour être transcrite, sans être conservée.
+266|Go on|Sprich weiter|Continue
+267|Speak, I'll write|Sprich, ich schreibe|Parle, j'écris
+268|Writing…|Ich schreibe…|J'écris…
+269|Listening · done|Ich höre zu · fertig|J'écoute · terminé
+270|this matter|dieses Thema|ce sujet
+271|You don't have to say it|Du musst es nicht sagen|Tu n'as pas à le dire
+272|The cards will show where the heart of it lies.|Die Karten zeigen selbst, wo der Kern liegt.|Les cartes montreront où se trouve l'essentiel.
+273|For |Für |Pour 
+274| cards show: | Karten zeigen: | cartes montrent : 
+275|Hold your question in your heart. Wish for no particular answer and fear none.|Halt deine Frage im Herzen. Wünsch dir keine bestimmte Antwort und fürchte keine.|Garde ta question dans le cœur. N'espère aucune réponse et n'en crains aucune.
+276|Let's shuffle|Beginnen wir zu mischen|Commençons à mélanger
+277|I only want a yes or no|Ich will nur ein Ja oder Nein|Je veux juste un oui ou un non
+278|I meant something else|Ich meinte etwas anderes|Je voulais dire autre chose
+279|My card: |Meine Karte: |Ma carte : 
+280| · change| · ändern| · changer
+281|This talk did not count as a reading; your stars were returned.|Dieses Gespräch zählt nicht als Legung; deine Sterne sind zurück.|Cet échange ne compte pas comme un tirage ; tes étoiles te sont rendues.
+282|This talk did not count as a reading; your gift is still yours.|Dieses Gespräch zählt nicht als Legung; dein Geschenk bleibt dir.|Cet échange ne compte pas comme un tirage ; ton cadeau reste à toi.
+283|I won't answer this with cards|Das beantworte ich nicht mit Karten|Je ne réponds pas à cela avec des cartes
+284|Your safety comes first|Zuerst deine Sicherheit|Ta sécurité d'abord
+285|What you wrote matters, and it is hard to be alone with it. Call someone you trust right now and tell them this very sentence.|Was du geschrieben hast, ist wichtig, und es ist schwer, damit allein zu sein. Ruf jetzt jemanden an, dem du vertraust, und sag genau diesen Satz.|Ce que tu as écrit compte, et c'est dur de porter cela sans personne. Appelle maintenant quelqu'un en qui tu as confiance et dis-lui cette phrase, telle quelle.
+286|What happened to you is not your fault. If you are in danger now, go somewhere safe and call the police or emergency services.|Was dir geschehen ist, ist nicht deine Schuld. Wenn du jetzt in Gefahr bist, geh an einen sicheren Ort und ruf die Polizei oder den Notruf an.|Ce qui t'est arrivé n'est pas ta faute. Si tu es en danger maintenant, va dans un lieu sûr et appelle la police ou les urgences.
+287|Immediate danger|Akute Gefahr|Danger immédiat
+288|the emergency number of the country you are in|die Notrufnummer des Landes, in dem du bist|le numéro d'urgence du pays où tu te trouves
+294|Other countries|Andere Länder|Autres pays
+295|Which one is you?|Wer bist du?|Lequel est toi ?
+296|I ask only once. This card stands for you and disappears into the deck.|Ich frage nur einmal. Diese Karte steht für dich und verschwindet im Deck.|Je ne demande qu'une fois. Cette carte te représente et se perd dans le jeu.
+297|Touch one from each part.|Tippe in jedem Teil eine an.|Touche-en un dans chaque partie.
+298|Chosen by your intuition|Von deiner Intuition gewählt|Choisie par ton intuition
+299|This is my card|Das ist meine Karte|C'est ma carte
+300|Or choose by intuition from all the cards|Oder intuitiv aus allen Karten|Ou par intuition, parmi toutes les cartes
+301|Again, without your own card|Noch einmal, ohne deine eigene Karte|Encore une fois, sans ta propre carte
+302|Cut three times|Heb dreimal ab|Coupe trois fois
+303|With your left thumb. Wherever you touch the deck, it is cut there and the top goes to the left.|Mit dem linken Daumen. Wo du das Deck berührst, wird es geteilt, und der obere Teil wandert nach links.|Avec le pouce gauche. Là où tu touches le jeu, il est coupé et le dessus passe à gauche.
+304| cuts left| Mal noch| coupes restantes
+305|Where is your card?|Wo ist deine Karte?|Où est ta carte ?
+306|Four piles, four fields of life.|Vier Stapel, vier Felder des Lebens.|Quatre tas, quatre domaines de la vie.
+307|Show me|Zeig es mir|Montre-moi
+308|Searching the piles…|Ich suche in den Stapeln…|Je cherche dans les tas…
+309| was in this pile: | lag in diesem Stapel: | était dans ce tas : 
+310|. The way through is |. Der Weg hindurch: |. Le chemin passe par 
+311|.|.|.
+312|Your question was about “|Deine Frage galt «|Ta question portait sur « 
+313|”, but your card fell into “|», doch deine Karte lag in «| », mais ta carte est tombée dans « 
+314|”. Perhaps the knot is right there. Shall we go on through this window?|». Vielleicht sitzt der Knoten genau dort. Wollen wir durch dieses Fenster weitergehen?| ». Le nœud est peut-être là. On continue par cette fenêtre ?
+315|It matches your question. Shall we go on?|Das passt zu deiner Frage. Gehen wir weiter?|Cela correspond à ta question. On continue ?
+316|This is where the heart of it lies. Shall we go on through this window?|Hier liegt der Kern. Wollen wir durch dieses Fenster weitergehen?|C'est ici que se trouve l'essentiel. On continue par cette fenêtre ?
+317|Let's go on|Weiter|Continuons
+318|No, let's stop here|Nein, das genügt mir|Non, restons-en là
+319|The reading was closed here|Die Legung endet hier|Le tirage s'arrête ici
+320|No card was drawn. Come back when the question is clearer.|Es wurde keine Karte gezogen. Komm wieder, wenn die Frage klarer ist.|Aucune carte n'a été tirée. Reviens quand la question sera plus claire.
+321|Another question|Eine andere Frage|Une autre question
+322|Gather the piles|Nimm die Stapel auf|Ramasse les tas
+323|Touch them one by one, in whatever order your heart says.|Tippe sie nacheinander an, in der Reihenfolge, die dein Gefühl dir sagt.|Touche-les un à un, dans l'ordre que ton cœur te dicte.
+324|Pile |Stapel |Tas 
+325| from the left| von links| en partant de la gauche
+326|Draw your card|Zieh deine Karte|Tire ta carte
+327| cards to draw| Karten ziehen| cartes à tirer
+328|Touch the deck|Berühr das Deck|Touche le jeu
+329|Slide your finger over the fan and lift it on the card that calls you.|Gleite mit dem Finger über den Fächer und lass los bei der Karte, die dich ruft.|Fais glisser ton doigt sur l'éventail et relève-le sur la carte qui t'appelle.
+330|The cards are laid from the top of the deck.|Die Karten werden von oben ausgelegt.|Les cartes sont posées depuis le dessus du jeu.
+331|The cards are turning over…|Die Karten werden aufgedeckt…|Les cartes se retournent…
+332|Draw from the top|Von oben ziehen|Tirer du dessus
+333|Your reading|Deine Legung|Ton tirage
+334|The window of this reading: |Das Fenster dieser Legung: |La fenêtre de ce tirage : 
+335|Read everything through this field; the way through is |Lies alles durch dieses Feld; der Weg hindurch: |Lis tout à travers ce domaine ; le chemin passe par 
+336|What the whole reading says|Was die ganze Legung sagt|Ce que dit l'ensemble
+337|A hard card came up too. It is not a certain event; it shows a place that needs care.|Auch eine schwere Karte ist dabei. Sie ist kein sicheres Ereignis; sie zeigt eine Stelle, die Sorgfalt braucht.|Une carte difficile est apparue aussi. Ce n'est pas un événement certain ; elle montre un endroit qui demande du soin.
+338| more cards| weitere Karten| autres cartes
+339|A strength to get through this|Eine Kraft, um da durchzukommen|Une force pour traverser cela
+340|Layout “|Legebild «|Disposition « 
+341|”, Holistic Tarot, p. |», Holistic Tarot, S. | », Holistic Tarot, p. 
+342|Its force is there, but weakened|Die Kraft ist da, aber geschwächt|Sa force est là, mais affaiblie
+343|Its meaning is turned around|Die Bedeutung ist umgedreht|Son sens est inversé
+344|It leans towards harm|Sie neigt zum Schaden|Elle penche vers la perte
+345|Not here yet|Noch nicht da|Pas encore là
+346|A real person|Ein wirklicher Mensch|Une vraie personne
+347|A side of you|Eine Seite von dir|Une part de toi
+348|A person, or a side of you|Ein Mensch oder eine Seite von dir|Une personne, ou une part de toi
+349|Read it again|Noch einmal deuten|Relire le tirage
+350|Your question only goes to an AI service to write this reading and does not stay in your history.|Deine Frage geht nur für diese Deutung an einen KI-Dienst und bleibt nicht im Verlauf.|Ta question est envoyée à un service d'IA uniquement pour cette lecture et ne reste pas dans l'historique.
+351|The reading works inside the app; this is only a preview.|Die Deutung gibt es in der App; das hier ist nur eine Vorschau.|La lecture fonctionne dans l'application ; ceci n'est qu'un aperçu.
+352|I'm laying the cards side by side…|Ich lege die Karten nebeneinander…|Je pose les cartes côte à côte…
+353|I'm weighing neighbours and numbers…|Ich wäge Nachbarn und Zahlen ab…|Je pèse les voisines et les nombres…
+354|I'm reading them with your question…|Ich lese sie mit deiner Frage…|Je les lis avec ta question…
+355|Now I'm writing…|Jetzt schreibe ich…|Maintenant j'écris…
+356|The AI did not answer just now; this short reading comes from Morva's own store of meanings.|Die KI hat gerade nicht geantwortet; diese kurze Deutung stammt aus Morvas eigenem Bestand.|L'IA n'a pas répondu ; cette courte lecture vient du fonds propre de Morva.
+357|The heart of it|Der Kern|Le cœur du tirage
+358|Beneath it|Darunter|Sous la surface
+359|The pattern|Das Muster|Le motif d'ensemble
+360|If things stay as they are|Wenn alles so bleibt|Si rien ne change
+361|If something changes|Wenn sich etwas ändert|Si quelque chose change
+362|The brightest card: |Die hellste Karte: |La carte la plus lumineuse : 
+363|One small thing to do|Eine kleine Tat|Un petit geste
+364|A question for yourself|Eine Frage an dich|Une question pour toi
+365|From the world of tarot|Aus der Welt des Tarots|Du monde du tarot
+366|The full reading · |Die grosse Legung · |Le grand tirage · 
+367|Each card's place, its direction, its neighbours and the numbers were weighed together.|Platz und Richtung jeder Karte, ihre Nachbarn und die Zahlen wurden zusammen gewogen.|La place et le sens de chaque carte, ses voisines et les nombres ont été pesés ensemble.
+368|Try again|Noch einmal|Réessayer
+369|Tarot Morva|Tarot Morva|Tarot Morva
+370|Preview; not saved to your history|Vorschau; wird nicht im Verlauf gespeichert|Aperçu ; non enregistré dans l'historique
+956|Hello. I'm Morva. From here to the end, I'm with you.|Hallo. Ich bin Morva. Von hier bis zum Ende bin ich bei dir.|Bonjour. Je suis Morva. D'ici jusqu'à la fin, je suis avec toi.
+957|Welcome back.|Schön, dass du wieder da bist.|Te revoilà. Bienvenue.
+958|Sit somewhere comfortable, and hold your phone in both hands.|Setz dich bequem hin, und nimm dein Handy in beide Hände.|Installe-toi bien, et prends ton téléphone dans tes deux mains.
+959|I'm in no hurry, and I won't judge you. You just be here.|Ich habe keine Eile, und ich urteile nicht. Sei einfach nur hier.|J'ai tout mon temps, et je ne te juge pas. Sois simplement là.
+960|Breathe with the light. Slowly… breathe in.|Atme mit dem Licht. Langsam… atme ein.|Respire avec la lumière. Doucement… inspire.
+961|Hold.|Halten.|Garde.
+962|Let go… breathe out.|Loslassen… atme aus.|Relâche… expire.
+963|Let the weight of your body sink down, into the earth.|Lass das Gewicht deines Körpers sinken, in die Erde.|Laisse le poids de ton corps descendre, dans la terre.
+964|A full glass has no room for an answer. Five minutes; let's empty it together.|Ein volles Glas hat keinen Platz für eine Antwort. Fünf Minuten; leeren wir es zusammen.|Un verre plein n'a pas de place pour une réponse. Cinq minutes ; vidons-le ensemble.
+965|When the light and the vibration rise, breathe in. When they fall, let go. You can close your eyes.|Wenn Licht und Vibration steigen, atme ein. Wenn sie sinken, lass los. Du kannst die Augen schliessen.|Quand la lumière et la vibration montent, inspire. Quand elles descendent, relâche. Tu peux fermer les yeux.
+966|A thought came? Let it pass. Just return to your breath.|Ein Gedanke kommt? Lass ihn ziehen. Kehr einfach zu deinem Atem zurück.|Une pensée arrive ? Laisse-la passer. Reviens simplement à ton souffle.
+967|With each breath out, give a little of the weight to the earth. From your head, your shoulders, the soles of your feet. The earth will hold it.|Gib mit jedem Ausatmen ein Stück Schwere an die Erde. Vom Kopf, von den Schultern, von den Fusssohlen. Die Erde hält es.|À chaque expiration, donne un peu de ce poids à la terre. De ta tête, de tes épaules, de la plante de tes pieds. La terre le portera.
+968|A warm light, in the middle of your forehead. Let it come down slowly, to your heart. Your question is right there.|Ein warmes Licht, mitten auf deiner Stirn. Lass es langsam sinken, bis zu deinem Herzen. Genau dort ist deine Frage.|Une lumière chaude, au milieu de ton front. Laisse-la descendre doucement, jusqu'à ton cœur. Ta question est là.
+969|Wish for no answer, and fear no answer.|Wünsch dir keine Antwort, und fürchte keine.|N'espère aucune réponse, et n'en crains aucune.
+970|What's on your heart? Say it in one sentence, the way you'd tell a friend, or write it.|Was liegt dir auf dem Herzen? Sag es in einem Satz, wie einem guten Freund, oder schreib es.|Qu'as-tu sur le cœur ? Dis-le en une phrase, comme à un ami, ou écris-le.
+971|I heard you. Hold your question in your heart.|Ich habe dich gehört. Halt deine Frage im Herzen.|C'est entendu. Garde ta question dans ton cœur.
+972|You don't have to say it. The cards will show it themselves.|Du musst es nicht sagen. Die Karten zeigen es von selbst.|Tu n'as pas besoin de le dire. Les cartes le montreront d'elles-mêmes.
+973|Which one is like you?|Welche ist dir ähnlich?|Laquelle te ressemble ?
+974|First, I shuffle the cards.|Zuerst mische ich die Karten.|D'abord, je mélange les cartes.
+975|Your turn. Put both thumbs down. The harder you press, the faster it goes.|Jetzt du. Leg beide Daumen auf. Je fester, desto schneller.|À toi. Pose tes deux pouces. Plus tu appuies, plus ça va vite.
+976|With your left thumb, cut three times. From the known… to the unknown.|Heb mit dem linken Daumen dreimal ab. Vom Bekannten… zum Unbekannten.|Avec le pouce gauche, coupe trois fois. Du connu… vers l'inconnu.
+977|Let's see where your card is.|Schauen wir, wo deine Karte ist.|Voyons où se trouve ta carte.
+978|Once more… without your own card.|Noch einmal… ohne deine eigene Karte.|Encore une fois… sans ta propre carte.
+979|Pick up the piles, in whatever order your heart says.|Nimm die Stapel auf, in der Reihenfolge, die dein Gefühl dir sagt.|Ramasse les tas, dans l'ordre que ton cœur te dicte.
+980|Slide your finger over the cards. The one that calls you, draw it.|Gleite mit dem Finger über die Karten. Die dich ruft, die ziehst du.|Fais glisser ton doigt sur les cartes. Celle qui t'appelle, tire-la.
+981|Touch the deck.|Berühr das Deck.|Touche le jeu.
+982|This is your reading. Take your time with it.|Das ist deine Legung. Schau sie dir in Ruhe an.|Voici ton tirage. Regarde-le tranquillement.
+986|Microphone access was denied. Turn it on in Settings, or write.|Kein Zugriff aufs Mikrofon. Schalte es in den Einstellungen ein oder schreib.|Accès au micro refusé. Active-le dans les réglages, ou écris.
+987|I couldn't reach the microphone. Check its permission in Settings, or write.|Ich erreiche das Mikrofon nicht. Prüf die Erlaubnis in den Einstellungen oder schreib.|Je n'atteins pas le micro. Vérifie l'autorisation dans les réglages, ou écris.
+988|I didn't hear anything. Speak a little closer.|Ich habe nichts gehört. Sprich etwas näher.|Je n'ai rien entendu. Parle plus près.
+989|Your voice could not be written down. Say it again, or write.|Deine Stimme wurde nicht aufgeschrieben. Sag es noch einmal oder schreib.|Ta voix n'a pas pu être transcrite. Répète, ou écris.
+990|Tap the microphone on your keyboard; it writes right here.|Tippe auf das Mikrofon deiner Tastatur; es schreibt direkt hier.|Touche le micro de ton clavier ; il écrit ici même.
+1241|<b>|Noch <b>|Encore <b>
+1242|</b> more to shuffle the deck well.|</b> Mal, dann ist das Deck gut gemischt.|</b> fois pour bien mélanger le jeu.
+1243|</b> times shuffled. Go on, or tap “Enough”.|</b> Mal gemischt. Mach weiter oder tippe auf «Genug».|</b> fois mélangé. Continue, ou touche « Assez ».
+1244|This phone does not sense pressure: <b>rub</b> your thumbs over the two fields.|Dieses Handy erkennt keinen Druck: <b>Reib</b> die Daumen über die beiden Felder.|Ce téléphone ne sent pas la pression : <b>frotte</b> tes pouces sur les deux zones.
+1245|Hold both thumbs on the two fields <b>at the same time</b>. Harder means faster.|Halt beide Daumen <b>gleichzeitig</b> auf die zwei Felder. Fester heisst schneller.|Garde les deux pouces <b>en même temps</b> sur les deux zones. Plus fort, plus vite.
+1246|<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="Sound">Sound: on</button><button type="button" class="st-c">Adjust</button><button type="button" class="st-r">Landscape</button></span></div>|<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="Ton">Ton: an</button><button type="button" class="st-c">Anpassen</button><button type="button" class="st-r">Quer</button></span></div>|<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="Son">Son : activé</button><button type="button" class="st-c">Régler</button><button type="button" class="st-r">Paysage</button></span></div>
+1247|<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>Left thumb</span></div><button type="button" class="st-ok">Enough</button><div class="st-pad" data-k="R"><i></i><span>Right thumb</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>|<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>Linker Daumen</span></div><button type="button" class="st-ok">Genug</button><div class="st-pad" data-k="R"><i></i><span>Rechter Daumen</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>|<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>Pouce gauche</span></div><button type="button" class="st-ok">Assez</button><div class="st-pad" data-k="R"><i></i><span>Pouce droit</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>
+1248|Portrait|Hoch|Portrait
+1249|Landscape|Quer|Paysage
+1250|Sound: on|Ton: an|Son : activé
+1251|Sound: off|Ton: aus|Son : coupé
+1252|softly|sanft|doucement
+1253|firmly|fest|fermement
+1254|Put both thumbs down <b>|Leg beide Daumen <b>|Pose les deux pouces <b>
+1255|</b>.|</b> auf.|</b>.
+1256|Now press <b>firmly</b>|Jetzt <b>fest</b> drücken|Maintenant appuie <b>fort</b>
+1257|Hold <b>softly</b>|<b>Sanft</b> halten|Tiens <b>doucement</b>
+1258|Did you feel the vibration?|Hast du die Vibration gespürt?|As-tu senti la vibration ?
+1259|Yes|Ja|Oui
+1260|iPhone: in Settings, under “Sounds & Haptics”, “System Haptics” must be on.|iPhone: In den Einstellungen unter «Töne & Haptik» muss «Systemhaptik» eingeschaltet sein.|iPhone : dans Réglages, « Sons et vibrations », l'option « Vibrations du système » doit être activée.
+1261|Vibrate again|Noch einmal vibrieren|Vibrer encore
+1262|Continue|Weiter|Continuer
+1263|The deck is fully shuffled; lift your thumbs.|Das Deck ist ganz durchgemischt; nimm die Daumen weg.|Le jeu est bien mélangé ; retire tes pouces.
+1264|</b> times|</b> Mal|</b> fois
+1265| · lift your thumbs whenever it feels enough| · nimm die Daumen weg, wenn es sich genug anfühlt| · retire tes pouces quand tu sens que c'est assez
+1266|Put the other thumb down too.|Leg auch den anderen Daumen auf.|Pose aussi l'autre pouce.
+1267|Hold the phone in both hands, best in landscape. First I get to know your hand for four seconds: two softly, two firmly.|Nimm das Handy in beide Hände, am besten quer. Zuerst lerne ich vier Sekunden lang deine Hand kennen: zwei sanft, zwei fest.|Prends le téléphone à deux mains, de préférence en paysage. D'abord, quatre secondes pour connaître ta main : deux doucement, deux fort.
+1268|Start|Start|Commencer
+1269|Without adjusting|Ohne Anpassung|Sans réglage
+1270|For entertainment and personal reflection; it does not guarantee the future\nand does not replace medical, legal or financial advice.|Zur Unterhaltung und zum eigenen Nachdenken; garantiert keine Zukunft\nund ersetzt keine medizinische, rechtliche oder finanzielle Beratung.|Pour le divertissement et la réflexion personnelle ; ne garantit pas l'avenir\net ne remplace pas un avis médical, juridique ou financier.
+1271|Morva reading|Morva Legung|Tirage Morva
+1272|Reading|Legung|Tirage
+1273|The sheet was sent; save or forward it from there.|Das Blatt wurde gesendet; speichere oder teile es von dort.|La feuille a été envoyée ; enregistre-la ou partage-la de là.
+1274|The sheet could not be sent.|Das Blatt konnte nicht gesendet werden.|La feuille n'a pas pu être envoyée.
+1275|The sheet was saved.|Das Blatt wurde gespeichert.|La feuille a été enregistrée.
+1276|Get the golden sheet of your reading|Hol dir das goldene Blatt deiner Legung|Obtiens la feuille dorée de ton tirage
+1277|Setting the seal…|Ich setze das Siegel…|J'appose le sceau…
+1278|The sheet could not be made; tap again.|Das Blatt konnte nicht erstellt werden; tippe noch einmal.|La feuille n'a pas pu être créée ; touche encore.
+1279|beginning and force|Anfang und Kraft|le début et l'élan
+1280|balance and choice|Gleichgewicht und Wahl|l'équilibre et le choix
+1281|fruit and growth|Frucht und Entfaltung|le fruit et l'expansion
+1282|stability and boundaries|Stabilität und Grenzen|la stabilité et les limites
+1283|crisis and movement|Krise und Bewegung|la crise et le mouvement
+1284|harmony and kindness|Harmonie und Zuneigung|l'harmonie et l'affection
+1285|growth and understanding|Wachstum und Verstehen|la croissance et la compréhension
+1286|order and making things real|Ordnung und Verwirklichung|l'ordre et la réalisation
+1287|a change for the good|Wandel zum Guten|un changement heureux
+1288|the end of a cycle|das Ende eines Kreises|la fin d'un cycle
+1289|success|Erfolg|la réussite
+1290|drifting apart|Entfernung voneinander|l'éloignement
+1291|a warning of deceit|eine Warnung vor Täuschung|une mise en garde contre la tromperie
+1292|effort and plenty|Mühe und Fülle|l'effort et l'abondance
+1293|competition|Wettstreit|la rivalité
+1294|an alliance|ein Bündnis|une alliance
+1295|a short journey|eine kurze Reise|un court voyage
+1296|the last knot before arrival|der letzte Knoten vor dem Ziel|le dernier nœud avant l'arrivée
+1297|work, drive and creation|Arbeit, Antrieb und Schaffen|le travail, l'élan et la création
+1298|feeling and relationship|Gefühl und Beziehung|le sentiment et la relation
+1299|thought and struggle; beware of losing something|Denken und Ringen; gib acht, nichts zu verlieren|la pensée et la lutte ; prends garde à ce que tu pourrais perdre
+1300|money and practical work|Geld und praktische Arbeit|l'argent et le travail concret
+1301|Many great cards: this matter leaves a lasting mark, or strong outside forces are at work. Your freedom lies mostly in the answer you give.|Viele grosse Karten: Dieses Thema wirkt lange nach, oder starke äussere Kräfte sind am Werk. Deine Freiheit liegt vor allem in der Antwort, die du gibst.|Beaucoup de grandes cartes : ce sujet laisse une trace durable, ou de fortes forces extérieures sont à l'œuvre. Ta liberté est surtout dans la réponse que tu donnes.
+1303| lead the reading: its main theme is | führen die Legung an: Das Hauptthema ist | dominent le tirage : le thème principal est 
+1305| and | und | et 
+1306| compete with each other: two forces are struggling within you.| stehen im Wettstreit: In dir ringen zwei Kräfte.| sont en rivalité : deux forces luttent en toi.
+1308|There are no |Es fehlen die |Il n'y a pas de 
+1309|, although that is the very subject. This absence is an answer in itself: see what has been left empty in this field.|, obwohl es genau darum geht. Dieses Fehlen ist selbst eine Antwort: Schau, was in diesem Feld leer geblieben ist.|, alors que c'est justement le sujet. Cette absence est déjà une réponse : regarde ce qui est resté vide dans ce domaine.
+1311|One|Eins|Un
+1312| repeats: | wiederholt sich: | se répète : 
+1313|; three of them point to |; dreimal steht für |; trois fois, c'est le signe de : 
+1314|||
+1316|Many faces: influential people are part of this story|Viele Gesichter: Einflussreiche Menschen spielen mit|Beaucoup de visages : des personnes influentes participent à cette histoire
+1317|, and there is tension between them|, und zwischen ihnen gibt es Spannung|, et il y a des tensions entre elles
+1319|The active forces prevail: perhaps you are holding on too tightly; let go somewhere.|Die treibenden Kräfte überwiegen: Vielleicht hältst du zu fest; lass an einer Stelle los.|Les forces actives dominent : tu retiens peut-être trop ; lâche prise quelque part.
+1321|The receptive forces prevail: perhaps you are standing still; take one firm step.|Die empfangenden Kräfte überwiegen: Vielleicht stehst du still; mach einen entschiedenen Schritt.|Les forces réceptives dominent : tu es peut-être à l'arrêt ; fais un pas décidé.
+1322|The numbers are low: this is still the beginning.|Die Zahlen sind klein: Du stehst noch am Anfang.|Les nombres sont petits : ce n'est encore que le début.
+1324|The numbers are high: this has been going on for a while.|Die Zahlen sind hoch: Das läuft schon eine Weile.|Les nombres sont grands : cela dure depuis un moment.
+1325|No great card came up: this is everyday work, and most of it is in your hands.|Keine grosse Karte: Das hier ist Alltag, und das meiste liegt in deiner Hand.|Aucune grande carte : c'est du quotidien, et l'essentiel est entre tes mains.
+1327|No answer yet; not all the factors have been found.|Noch keine Antwort; nicht alle Umstände sind sichtbar.|Pas encore de réponse ; tous les éléments ne sont pas réunis.
+1328|Leaning towards yes.|Eher ja.|Plutôt oui.
+1329|Leaning towards no.|Eher nein.|Plutôt non.
+1330|Yes.|Ja.|Oui.
+1331|Yes, but with a delay or a warning.|Ja, aber mit Verzögerung oder Warnung.|Oui, mais avec un retard ou une mise en garde.
+1332|First |Zuerst |D'abord 
+1333|yes|ja|oui
+1334|, in the end |, am Ende |, à la fin 
+1459|This needs your permission. Choose, then tap again.|Dafür braucht es deine Erlaubnis. Wähle und tippe dann noch einmal.|Il faut ton autorisation. Choisis, puis touche encore.
+1460|Tarot Morva\n\n|Tarot Morva\n\n|Tarot Morva\n\n
+1461|\n\nFor entertainment and personal reflection.|\n\nZur Unterhaltung und zum eigenen Nachdenken.|\n\nPour le divertissement et la réflexion personnelle.
+1462|Permission for the reading|Erlaubnis für die Deutung|Autorisation pour la lecture
+1463|The reading is written by AI. For this, your cards and the question you write are sent to AI services of other companies, including in the United States.|Die Deutung schreibt eine KI. Dafür gehen deine Karten und die Frage, die du schreibst, an KI-Dienste anderer Unternehmen, auch in den USA.|La lecture est écrite par une IA. Pour cela, tes cartes et la question que tu écris sont envoyées à des services d'IA d'autres entreprises, y compris aux États-Unis.
+1464|If you speak instead of writing, your voice goes to the same services only to be written down.|Wenn du sprichst statt schreibst, geht auch deine Stimme nur zum Aufschreiben an diese Dienste.|Si tu parles au lieu d'écrire, ta voix est envoyée à ces mêmes services, uniquement pour être transcrite.
+1465|Your name, number and location are not collected. It is better not to write anyone's full name in your question.|Name, Nummer und Standort werden nicht erhoben. Schreib am besten keinen vollen Namen in deine Frage.|Ton nom, ton numéro et ta position ne sont pas collectés. Mieux vaut ne pas écrire le nom complet de quelqu'un dans ta question.
+1466|Without this permission you can still draw cards and see their meanings.|Auch ohne diese Erlaubnis kannst du Karten ziehen und ihre Bedeutung sehen.|Sans cette autorisation, tu peux quand même tirer des cartes et voir leur sens.
+1467|I allow it|Ich erlaube es|J'autorise
+1468|Without AI|Ohne KI|Sans IA
+1469|Privacy and data|Datenschutz und Daten|Confidentialité et données
+1470|Morva works without a name or an account. The server only keeps a random ID, your cards and your readings, and deletes them after 30 days.|Morva kommt ohne Namen und Konto aus. Der Server behält nur eine Zufallskennung, deine Karten und Deutungen und löscht sie nach 30 Tagen.|Morva fonctionne sans nom ni compte. Le serveur ne garde qu'un identifiant aléatoire, tes cartes et tes lectures, et les efface après 30 jours.
+1471|The text of your question is not stored, and there are no ads and no tracking.|Der Text deiner Frage wird nicht gespeichert; es gibt keine Werbung und kein Tracking.|Le texte de ta question n'est pas conservé ; ni publicité, ni pistage.
+1472|AI: |KI: |IA : 
+1473|on.|ein.|activée.
+1474|off.|aus.|désactivée.
+1475|Close|Schliessen|Fermer
+1476|Withdraw the AI permission|KI-Erlaubnis zurückziehen|Retirer l'autorisation de l'IA
+1477|Allow AI|KI erlauben|Autoriser l'IA
+1478|Delete all my data|Alle meine Daten löschen|Effacer toutes mes données
+1479|Delete everything?|Alles löschen?|Tout effacer ?
+1480|All readings on the server and all settings on this phone will be deleted. This cannot be undone.|Alle Legungen auf dem Server und alle Einstellungen auf diesem Handy werden gelöscht. Das lässt sich nicht rückgängig machen.|Tous les tirages du serveur et tous les réglages de ce téléphone seront effacés. C'est irréversible.
+1481|No, keep it|Nein, behalten|Non, garder
+1482|Yes, delete|Ja, löschen|Oui, effacer
+1483|Not deleted|Nicht gelöscht|Non effacé
+1484|I couldn't reach the server. Nothing was deleted.|Der Server war nicht erreichbar. Es wurde nichts gelöscht.|Le serveur est injoignable. Rien n'a été effacé.
+1485|OK|OK|D'accord
