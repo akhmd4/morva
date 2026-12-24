@@ -27,6 +27,27 @@
   function renew() { try { if (sessionStorage.getItem('renew')) return; sessionStorage.setItem('renew', '1'); } catch (e) { return; } post({ t: 'reset' }); }
   function share() { var r = document.getElementById('reading'), s = r ? r.innerText.trim() : ''; post({ t: 'share', s: 'فال مُروا\n\n' + s.slice(0, 6000) + '\n\nبرای سرگرمی و تأمل شخصی.' }); }
 
+  /* ── App Store: گوشی خرید می‌کند، سرور رسید امضاشده را می‌سنجد، بعد خرید بسته می‌شود. رسیدِ ناتمام هر بار دوباره فرستاده می‌شود. ── */
+  var PR = {}, asked = 0, loadCb = [], buyCb = null, busy = {}, pre = I.bundle ? I.bundle + '.' : '';
+  function loaded() { asked = 2; loadCb.splice(0).forEach(function (f) { f(); }); }
+  function send(jws, id, n) {
+    if (busy[id]) return; busy[id] = 1; if (buyCb) buyCb('wait');
+    window.fetch(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ req: { action: 'shop', op: 'apple', jws: jws } }) }).then(function (r) { return r.json(); }).then(function (r) {
+      busy[id] = 0; if (r.ok && r.done || r.error === 'revoked') post({ t: 'store', op: 'finish', id: id });
+      if (buyCb && (r.ok || !n)) { var f = buyCb; buyCb = null; f(r.ok ? 'ok' : 'err', r); }
+    }).catch(function () { busy[id] = 0; if (n > 0) return setTimeout(function () { send(jws, id, n - 1); }, 2500); if (buyCb) { var f = buyCb; buyCb = null; f('err'); } });
+  }
+  window.MorvaIOS._store = function (m) {
+    if (m.op === 'products') { m.list.forEach(function (x) { PR[x.id] = x; }); loaded(); }
+    if (m.op === 'tx') send(m.jws, m.id, buyCb ? 3 : 0);
+    if (m.op === 'bought' && buyCb) { var f = buyCb; buyCb = null; f(m.st); }
+  };
+  window.MorvaIOS.store = {
+    price: function (k) { return PR[pre + k] ? PR[pre + k].price : '…'; }, val: function (k) { return PR[pre + k] ? PR[pre + k].value : 0; },
+    load: function (packs, f) { if (asked === 2 && Object.keys(PR).length) return f(); loadCb.push(f); if (asked === 1) return; asked = 1; var ids = []; Object.keys(packs).forEach(function (i) { packs[i].forEach(function (x) { ids.push(pre + x[2]); }); }); post({ t: 'store', op: 'load', ids: ids }); setTimeout(function () { if (asked === 1) { loaded(); asked = 0; } }, 7000); },
+    buy: function (k, tag, f) { if (!PR[pre + k]) { asked = 0; return f('price'); } buyCb = f; post({ t: 'store', op: 'buy', p: pre + k, a: tag }); }
+  };
+
   /* ── برگه‌ها ── */
   function sheet(title, paras, btns) {
     var old = document.getElementById('ios-sheet'); if (old) old.remove();
@@ -46,12 +67,12 @@
       [['بستن', function () {}], [on ? 'اجازهٔ هوش مصنوعی را پس می‌گیرم' : 'اجازهٔ هوش مصنوعی', on ? function () { set(KEY, '0'); } : consent], ['همهٔ داده‌هایم را پاک کن', wipe]]);
   }
   function wipe() {
-    sheet('همه چیز پاک شود؟', ['همهٔ فال‌ها از سرور و همهٔ تنظیم‌ها از این گوشی پاک می‌شود. برگشت ندارد.'], [['نه، نگه دار', function () {}], ['بله، پاک کن', function () {
-      real(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { ios: I.token }, req: { action: 'erase' } }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; try { localStorage.clear(); } catch (e) {} post({ t: 'reset' }); }).catch(function () { sheet('پاک نشد', ['به سرور نرسیدم. چیزی پاک نشده است.'], [['باشه', function () {}]]); });
+    sheet('همه چیز پاک شود؟', ['همهٔ فال‌ها از سرور و همهٔ تنظیم‌ها از این گوشی پاک می‌شود. برگشت ندارد. فال‌هایی که خریده‌ای و هنوز باز نکرده‌ای می‌ماند.'], [['نه، نگه دار', function () {}], ['بله، پاک کن', function () {
+      real(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { ios: I.token }, req: { action: 'erase' } }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; try { localStorage.clear(); } catch (e) {} post({ t: 'retry' }); }).catch(function () { sheet('پاک نشد', ['به سرور نرسیدم. چیزی پاک نشده است.'], [['باشه', function () {}]]); });
     }]]);
   }
   document.addEventListener('DOMContentLoaded', function () {
     var m = document.getElementById('ios-msg'); if (m && I.message) m.textContent = I.message; var r = document.getElementById('ios-retry'); if (r) r.onclick = window.MorvaIOS.retry; var d = document.getElementById('ios-data'); if (d) d.onclick = data;
-    if (I.token && get(KEY) === null) consent();
+    if (I.token && get(KEY) === null) consent(); if (I.token) setTimeout(function () { post({ t: 'store', op: 'flush' }); }, 1500);
   });
 })();

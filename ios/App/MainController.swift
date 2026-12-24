@@ -6,6 +6,10 @@ import WebKit
 final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var web: WKWebView!
     private let haptics = Haptics()
+    private lazy var store = Store { [weak self] m in
+        guard let d = try? JSONSerialization.data(withJSONObject: m), let j = String(data: d, encoding: .utf8) else { return }
+        self?.web.evaluateJavaScript("window.MorvaIOS&&MorvaIOS._store(" + j + ")")
+    }
     private let motion = CMMotionManager()
     private var tilt = CGPoint(x: 9, y: 9)
     private let spinner = UIActivityIndicatorView(style: .large)
@@ -63,7 +67,7 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
         spinner.startAnimating()
         Task { @MainActor in
             let s = await Session.ensure()
-            let d = try! JSONSerialization.data(withJSONObject: ["token": s.token, "message": s.message])
+            let d = try! JSONSerialization.data(withJSONObject: ["token": s.token, "message": s.message, "bundle": Bundle.main.bundleIdentifier ?? ""])
             let u = web.configuration.userContentController
             u.removeAllUserScripts()
             u.addUserScript(WKUserScript(source: "window.__MORVA_IOS__=" + String(data: d, encoding: .utf8)! + ";", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -89,6 +93,7 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
             a.popoverPresentationController?.sourceView = view
             present(a, animated: true)
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
+        case "store": store.handle(b)
         case "retry": open()
         case "reset": Session.clear(); open()
         case "log": NSLog("MORVA-JS %@", String(describing: b["s"] ?? ""))

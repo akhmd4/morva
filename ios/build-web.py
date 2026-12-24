@@ -39,6 +39,7 @@ if tg:
 else:
     i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
     i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
+    if ed == 'hafez': i = rep(i, 'if (r.pay) MorvaShop', 'if (false) MorvaShop')                # حافظ تا روشن شدن اجازه‌ها فروخته نمی‌شود
     i = rep(i, 'فرستادن در چت', 'هم‌رسانی', 3)
     i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
     i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
