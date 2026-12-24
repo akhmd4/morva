@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  var CREDIT_TEXT = 'متن: نیساری، گنجور', CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT, C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
+  var CREDIT_TEXT = 'غزل: حافظ شیرازی', CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT, C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
   var FA = function (n) { return Number(n).toLocaleString('fa-IR', { useGrouping: false }); };
   var TOP = ['عشق و رابطه', 'آشنایی و ازدواج', 'بازگشت و آشتی', 'کار و شغل', 'پول و معامله', 'درس و امتحان', 'سفر و مهاجرت', 'خانواده و دوستان', 'تصمیم سر دوراهی', 'خبر و انتظار', 'حال دل و نگرانی', 'رقیب و بدخواه'];
   var SHORT = ['عشق', 'ازدواج', 'آشتی', 'کار', 'پول', 'درس', 'سفر', 'خانواده', 'دوراهی', 'خبر', 'حال دل', 'رقیب'];
@@ -195,7 +195,7 @@
     }).then(function (x) { return (cache[n] = JSON.parse(new TextDecoder().decode(x))); });
   }
 
-  /* شمارهٔ ۱۰۰۰ به بالا = غزلِ نیساری که صدایش را نداریم؛ ۱۰۰۰ برداشته و شمارهٔ نیساری نشان داده می‌شود */
+  /* شمارهٔ ۱۰۰۰ به بالا = غزلی که صدایش را نداریم؛ ۱۰۰۰ برداشته و شمارهٔ خود غزل نشان داده می‌شود */
   function voiced(n) { return n < 1000; }
   function name(s) { return String(s || '').replace(/[0-9۰-۹]{4,}/, function (x) { var v = +x.replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }); return v > 1000 ? FA(v - 1000) : x; }); }
 
@@ -220,7 +220,7 @@
     return o;
   }
   function heard() { var o = document.querySelector('.hzr'); if (!o) return; ['.player', '.voice'].forEach(function (c) { o.querySelector(c).classList.remove('hidden'); }); o.querySelector('.end').textContent = CREDIT; }
-  /** بیت‌های خود حافظ دربارهٔ فال؛ متن: نیساری */
+  /** بیت‌های خود حافظ دربارهٔ فال */
   function verse(a, b, n) { var v = el('blockquote', 'vs', a); v.appendChild(el('br')); v.appendChild(document.createTextNode(b)); v.appendChild(el('cite', '', 'غزل ' + FA(n))); return v; }
   function omen(good) { var w = el('div', 'om'); return good ? add(w, el('p', 'vh', 'حافظ هم فالی زد که درست درآمد:'), verse('روز هجران و شب فرقت یار آخر شد', 'زدم این فال و گذشت اختر و کار آخر شد', 146)) : add(w, el('p', 'vh', 'حافظ هم فال زد و امید شنید:'), verse('از غم هجر مکن ناله و فریاد که دوش', 'زده‌ام فالی و فریادرسی می‌آید', 211)); }
   function sec(t, x) { return add(el('div'), el('h4', '', t), el('p', '', x)); }

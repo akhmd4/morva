@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=7"></script><script src="sheet4.js?v=4"></script><script src="hafez4.js?v=6"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=7"></script><script src="sheet4.js?v=4"></script><script src="hafez4.js?v=7"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -421,7 +421,7 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
       <p>و می‌گفت کار خیر فال نمی‌خواهد:</p><blockquote class="vs ">هر گه که دل به عشق دهی خوش دمی بود<br>در کار خیر حاجت هیچ استخاره نیست<cite>غزل ۶۵</cite></blockquote>
     </div>
     <h3 class="oh">خوانش و متن</h3>
-    <p class="oh">خوانش غزل‌ها: فریدون فرح‌اندوز.<br>متن غزل‌ها: بر پایهٔ تصحیح سلیم نیساری، با بهره از سایت گنجور.</p>
+    <p class="oh">خوانش غزل‌ها: فریدون فرح‌اندوز.<br>غزل‌ها: خواجه شمس‌الدین محمد حافظ شیرازی.</p>
     <h3>داده‌های تو</h3>
     <p>تفسیر با کمک هوش مصنوعی نوشته می‌شود. کارت‌ها، پرسش و اگر حرف بزنی صدایت، فقط برای همین کار به سرویس‌های هوش مصنوعیِ شرکت‌های دیگر، از جمله در آمریکا، فرستاده می‌شود. متن پرسش و صدا در مُروا ذخیره نمی‌شود. کارت‌ها و تفسیر ۳۰ روز در تاریخچه می‌مانند.</p>
     <h3>یادآوری</h3>
@@ -894,7 +894,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     if (animate) setTimeout(function () { f.classList.add('open'); }, 120);
     return el;
   }
-  var CREDIT = 'متن: نیساری، گنجور';
+  var CREDIT = 'غزل: حافظ شیرازی';
   function hafezEl(d) {
     var el = MorvaHafez.view(d, state.session.id), a = audioEl(); a.removeAttribute('src'); el.appendChild(a);
     el.querySelector('.pp').onclick = function () { hap('light'); if (!a.src || a.src.slice(0, 5) === 'data:') return; if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };

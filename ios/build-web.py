@@ -29,6 +29,12 @@ if tg:                                                       # بی‌پلِ آ�
 DATE = 'MorvaDate' if tg else 'MorvaIOS'
 fonts = re.compile(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?')
 i = (src / 'index.html').read_text('utf8')
+if ed == 'hafez':                                            # نسخهٔ آیفونِ حافظ بی‌صداست تا اجازهٔ خواننده برسد؛ نامش هم در بسته نیست
+    h = (out / 'hafez4.js').read_text('utf8')
+    for a, b in [('، با صدای فریدون فرح‌اندوز.', '.'), ("CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT", 'CREDIT = CREDIT_TEXT'), ('function voiced(n) { return n < 1000; }', 'function voiced() { return false; }')]: h = rep(h, a, b)
+    (out / 'hafez4.js').write_text(h, 'utf8')
+    s = (out / 'shop4.js').read_text('utf8'); (out / 'shop4.js').write_text(rep(s, 'با صدای فریدون فرح‌اندوز؛ روی هر بیت', 'روی هر بیت'), 'utf8')
+    i = rep(i, 'خوانش غزل‌ها: فریدون فرح‌اندوز.<br>', ''); i = rep(i, '<h3 class="oh">خوانش و متن</h3>', '<h3 class="oh">متن</h3>')
 i = fonts.sub('', i)
 if ed: i = rep(i, 'var MORVA_ED = window.MORVA_ED ||', f"var MORVA_ED = '{ed}' ||"); i = re.sub(r'<title>.*?</title>', '<title>' + {'tarot': 'تاروت مُروا', 'hafez': 'حافظ مُروا'}[ed] + '</title>', i)
 i = rep(i, TGJS, HEAD + (TGJS if tg else ''))
@@ -57,4 +63,5 @@ if not tg:
       f.write("\n;(function () { var P = MorvaFeel.Haptic.prototype, f = P.fire; P.fire = function (I, n, k) { this.I = I; return f.call(this, I, n, k); }; P.impact = function (k) { MorvaIOS.hap(this.I, k); }; })();\n")
 bad = [] if tg else [(p.name, m) for p in out.glob('*') if p.suffix in ('.html', '.js') for m in re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', p.read_text('utf8'))]
 assert not bad, bad
+if ed == 'hafez': assert not [p.name for p in out.rglob('*') if p.suffix in ('.html', '.js', '.json') and re.search('فرح.?اندوز|نیساری', p.read_text('utf8'))]
 print('web:', sum(1 for _ in out.rglob('*')), 'files;', sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) // 1024, 'KB')
