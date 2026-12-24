@@ -1,9 +1,11 @@
 """App Store Connect: Texte, Alterseinstufung, Preise und Käufe von Tarot Morva. Wiederholbar; reicht NICHTS zur Prüfung ein."""
 import json, os, sys, time, urllib.request, urllib.error, urllib.parse, hashlib, glob, jwt
-APP, BID, B = '6851740866', 'com.akhmd4.morva', 'https://api.appstoreconnect.apple.com'
+HZ = len(sys.argv) > 2 and sys.argv[2] == 'hafez'
+APP, BID, B = '' if HZ else '6851740866', 'com.akhmd4.morvahafez' if HZ else 'com.akhmd4.morva', 'https://api.appstoreconnect.apple.com'
+NAME = 'Hafez Morva' if HZ else 'Tarot Morva'
 P = 'https://akhmd4.github.io/morva/'
-T = json.load(open(os.path.join(os.path.dirname(__file__), 'texts.json'), encoding='utf8'))
-PRICE = {'main1': 2, 'main3': 5, 'tarot1': 1, 'tarot3': 2.5, 'daily7': 1, 'daily30': 3}   # CHF
+T = json.load(open(os.path.join(os.path.dirname(__file__), 'texts-hafez.json' if HZ else 'texts.json'), encoding='utf8'))
+PRICE = {'hafez1': 1, 'hafez5': 4} if HZ else {'main1': 2, 'main3': 5, 'tarot1': 1, 'tarot3': 2.5, 'daily7': 1, 'daily30': 3}   # CHF
 key = open(sys.argv[1]).read(); bad = 0
 def tok(): return jwt.encode({'iss': os.environ['ISS'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'}, key, algorithm='ES256', headers={'kid': os.environ['KID']})
 def call(m, path, body=None, soft=False):
@@ -41,21 +43,27 @@ def upload(path, t, f, r):
         urllib.request.urlopen(urllib.request.Request(o['url'], method=o['method'], data=d[o['offset']:o['offset'] + o['length']], headers={h['name']: h['value'] for h in o['requestHeaders']}), timeout=120).read()
     put(t, j['data']['id'], {'uploaded': True, 'sourceFileChecksum': hashlib.md5(d).hexdigest()})
 def mark(f): return hashlib.md5(open(f, 'rb').read()).hexdigest()[:12] + '.jpg'
-PIC = os.path.join(os.path.dirname(__file__), 'pics')
+PIC = os.path.join(os.path.dirname(__file__), 'pics-hafez' if HZ else 'pics')
 for l, x in T.items():                                    # Längen prüfen, bevor irgendetwas gesendet wird
     assert len(x['subtitle']) <= 30 and len(x['keywords']) <= 100 and len(x['promo']) <= 170 and len(x['description']) <= 4000, l
     for k, (n, d) in x['items'].items(): assert 2 <= len(n) <= 30 and len(d) <= 45 and k in PRICE, (l, k, len(d))
 if key == 'x': sys.exit('Längen ok')
+if HZ:                                                    # Kennung anlegen; den App-Eintrag selbst kann nur der Inhaber auf der Website anlegen
+    if not any(x['attributes']['identifier'] == BID for x in every('/v1/bundleIds?filter[identifier]=' + BID)):
+        new('/v1/bundleIds', 'bundleIds', {'identifier': BID, 'name': 'Hafez Morva', 'platform': 'IOS'}); print('Kennung angelegt')
+    f_ = [x for x in every('/v1/apps?filter[bundleId]=' + BID) if x['attributes']['bundleId'] == BID]
+    if not f_: print('Hafez: App-Eintrag fehlt noch'); sys.exit(1 if bad else 0)
+    APP = f_[0]['id']
 app = call('GET', '/v1/apps/' + APP)
 if not app or app['data']['attributes']['bundleId'] != BID: sys.exit('falsche App')
-put('apps', APP, {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'})
+if not HZ: put('apps', APP, {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'})   # Hafez spielt fremde Rezitationen: diese Erklärung gibt der Inhaber selbst ab
 N = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec?api=1'                              # Apple meldet Rückerstattungen an den Server
 if put('apps', APP, {'subscriptionStatusUrl': N, 'subscriptionStatusUrlVersion': 'V2', 'subscriptionStatusUrlForSandbox': N, 'subscriptionStatusUrlVersionForSandbox': 'V2'}): print('Rückerstattungs-Meldung gesetzt')
 info = [i for i in every(f'/v1/apps/{APP}/appInfos') if i['attributes'].get('state', i['attributes'].get('appStoreState')) != 'READY_FOR_DISTRIBUTION'][0]['id']
 put('appInfos', info, {}, primaryCategory=rel('appCategories', 'ENTERTAINMENT'), secondaryCategory=rel('appCategories', 'LIFESTYLE'))
 have = {x['attributes']['locale']: x['id'] for x in every(f'/v1/appInfos/{info}/appInfoLocalizations')}
 for l, x in T.items():
-    a = {'name': 'Tarot Morva', 'subtitle': x['subtitle'], 'privacyPolicyUrl': P + 'privacy.html?l=' + l[:2]}
+    a = {'name': NAME, 'subtitle': x['subtitle'], 'privacyPolicyUrl': P + 'privacy.html?l=' + l[:2]}
     if l in have: put('appInfoLocalizations', have[l], a)
     else: new('/v1/appInfoLocalizations', 'appInfoLocalizations', dict(a, locale=l), appInfo=rel('appInfos', info))
 age = call('GET', f'/v1/appInfos/{info}/ageRatingDeclaration')['data']
@@ -95,6 +103,17 @@ Where to find the in-app purchases: the first three readings are free. Open a re
 Delete data: home page, "Privacy and data", "Delete all my data".
 
 Languages: English, German, French, Persian (buttons at the bottom of the home page). For ages 18 and over."""
+if HZ: NOTES = """Hafez Morva is a calm, literary companion to the Persian poet Hafez (14th century). The whole app is in Persian, because the poems are. It does not predict the future and says so in the app.
+
+What is different here: 424 ghazals with our own couplet-by-couplet explanations in simple Persian, an answer for each of twelve topics, a short guided breathing before opening the book, and a sheet to keep.
+
+The recitations are streamed from Ganjoor (ganjoor.net) and credited in the app. Ganjoor states that recitations sent to it may be reused, also commercially, if reader and source are named: https://ava.ganjoor.net/about/
+
+No account and no login. On first start the app asks for consent before anything is sent to AI services of other companies. The second button ("without AI") is a full choice.
+
+In-app purchases: the first three ghazals are free. The big book on the home page opens a page with the free ones; after the third, the same page shows one ghazal or a pack of five.
+
+Delete data: home page, "حریم خصوصی و داده‌ها", last button. For ages 18 and over."""
 CK = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail']; con = {}
 for a_ in every('/v1/apps?limit=50'):
     if con or a_['id'] == APP: continue

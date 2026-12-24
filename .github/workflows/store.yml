@@ -13,7 +13,7 @@ jobs:
         env: { P8: "${{ secrets.ASC_KEY_P8 }}", KID: "896MQFF583", ISS: 76e3e2ba-00d0-4e83-b306-756069bc0e4b }
         run: |
           set -o pipefail; mkdir -p out; umask 077; K="$RUNNER_TEMP/k.p8"; trap 'rm -f "$K"' EXIT
-          pip install -q "pyjwt[crypto]"; python3 ios/key.py "$K" >/dev/null; python3 ios/store/asc.py "$K" 2>&1 | tee out/store.txt
+          pip install -q "pyjwt[crypto]"; python3 ios/key.py "$K" >/dev/null; rc=0; python3 ios/store/asc.py "$K" 2>&1 | tee out/store.txt || rc=1; python3 ios/store/asc.py "$K" hafez 2>&1 | tee out/hafez.txt || rc=1; exit $rc
       - name: Bericht
         if: always()
         run: |
