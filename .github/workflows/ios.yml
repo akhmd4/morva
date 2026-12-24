@@ -11,7 +11,7 @@ jobs:
       - name: Projekt erzeugen
         run: |
           mkdir -p out; { sw_vers; xcodebuild -version; } | tee out/env.txt
-          for e in tarot; do python3 ios/build-web.py $e | tee -a out/env.txt; done
+          for e in tarot hafez; do python3 ios/build-web.py $e | tee -a out/env.txt; done
           node ios/i18n/build-world.js 2>&1 | tail -20 | tee -a out/env.txt
           command -v xcodegen || brew install xcodegen
           cd ios && xcodegen generate
