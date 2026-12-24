@@ -6,10 +6,10 @@ shutil.rmtree(out, ignore_errors=True); (out / 'fonts').mkdir(parents=True)
 def rep(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}× statt {n}×: {a[:80]}'
     return s.replace(a, b)
-JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'sheet4.js']
+JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'sheet4.js', 'hafez4.js']
 for f in JS: shutil.copy(src / f, out / f)
 for f in ['avatar.jpg']: shutil.copy(src / f, out / f)
-for d in ['cards', 'voice', 'art']: shutil.copytree(src / d, out / d)
+for d in ['cards', 'voice', 'art', 'hz']: shutil.copytree(src / d, out / d)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)
 shutil.copy(here / 'web-src' / 'Vazirmatn-OFL.txt', out / 'fonts' / 'OFL.txt')
@@ -21,7 +21,7 @@ i = rep(i, '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
 i = rep(i, "var API = 'https://script.google.com", "var API = window.MORVA_API = 'https://script.google.com")
 i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
 i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
-i = rep(i, '📨 فرستادن در چت', '📤 هم‌رسانی', 2)
+i = rep(i, '📨 فرستادن در چت', '📤 هم‌رسانی', 3)
 i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
 i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
 # آیفون نشان 🕮 را ندارد و ترتیب تاریخ فارسی را به هم می‌ریزد

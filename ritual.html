@@ -56,12 +56,12 @@ details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;c
 .pl{position:absolute;bottom:0;width:25%;text-align:center;font-size:12.5px;color:var(--mut);direction:rtl;line-height:1.4}.pl.on{color:var(--gold2);font-weight:700}
 .ln{position:absolute;height:0;border-top:2px dashed var(--gold3);width:27%;pointer-events:none}
 .fan{height:270px}
-.fc{position:absolute;left:50%;top:26px;width:64px;height:108px;margin-left:-32px;border-radius:7px;border:1px solid var(--gold);background:linear-gradient(135deg,#223d93,#0c1a49);transform-origin:50% 330px;transition:transform .12s;pointer-events:none}
-.fc.up{background:linear-gradient(135deg,#3d5fd0,#1d3180);box-shadow:0 0 18px rgba(245,217,139,.7);z-index:3}
+.fc{position:absolute;left:50%;top:26px;width:64px;height:108px;margin-left:-32px;border-radius:7px;border:1px solid var(--gold);background:#0f1f5c url(art/back-s.webp) center/cover;transform-origin:50% 330px;transition:transform .12s;pointer-events:none}
+.fc.up{filter:brightness(1.35);box-shadow:0 0 18px rgba(245,217,139,.7);z-index:3}
 .slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.slots span{border:1px dashed var(--line);border-radius:10px;padding:4px 10px;font-size:13px;color:var(--mut)}.slots .f{border-style:solid;color:var(--gold2)}
 .rc{display:flex;gap:14px;padding:12px;margin-bottom:12px;border-radius:18px;border:1px solid var(--line);background:rgba(16,30,78,.6)}
 .flip{flex:0 0 108px;height:186px;perspective:900px}.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.flip.o>div{transform:rotateY(180deg)}
-.flip i,.flip img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border-radius:9px;border:1px solid var(--gold);backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip i{background:linear-gradient(135deg,#223d93,#0c1a49)}.flip img{transform:rotateY(180deg);background:#f3ead2}.flip.v img{transform:rotateY(180deg) rotate(180deg)}
+.flip i,.flip img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border-radius:9px;border:1px solid var(--gold);backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip i{background:#0f1f5c url(art/back.webp) center/cover}.flip img{transform:rotateY(180deg);background:#f3ead2}.flip.v img{transform:rotateY(180deg) rotate(180deg)}
 .rc .tx{opacity:0;transition:opacity .5s .6s}.rc.o .tx{opacity:1}.rc h2{margin:0;font-size:19px}.pos{color:var(--gold2);font-size:13px}
 .lens{padding:12px 14px;border-radius:16px;border:1px solid var(--gold);margin-bottom:14px;background:rgba(212,175,55,.1)}
 .err{color:#ffb0b0;min-height:1.6em;margin:8px 0 0;text-align:center}
@@ -88,7 +88,7 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="vo" aria-label="صدای راهنما"></button><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=5"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=6"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=5"></script>
+<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=1"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=6"></script><script src="breath4.js?v=3"></script><script src="stage4.js?v=6"></script>
 <script>
 (function () {
 'use strict';
@@ -314,7 +314,7 @@ function result(ses) {
 var WKEY = { weak: 'نیرویش هست، ولی کم‌زور شده', inverted: 'معنایش برگشته', negative: 'رو به زیان دارد', late: 'هنوز نرسیده' }, WWHO = { person: 'یک آدم واقعی', self: 'سویی از خودت', both: 'یک آدم، یا سویی از خودت' };
 function tafsir(ses, D) {
   var me = s, bx = add(el('div', 'tf')), id = 0;
-  function idle(m) { clearInterval(id); bx.textContent = ''; bx.removeAttribute('aria-busy'); var b = el('button', 'go', m ? 'دوباره تفسیر کن' : 'تفسیر فال'); if (m) bx.appendChild(el('p', 'er', m)); b.onclick = once(run); bx.appendChild(b); bx.appendChild(el('p', 'mut', SRV ? 'پرسشت فقط برای همین تفسیر به Gemini می‌رود و در تاریخچه نمی‌ماند.' : 'تفسیر داخل تلگرام کار می‌کند؛ اینجا فقط پیش‌نمایش است.')); if (!SRV) b.disabled = true; }
+  function idle(m) { clearInterval(id); bx.textContent = ''; bx.removeAttribute('aria-busy'); var b = el('button', 'go', m ? 'دوباره تفسیر کن' : 'تفسیر فال'); if (m) bx.appendChild(el('p', 'er', m)); b.onclick = once(run); bx.appendChild(b); bx.appendChild(el('p', 'mut', SRV ? 'پرسشت فقط برای نوشتن همین تفسیر به سرویس هوش مصنوعی می‌رود و در تاریخچه نمی‌ماند.' : 'تفسیر داخل تلگرام کار می‌کند؛ اینجا فقط پیش‌نمایش است.')); if (!SRV) b.disabled = true; }
   function run() {
     var n = 0, t = ['کارت‌ها را کنار هم می‌گذارم…', 'همسایه‌ها و عددها را می‌سنجم…', 'با پرسشت می‌خوانمشان…', 'حالا می‌نویسم…'], w = 0, p;
     bx.textContent = ''; bx.setAttribute('aria-busy', 'true'); bx.appendChild(MorvaOrb.mount(bx, 'sm')); p = el('p', 'mut', t[0]); p.setAttribute('role', 'status'); bx.appendChild(p); MorvaStage.tap(0.4); id = setInterval(function () { p.textContent = t[Math.min(++w, 3)]; }, 9000);
@@ -326,6 +326,8 @@ function tafsir(ses, D) {
     var a = sec('جانِ فال', r.core, 'k'); sec('زیرِ ماجرا', r.hidden);
     r.readings.forEach(function (x) { var d = D[x.draw_no - 1], b = sec(d.fa + (d.reversed ? ' (وارونه)' : ''), x.text, 'c'), g = [WKEY[x.key], WWHO[x.who]].filter(Boolean).join(' · '); b.insertBefore(el('div', 'pos', d.position + (g ? ' · ' + g : '')), b.firstChild); });
     sec('الگوی کل', r.pattern); sec('اگر همین راه بماند', r.if_stay); sec('اگر چیزی عوض شود', r.if_change); sec('روشن‌ترین کارت: ' + D[r.bright.draw_no - 1].fa, r.bright.text); sec('یک کارِ کوچک', r.action, 'k'); sec('پرسشی برای خودت', r.ask); sec('از دنیای تاروت', r.insight, 'n');
+    var sh = MorvaSheet.button('go', function () { var S2 = [['جانِ فال', r.core], ['زیرِ ماجرا', r.hidden]]; r.readings.forEach(function (x) { var d = D[x.draw_no - 1]; S2.push([d.position + ' · ' + d.fa + (d.reversed ? ' (وارونه)' : ''), x.text]); }); S2.push(['الگوی کل', r.pattern], ['اگر همین راه بماند', r.if_stay], ['اگر چیزی عوض شود', r.if_change], ['روشن‌ترین کارت: ' + D[r.bright.draw_no - 1].fa, r.bright.text], ['یک کارِ کوچک', r.action], ['پرسشی برای خودت', r.ask]);
+      return { kind: 'tarot', id: ses.id, sub: 'آیین تاروت مُروا · ' + SPREADS4[me.spread].fa, date: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()), cards: D.map(function (d) { return { id: d.card_id, fa: d.fa, pos: d.position, rev: d.reversed }; }), sections: S2, note: 'جایگاه هر کارت، راست یا وارونه بودنش، همسایه‌ها و عددها با هم سنجیده شده‌اند.' }; }, SRV); sh.style.marginTop = '18px'; bx.appendChild(sh);
     if (r.source === 'local') { var b = el('button', 'ln2', 'دوباره امتحان کن'); b.onclick = once(run); bx.appendChild(b); }
     if (INIT && ses.status === 'COMPLETE') MorvaShop.after(bx, 'main', { action: r.action, dark: dark4_(D) || D.some(hard4_) });
     a.scrollIntoView({ behavior: 'smooth', block: 'start' });
