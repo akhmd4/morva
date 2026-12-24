@@ -18,8 +18,11 @@
     var b = JSON.parse(o.body), a = b.req && b.req.action;
     if (a === 'share') { share(); return reply({ ok: true }); }
     if (AI[a] && get(KEY) !== '1') { consent(); return reply({ ok: false, error: 'consent', msg: 'برای این کار اجازهٔ تو لازم است. پس از انتخاب، دوباره بزن.' }); }
-    b.auth = { ios: I.token }; o.body = JSON.stringify(b); return real(u, o);
+    b.auth = { ios: I.token }; o.body = JSON.stringify(b);
+    return real(u, o).then(function (r) { r.clone().json().then(function (j) { if (j.error === 'auth') renew(); }).catch(function () {}); return r; });
   };
+  /* نشان باطل شده: یک بار نشان تازه بگیر؛ پرچم نمی‌گذارد دور بیفتد */
+  function renew() { try { if (sessionStorage.getItem('renew')) return; sessionStorage.setItem('renew', '1'); } catch (e) { return; } post({ t: 'reset' }); }
   function share() { var r = document.getElementById('reading'), s = r ? r.innerText.trim() : ''; post({ t: 'share', s: 'فال مُروا\n\n' + s.slice(0, 6000) + '\n\nبرای سرگرمی و تأمل شخصی.' }); }
 
   /* ── برگه‌ها ── */
