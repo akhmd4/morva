@@ -40,7 +40,7 @@ body[data-s=s-home] .top{position:absolute;left:16px;right:16px;z-index:2}
 .home .ln{grid-column:1/-1;padding:15px 2px;border-top:1px solid var(--line);gap:16px}.home .ln+.ln{margin-top:-14px}.home #b-daily{margin-top:12px}
 .home .ln .ic{all:unset;width:30px;color:var(--gold2);flex:none}.home .ln .tx b{font-size:20px;line-height:1.4}
 .home .tile:active{transform:none;opacity:.8}
-.home .pr{position:static}.home #b-ritual .pr{position:absolute;top:16px;right:20px;margin:0}
+.home .pr{position:static}.home #b-ritual .pr{position:absolute;top:16px;right:20px;margin:0}.home #b-ritual:has(.pr){min-height:204px}.home #b-ritual:has(.pr) .tx{padding-top:30px}
 .linkbtn{text-decoration:none;font-size:13.5px;min-height:44px;padding:6px 12px}
 
 /* گزینه‌ها: خط مویین؛ انتخاب با نور مینا */
