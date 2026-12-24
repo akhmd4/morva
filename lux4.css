@@ -1,0 +1,108 @@
+/* مُروا · زبان طراحی: مینای گیوشهٔ لاجوردی، طلای مات، خط مویین. یک چیز درخشان در هر صفحه؛ بقیه ساکت. */
+@font-face{font-family:MorvaTitle;src:url(art/title.woff2) format("woff2");font-display:swap}
+:root{--ink:#04081c;--navy:#081030;--lapis:#14276c;--glass:rgba(20,36,96,.28);--line:rgba(214,180,110,.24);--gold:#c9a35a;--gold2:#e6cb8f;--gold3:#f7ebcb;--txt:#f2ecdf;--mut:#9ba7c9;--r:18px;--satin:linear-gradient(178deg,#efdcae 0%,#dcbd7c 46%,#c49d55 100%);--tt:MorvaTitle,Vazirmatn,sans-serif}
+body{background:radial-gradient(120% 60% at 50% -12%,#1d3a94 0%,rgba(20,42,120,.35) 45%,transparent 72%),linear-gradient(#081130,#04081c 70%);background-attachment:fixed}
+.stars{display:none}
+h1,h2,.hero h1,.brand b,.stage .orb,.tile .tx b,.st-t,.meta h3,.rc h2,.btn,.go,.shop h2,.shop .g1,.mv b,.hzr h2,.about h3,.ts h2{font-family:var(--tt);font-weight:400;letter-spacing:0}
+h2{font-size:27px;line-height:1.5;margin:4px 0 4px}
+.lead{font-size:15px;margin-bottom:20px}
+svg.lx{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* سربرگ: در خانه خودِ نشان سربرگ است */
+.top{padding:4px 0 14px}.top img{width:36px;height:36px;box-shadow:none}.brand b{font-size:23px;line-height:1.35;background:none;color:var(--gold2)}.brand small{display:none}
+.icon-btn{width:44px;height:44px;background:none;border:0;color:var(--gold2)}
+body[data-s=s-home] .top>img,body[data-s=s-home] .brand b,body[data-s=s-load] .top{visibility:hidden}
+body[data-s=s-home] .top{position:absolute;left:16px;right:16px;z-index:2}
+
+/* دکمه: ساتن مات، بی برجستگی؛ در هر صفحه فقط یکی */
+.btn,.go,.shop .g1,.btn.oracle{min-height:58px;border-radius:14px;font-size:20px;color:#1c1504;text-shadow:none;background:var(--satin);box-shadow:inset 0 1px 0 rgba(255,250,232,.75),0 14px 34px -14px rgba(201,163,90,.55);animation:none}
+.btn::before,.btn::after{display:none}
+.btn:active,.go:active,.shop .g1:active{transform:none;filter:brightness(.93);box-shadow:inset 0 1px 0 rgba(255,250,232,.4)}
+.btn.ghost,.go.q{background:none;color:var(--gold2);border:1px solid rgba(214,180,110,.42);box-shadow:none}
+.btn.ghost:active,.go.q:active{background:rgba(214,180,110,.1)}
+.btn.plain{background:none;border:0;box-shadow:none;color:var(--mut);font-size:17px}
+
+/* خانه */
+.hero{padding:6px 0 22px}
+.emblem{width:188px;height:188px;margin:0 auto 8px}.emblem img{box-shadow:none;border-radius:50%;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}.emblem::after{display:none}
+.hero h1{font-size:46px;line-height:1.3;background:none;color:var(--gold2)}
+.hero p{font-size:15px;margin:2px 0 0;line-height:1.95}
+.home{grid-template-columns:1fr 1fr;gap:14px}
+.home .tile{position:relative;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.home #b-ritual{grid-column:1/-1;min-height:178px;padding:22px 20px;border-radius:20px;overflow:hidden;align-items:flex-end;background:#0b1748 url(art/enamel.webp) 50% 0/cover;box-shadow:inset 0 0 0 1px rgba(214,180,110,.5),0 24px 44px -22px #000}
+.home #b-ritual .tx{position:relative;z-index:1;max-width:58%}.home #b-ritual .tx b{font-size:28px;line-height:1.5;color:var(--gold3)}.home #b-ritual .tx>span{font-size:14px;line-height:1.8;color:#c9d2ec;display:block}
+.home #b-ritual .fan3{position:absolute;left:-6px;top:20px;width:150px;height:190px;pointer-events:none}
+.home #b-ritual .fan3 i{position:absolute;left:34px;top:0;width:92px;aspect-ratio:480/860;border-radius:6px;background:url(art/back.webp) center/100% 100%;box-shadow:0 8px 18px rgba(0,0,0,.5);transform-origin:50% 128%}
+.home #b-ritual .fan3 i:nth-child(1){transform:rotate(-17deg)}.home #b-ritual .fan3 i:nth-child(2){transform:rotate(-2deg)}.home #b-ritual .fan3 i:nth-child(3){transform:rotate(13deg)}
+.home .obj{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:12px;padding:20px 8px 6px}
+.home .obj .ic{all:unset;height:172px;display:grid;place-items:end center}.home .obj .ic img{height:168px;border-radius:7px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}
+.home .obj .tx b{font-size:22px;line-height:1.5;color:var(--gold3)}.home .obj .tx span{font-size:13px}
+.home .ln{grid-column:1/-1;padding:15px 2px;border-top:1px solid var(--line);gap:16px}.home .ln+.ln{margin-top:-14px}.home #b-daily{margin-top:12px}
+.home .ln .ic{all:unset;width:30px;color:var(--gold2);flex:none}.home .ln .tx b{font-size:20px;line-height:1.4}
+.home .tile:active{transform:none;opacity:.8}
+.home .pr{position:static}.home #b-ritual .pr{position:absolute;top:16px;right:20px;margin:0}
+.linkbtn{text-decoration:none;font-size:13.5px;min-height:44px;padding:6px 12px}
+
+/* گزینه‌ها: خط مویین؛ انتخاب با نور مینا */
+.tile{background:none;border:1px solid var(--line);padding:14px 16px;border-radius:16px;box-shadow:none}
+.tile .ic{flex:0 0 44px;height:48px;border:0;border-radius:0;background:none;color:var(--gold2)}.tile .ic img{height:52px;border-radius:3px}
+.tile .tx b{font-size:20px;line-height:1.45}
+.tile.sel{border-color:var(--gold);background:#0c1a52 url(art/enamel.webp) 50% 0/cover;box-shadow:none}
+.tile .ck{width:20px;height:20px;border-color:rgba(214,180,110,.4);font-size:0}.tile.sel .ck{background:none;border:6px solid var(--gold2)}
+.steps{gap:5px;margin:6px 0 20px}.steps i{height:2px;border-radius:0;background:rgba(214,180,110,.2)}.steps i.on{background:var(--gold2)}.steplbl{color:var(--mut);font-size:13px}
+.seg{background:none;border:0;padding:0;gap:8px}#spread-list{gap:8px}.seg button{border:1px solid var(--line);border-radius:12px;min-height:46px;color:var(--txt)}.seg button.sel{background:var(--satin);color:#1c1504;font-weight:600;border-color:transparent}
+.opt-h{font-family:var(--tt);font-size:20px;margin:22px 0 8px;font-weight:400}
+.switch{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0;margin-top:16px}
+.tg{background:rgba(155,167,201,.3)}
+.coins{gap:18px;padding:4px 14px}
+.coin{font-size:34px;font-weight:400;color:var(--gold3);border:0;background:radial-gradient(90% 90% at 32% 18%,#2c50b4 0,#122468 42%,#081138 100%);box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 6px #081138,inset 0 0 0 7px rgba(214,180,110,.35),0 14px 22px -12px #000}
+.coin:active,.coin.sel{transform:none;color:#1c1504;background:var(--satin);box-shadow:inset 0 0 0 1.5px var(--gold3),inset 0 0 0 7px rgba(255,248,225,.35)}
+details.intent{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0 0;margin-top:20px}details.intent summary{font-size:15.5px;min-height:40px}
+textarea{border-radius:14px;background:rgba(4,8,28,.55);border:1px solid var(--line)}
+
+/* گردش */
+.stage{height:352px}.cb{width:50px;height:89px;margin:-44px 0 0 -25px;border:0;border-radius:4px;background:url(art/back-s.webp) center/100% 100%;box-shadow:0 8px 14px rgba(0,0,0,.45)}
+.halo{display:none}
+ .stage .orb{width:128px;height:128px;margin:-64px 0 0 -64px;font-size:20px;line-height:1.45;color:var(--gold3);background:radial-gradient(90% 90% at 32% 16%,#2f55bd 0,#13266f 45%,#081138 100%);box-shadow:inset 0 0 0 2.5px var(--gold),inset 0 0 0 8px #0a1544,inset 0 0 0 9px rgba(214,180,110,.4),0 18px 34px -10px #000}
+ .stage .orb::before{display:none} .stage .orb::after{display:none}.stage .orb:not(:disabled){animation:lxb 3s ease-in-out infinite}@keyframes lxb{50%{box-shadow:inset 0 0 0 2.5px var(--gold3),inset 0 0 0 8px #0a1544,inset 0 0 0 9px rgba(214,180,110,.7),0 0 46px rgba(80,124,236,.55)}}
+.moves{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}.mv{background:none;border:0;border-radius:0;box-shadow:none;padding:16px 10px}.mv+.mv{border-inline-start:1px solid var(--line)}
+.mv i{background:none;box-shadow:none;width:32px;height:30px;color:var(--gold2);margin-bottom:4px}.mv b{font-size:20px;line-height:1.5}.mv span{font-size:12.5px}
+.status{font-size:15px}
+
+/* کارت: خودش قهرمان است؛ جعبه لازم ندارد */
+.face{border:0;border-radius:4.6%/2.6%}.face.back{background:url(art/back.webp) center/100% 100%}
+.tc{background:none;border:0;padding:10px 0}.tc.big .flip{width:212px;filter:drop-shadow(0 28px 34px rgba(0,0,0,.6))}.tc:not(.big) .flip{filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+.tc.big .meta{padding-top:18px}.tc.big .meta h3{font-size:34px;line-height:1.45;color:var(--gold3)}.meta h3{font-size:24px}
+.chip,.badge{border:0;padding:0;color:var(--mut);font-size:13.5px}
+.kws{gap:4px 14px}.kws span{background:none;border:0;padding:0;font-size:14.5px;color:var(--gold2)}
+.rd,.rd.sum{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 8px;font-size:16.5px;line-height:2.05}
+.rd h4{font-family:var(--tt);font-size:20px;font-weight:400;line-height:1.5}.rd.sum{font-size:18px;color:var(--gold3)}
+.hi{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}.hist{gap:0}.hi .tx b{font-family:var(--tt);font-weight:400;font-size:20px;line-height:1.5}.hi .th .hzic{background:none}.hi .th{flex:0 0 52px;justify-content:center}.hi .th img{border:0;border-radius:3px}
+.panel{background:none;border:0;padding:20px 0;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* حافظ */
+body .hzt{gap:9px}body .hzt button{border-radius:12px;background:none;border:1px solid var(--line);min-height:48px;font-size:15px}
+body .hzt button[aria-checked=true],body .hza .tabs button[aria-selected=true]{background:var(--satin);border-color:transparent;color:#1c1504;font-weight:600}
+body .bk>i{border-radius:5px}body .bk .cov{background:#0a1544;border:0}body .bk .cov::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(art/lining.webp) center/100% 100%}
+body .bk .back{background:url(art/lining.webp) center/100% 100%;border:0}
+body .bk .leaf{border-radius:3px;background:linear-gradient(270deg,rgba(96,70,24,.6),rgba(140,108,50,.18) 7%,transparent 18%),linear-gradient(100deg,#efe3c6,#faf4e4 45%,#f2e7cc)}
+body .bk .leaf::after,body .bk .leaf.fly::after{inset:7% 9%;background:none;-webkit-mask:none;mask:none;border:1px solid rgba(176,134,60,.65);outline:.5px solid rgba(176,134,60,.4);outline-offset:-5px}
+body .bk .leaf:not(.fly)::before{content:"";position:absolute;inset:0;margin:auto;width:44%;aspect-ratio:1;background:url(art/seal.webp) center/contain no-repeat;opacity:.9}
+body .hzc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}body .hza{border:1px solid rgba(214,180,110,.5);border-radius:18px;padding:16px;background:#0b1748 url(art/enamel.webp) 50% 0/cover}
+body .hza .bt{background:rgba(4,8,28,.42)}body .hza .tabs button{background:none}body .hzd{padding:0}body .hzd summary{font-family:var(--tt);font-weight:400;font-size:20px}
+body .hzr .player{background:rgba(6,12,38,.94)}body .pp{background:var(--satin);color:#1c1504}body .pp svg.lx{width:20px;height:20px;fill:currentColor;stroke:none}
+body .bar{height:2px;border-radius:0;background:rgba(214,180,110,.25)}body .bar::after{content:"";position:absolute;inset:-16px 0}
+
+/* آیین و میز بُر */
+.scene{background:radial-gradient(90% 55% at 50% 42%,#142a78,#081134 58%,#03061a)}
+.ch button{border-radius:14px;background:none}.ch button[aria-pressed=true]{background:var(--satin);border-color:transparent;color:#1c1504;font-weight:600}
+.rc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}.rc h2{font-size:24px}.flip i,.flip img{border:0;border-radius:5px}.flip i{background:url(art/back.webp) center/100% 100%}.fc{border:0;border-radius:5px;background:url(art/back-s.webp) center/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+.lens,.ts.k{border:1px solid rgba(214,180,110,.5);background:#0b1748 url(art/enamel.webp) 50% 0/cover}
+.pk{border:0;border-radius:3px;background:repeating-linear-gradient(#0a1440 0 2px,#c9a35a 2px 3px);box-shadow:0 18px 22px -12px #000}.pk::before{border:0;border-radius:4px 4px 0 0;background:linear-gradient(#2447a6,#0d1b56);box-shadow:inset 0 1.5px 0 var(--gold),inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold);left:0;right:0}
+.stage4{background:radial-gradient(70% 60% at 50% 46%,#16307f,#081134 60%,#04081c)}
+.stage4 button{background:none;border-radius:12px;color:var(--gold2)}.stage4 button.g,.stage4 .st-ok{background:var(--satin);color:#1c1504;border-radius:14px;padding:4px 20px;font-family:var(--tt);font-weight:400;font-size:18px}
+.st-t{font-size:22px}.st-pad{border:0;border-radius:26px;background:radial-gradient(70% 26% at 50% 52%,rgba(92,132,236,.34),transparent 75%),rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}.st-pad.on{box-shadow:inset 0 0 0 1.5px var(--gold2),inset 0 0 50px rgba(230,203,143,.16)}
+.shop{background:radial-gradient(120% 50% at 50% -8%,#1d3a94,transparent 70%),linear-gradient(#081130,#04081c 70%)}.shop .cta{background:linear-gradient(transparent,#050a22 26%)}
+.dots i.f,.stp i.f{background:var(--satin)}
+#ios-sheet .p{background:#0a143e;border-color:rgba(214,180,110,.4);border-radius:22px}#ios-sheet h2{font-family:var(--tt);font-weight:400;font-size:25px;color:var(--gold3)}#ios-sheet .g{font:400 19px var(--tt);background:var(--satin);color:#1c1504;border-radius:14px}#ios-sheet .q{font:400 18px var(--tt);border-radius:14px;color:var(--gold2)}
+@media (max-width:350px){.home #b-ritual .tx{max-width:64%}.home .obj .ic img{height:146px}}

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=1"></script><script src="hafez4.js?v=2"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=2"></script><script src="hafez4.js?v=3"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -225,15 +225,16 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="lux4.css?v=1"><script src="lux4.js?v=1"></script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
 <main id="app">
   <header class="top">
-    <button id="b-back" class="icon-btn hidden" type="button" aria-label="برگشت">→</button>
+    <button id="b-back" class="icon-btn hidden" type="button" aria-label="برگشت" data-i="back"></button>
     <img src="avatar.jpg" alt="">
     <div class="brand"><b>مُروا</b><small id="top-sub">فال نیک</small></div>
-    <button id="b-hist-top" class="icon-btn" type="button" aria-label="فال‌های پیشین">🕮</button>
+    <button id="b-hist-top" class="icon-btn" type="button" aria-label="فال‌های پیشین" data-i="book"></button>
   </header>
 
   <!-- ورود نامعتبر -->
@@ -252,17 +253,17 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
   <!-- خانه -->
   <section id="s-home" class="screen hidden">
     <div class="hero">
-      <div class="emblem"><img src="avatar.jpg" alt=""></div>
+      <div class="emblem"><img src="art/seal.webp" alt=""></div>
       <h1>مُروا</h1>
       <p>تو نیت می‌کنی، تو لحظه را انتخاب می‌کنی،<br>مُروا روایت می‌کند.</p>
     </div>
     <div id="shopbar"></div>
-    <div class="tiles">
-      <button id="b-ritual" class="tile main hidden" type="button"><span class="ic">🕯️</span><span class="tx"><b>آیین تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
-      <button id="b-hafez" class="tile main hidden" type="button"><span class="ic"><img src="art/hafez-s.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>دیوان را باز کن؛ پاسخ نیتت را بشنو</span></span></button>
-      <button id="b-begin" class="tile" type="button"><span class="ic"><img src="art/back-s.webp" alt=""></span><span class="tx"><b>فال تاروت</b><span>یک تا چند کارت؛ لحظهٔ کشیدن با توست</span></span></button>
-      <button id="b-daily" class="tile" type="button"><span class="ic">☀️</span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
-      <button id="b-history" class="tile" type="button"><span class="ic">🕮</span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
+    <div class="tiles home">
+      <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>آیین تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
+      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img src="art/hafez.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>پاسخ نیتت را بشنو</span></span></button>
+      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img src="art/back.webp" alt=""></span><span class="tx"><b>فال تاروت</b><span>لحظهٔ کشیدن با توست</span></span></button>
+      <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
+      <button id="b-history" class="tile ln" type="button"><span class="ic" data-i="book"></span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
     </div>
     <div class="foot">
       <p class="small" id="disc1"></p>
@@ -285,7 +286,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       <div class="switch"><div class="tx">کارت برعکس هم بیاید<span>کارت وارونه معنای سایه‌دار همان کارت را می‌گوید</span></div>
         <button id="c-rev" class="tg" type="button" role="switch" aria-checked="false" aria-label="کارت برعکس"></button></div>
     </div>
-    <div style="margin-top:18px"><button id="b-deck-next" class="btn" type="button">ادامه <span class="bi">←</span></button></div>
+    <div style="margin-top:18px"><button id="b-deck-next" class="btn" type="button">ادامه </button></div>
   </section>
 
   <!-- ۲. عدد -->
@@ -294,7 +295,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <h2>عدد دلت</h2>
     <p class="lead">نخستین عددی را که به دلت می‌نشیند انتخاب کن. این عدد نقطهٔ آغاز گردش دسته است.</p>
     <div class="coins" id="num-grid"></div>
-    <div style="margin-top:16px"><button id="b-num-auto" class="btn ghost" type="button"><span class="bi">✨</span>به مُروا می‌سپارم</button></div>
+    <div style="margin-top:16px"><button id="b-num-auto" class="btn ghost" type="button">به مُروا می‌سپارم</button></div>
   </section>
 
   <!-- ۳. آهنگ -->
@@ -303,16 +304,16 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <h2>آهنگ گردش</h2>
     <p class="lead">امروز دلت با کدام آهنگ همراه است؟ آهنگ، ضرباهنگِ گردش پنهان کارت‌هاست.</p>
     <div class="tiles" id="tempo-list" role="radiogroup" aria-label="آهنگ">
-      <button type="button" class="tile" data-tempo="moon"><span class="ic">🌙</span><span class="tx"><b>آهنگ ماه</b><span>آرام و آهسته</span></span><span class="ck">✓</span></button>
-      <button type="button" class="tile sel" data-tempo="homa"><span class="ic">🪶</span><span class="tx"><b>آهنگ هما</b><span>متعادل</span></span><span class="ck">✓</span></button>
-      <button type="button" class="tile" data-tempo="sun"><span class="ic">☀️</span><span class="tx"><b>آهنگ خورشید</b><span>تند و پرشور</span></span><span class="ck">✓</span></button>
-      <button type="button" class="tile" data-tempo="auto"><span class="ic">✨</span><span class="tx"><b>انتخاب مُروا</b><span>یکی از سه آهنگ، به تصادف</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="moon"><span class="ic" data-i="moon"></span><span class="tx"><b>آهنگ ماه</b><span>آرام و آهسته</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile sel" data-tempo="homa"><span class="ic" data-i="feather"></span><span class="tx"><b>آهنگ هما</b><span>متعادل</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="sun"><span class="ic" data-i="sun"></span><span class="tx"><b>آهنگ خورشید</b><span>تند و پرشور</span></span><span class="ck">✓</span></button>
+      <button type="button" class="tile" data-tempo="auto"><span class="ic" data-i="star"></span><span class="tx"><b>انتخاب مُروا</b><span>یکی از سه آهنگ، به تصادف</span></span><span class="ck">✓</span></button>
     </div>
-    <details class="intent"><summary>✍️ نیت داری؟ (اختیاری)</summary>
+    <details class="intent"><summary>نیت داری؟ (اختیاری)</summary>
       <textarea id="intent" maxlength="300" placeholder="مثلاً: دربارهٔ کار تازه‌ام…"></textarea>
       <p class="small">نیت ذخیره نمی‌شود؛ فقط برای نوشتن همین روایت به سرویس هوش مصنوعی می‌رود.</p>
     </details>
-    <div style="margin-top:16px"><button id="b-tempo-next" class="btn" type="button"><span class="bi">✦</span>آماده کن</button></div>
+    <div style="margin-top:16px"><button id="b-tempo-next" class="btn" type="button">آماده کن</button></div>
   </section>
 
   <!-- ۴. گردش -->
@@ -325,12 +326,12 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
         <div id="ring" class="wheel" aria-hidden="true"></div>
         <div id="ctrl-start"><button id="b-start" class="orb" type="button" data-op="start">آغاز<br>گردش</button></div>
         <div id="ctrl-resume" class="hidden"><button id="b-resume" class="orb" type="button" data-op="resume">ادامهٔ<br>گردش<small>کارت بعد</small></button></div>
-        <div id="ctrl-draw" class="hidden"><button id="b-draw" class="orb" type="button" data-op="draw">🃏<br>کارتم را بکش</button></div>
+        <div id="ctrl-draw" class="hidden"><button id="b-draw" class="orb" type="button" data-op="draw">کارتم را<br>بکش</button></div>
       </div>
       <p id="play-msg" class="status" aria-live="polite"></p>
       <div id="ctrl-run" class="moves hidden" role="group" aria-label="حرکت‌ها">
-        <button id="b-mix" class="mv" type="button" data-op="mix"><i>🔀</i><b>درهم بریز</b><span>ترتیب پنهان کارت‌ها به‌هم می‌ریزد</span></button>
-        <button id="b-cut" class="mv" type="button" data-op="cut"><i>✂️</i><b>بُر بزن</b><span>دسته از جایی که لحظه‌ات تعیین می‌کند دو نیم می‌شود</span></button>
+        <button id="b-mix" class="mv" type="button" data-op="mix"><i data-i="mix"></i><b>درهم بریز</b><span>ترتیب پنهان کارت‌ها به‌هم می‌ریزد</span></button>
+        <button id="b-cut" class="mv" type="button" data-op="cut"><i data-i="cut"></i><b>بُر بزن</b><span>دسته از جایی که لحظه‌ات تعیین می‌کند دو نیم می‌شود</span></button>
       </div>
       <p id="err" class="err" role="alert"></p>
       <details class="help"><summary>این‌ها چه می‌کنند؟</summary>
@@ -342,9 +343,9 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
       <div id="reading" class="reading" aria-live="polite"></div>
       <p id="err2" class="err" role="alert"></p>
       <div class="actions">
-        <button id="b-read" class="btn oracle" type="button"><span class="bi">🔮</span>تفسیر فال</button>
-        <button id="b-share" class="btn ghost hidden" type="button">📨 فرستادن در چت</button>
-        <div class="row"><button id="b-new" class="btn" type="button"><span class="bi">✨</span>فال تازه</button><button id="b-home" class="btn ghost" type="button"><span class="bi">⌂</span>خانه</button></div>
+        <button id="b-read" class="btn oracle" type="button">تفسیر فال</button>
+        <button id="b-share" class="btn ghost hidden" type="button">فرستادن در چت</button>
+        <div class="row"><button id="b-new" class="btn ghost" type="button">فال تازه</button><button id="b-home" class="btn plain" type="button">خانه</button></div>
       </div>
       <p class="small" style="text-align:center;margin-top:12px" id="disc2"></p>
     </div>
@@ -374,8 +375,8 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <div id="daily-card"></div>
     <p class="status" id="daily-msg"></p>
     <div id="daily-reading" class="reading"></div>
-    <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button"><span class="bi">🔮</span>تفسیر فال امروز</button>
-      <button id="b-daily-home" class="btn ghost" type="button"><span class="bi">⌂</span>خانه</button></div>
+    <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button">تفسیر فال امروز</button>
+      <button id="b-daily-home" class="btn plain" type="button">خانه</button></div>
     <div id="daily-after"></div>
   </section>
 
@@ -511,6 +512,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
 
   /* ── ناوبری ── */
   function show(id, push) {
+    document.body.dataset.s = id;
     if (push && current && current !== id) stack.push(current);
     current = id;
     SCREENS.forEach(function (s) { var el = $(s); var on = s === id; el.classList.toggle('hidden', !on); if (on) { el.classList.remove('screen'); void el.offsetWidth; el.classList.add('screen'); } });
@@ -603,7 +605,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
 
   /* ── گام ۱: دسته ── */
   function buildDecks() {
-    var icons = { tarot: '<img src="art/back-s.webp" alt="">', major: '👑', minor: '⚔️' };
+    var icons = { tarot: '<img src="art/back-s.webp" alt="">', major: MorvaIcon('crown'), minor: MorvaIcon('swords') };
     var subs = { tarot: 'هر ۷۸ کارت Rider-Waite', major: '۲۲ کارت؛ درس‌های بزرگ زندگی', minor: '۵۶ کارت؛ رویدادهای روزمره' };
     var box = $('deck-list'); box.innerHTML = '';
     Object.keys(CATALOG.decks).forEach(function (k) { if (k === 'hafez') return;
@@ -665,7 +667,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     if (!state.createKey) state.createKey = 'c' + rid(14);
     call({ action: 'create', deck: state.deck, spread: state.spread, p: state.p, tempo: state.tempo, reverse: state.reverse, create_key: state.createKey },
       function (r) {
-        btn.disabled = false; btn.innerHTML = '<span class="bi">✦</span>آماده کن';
+        btn.disabled = false; btn.innerHTML = 'آماده کن';
         state.session = r.session; state.seq = r.session.next_seq; state.readonly = false;
         buildRing(); renderDrawn(); $('s-done').classList.add('hidden'); $('reading').innerHTML = ''; $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
         show('s-play', true); hap('ok');
@@ -749,7 +751,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         if (r.session.status === 'COMPLETE') { finish(); return; }
         setMode('resume'); gate.unlock(); updateCounter();
         txt($('play-msg'), 'کارتت ثبت شد و دیگر عوض نمی‌شود. برای کارت بعد «ادامهٔ گردش» را بزن.');
-      } else { gate.unlock(); setDisabled(false); txt($('play-msg'), body.op === 'cut' ? '✂️ بُر خورد. گردش ادامه دارد.' : '🔀 درهم ریخت. گردش ادامه دارد.'); }
+      } else { gate.unlock(); setDisabled(false); txt($('play-msg'), body.op === 'cut' ? 'بُر خورد. گردش ادامه دارد.' : 'درهم ریخت. گردش ادامه دارد.'); }
     }, function (r) {
       if ((r.error === 'network' || r.error === 'busy' || r.error === 'server') && tries < 5) {
         txt($('play-msg'), 'اتصال کند است؛ همان حرکت دوباره فرستاده می‌شود…');
@@ -789,14 +791,14 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function paint() {
     var a = AUD; if (!a) return;
     var pp = document.querySelector('.pp'), fill = document.querySelector('.bar i'), tm = document.querySelector('.tm');
-    if (pp) pp.textContent = a.paused ? '▶' : '❚❚';
+    if (pp) pp.innerHTML = MorvaIcon(a.paused ? 'play' : 'pause');
     if (fill && a.duration) fill.style.width = (100 * a.currentTime / a.duration) + '%';
     if (tm) tm.textContent = a.duration && isFinite(a.duration) ? mmss(a.currentTime) + ' / ' + mmss(a.duration) : '';
   }
   function unlockAudio() { try { var a = audioEl(); a.src = SILENT; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
   function loadAudio(n, sid) {
     var a = audioEl(), note = $('voice-note');
-    if (note) txt(note, '🎧 خوانش غزل آماده می‌شود…');
+    if (note) txt(note, 'خوانش غزل آماده می‌شود…');
     call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
       try {
         var bin = atob(r.b64), buf = new Uint8Array(bin.length);
@@ -806,7 +808,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         a.dataset.url = url; a.src = url;
         var p = a.play();
         if (note) txt(note, '');
-        if (p && p.catch) p.catch(function () { if (note) txt(note, '🎧 برای شنیدن غزل ▶ را بزن'); paint(); });
+        if (p && p.catch) p.catch(function () { if (note) txt(note, 'برای شنیدن غزل، پخش را بزن'); paint(); });
       } catch (x) { if (note) txt(note, 'پخش صدا ممکن نشد.'); }
     }, function (r) { if (note) txt(note, r.msg || 'صدای این غزل در دسترس نیست.'); });
   }
@@ -860,7 +862,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
     $('s-done').classList.remove('hidden'); syncBack();
     $('b-read').classList.remove('hidden'); $('reading').innerHTML = ''; readLabel();
-    if (state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), '📨 فرستادن در چت'); }
+    if (state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), 'فرستادن در چت'); }
   }
   function readLabel() { $('b-read').lastChild.textContent = state.session && state.session.deck === 'hafez' ? 'تفسیر ویژهٔ نیت من' : 'تفسیر فال'; }
   $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
@@ -869,13 +871,13 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function readingSkeleton(box) { box.innerHTML = ''; var b = document.createElement('span'); b.className = 'badge'; b.innerHTML = '<span class="spin-dot"></span> مُروا فالت را تفسیر می‌کند…'; box.appendChild(b); for (var i = 0; i < 2; i++) { var s = document.createElement('div'); s.className = 'skel'; box.appendChild(s); } }
   function renderReading(box, rd, draws) {
     box.innerHTML = '';
-    var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? '🔮 تفسیر مُروا' : '✦ تفسیر کوتاه'; box.appendChild(badge);
+    var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? 'تفسیر مُروا' : 'تفسیر کوتاه'; box.appendChild(badge);
     rd.readings.forEach(function (x) {
       var d = draws[x.draw_no - 1] || {}, c = document.createElement('div'); c.className = 'rd';
       var h = document.createElement('h4'); h.textContent = (d.hafez ? d.fa : (d.position + ' · ' + d.fa)); c.appendChild(h);
       var p = document.createElement('div'); p.textContent = x.text; c.appendChild(p); box.appendChild(c);
     });
-    [['✦ جمع‌بندی', rd.synthesis, 'rd sum'], ['❔ برای تأمل', rd.reflection, 'rd'], ['🌱 گامی کوچک', rd.optional_step, 'rd']].forEach(function (x) {
+    [['جمع‌بندی', rd.synthesis, 'rd sum'], ['برای تأمل', rd.reflection, 'rd'], ['گامی کوچک', rd.optional_step, 'rd']].forEach(function (x) {
       if (!x[1]) return; var c = document.createElement('div'); c.className = x[2];
       var h = document.createElement('h4'); h.textContent = x[0]; c.appendChild(h); var p = document.createElement('div'); p.textContent = x[1]; c.appendChild(p); box.appendChild(c);
     });
@@ -888,8 +890,8 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
       if (!state.session || state.session.id !== sid) return;
       renderReading(box, r.reading, state.session.draws);
       if (!state.readonly) MorvaShop.after(box, state.session.deck === 'hafez' ? 'hafez' : 'tarot', { main: V4 ? openRitual : null, dark: dark(state.session.draws) });
-      box.appendChild(MorvaSheet.button('btn', function () { return sheetOf(r.reading); }, call));
-      $('b-share').classList.remove('hidden'); txt($('b-share'), '📨 فرستادن در چت'); $('b-share').disabled = false;
+      box.appendChild(MorvaSheet.button('btn ghost', function () { return sheetOf(r.reading); }, call));
+      $('b-share').classList.remove('hidden'); txt($('b-share'), 'فرستادن در چت'); $('b-share').disabled = false;
     }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'تفسیر آماده نشد.'); $('b-read').classList.remove('hidden'); });
   }
   /** دادهٔ برگهٔ زرین از همین فال */

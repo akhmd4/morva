@@ -10,6 +10,7 @@ JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js
 for f in JS: shutil.copy(src / f, out / f)
 for f in ['avatar.jpg']: shutil.copy(src / f, out / f)
 for d in ['cards', 'voice', 'art', 'hz']: shutil.copytree(src / d, out / d)
+for f in ['lux4.css', 'lux4.js']: shutil.copy(src / f, out / f)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)
 shutil.copy(here / 'web-src' / 'Vazirmatn-OFL.txt', out / 'fonts' / 'OFL.txt')
@@ -21,11 +22,10 @@ i = rep(i, '<script src="https://telegram.org/js/telegram-web-app.js"></script>'
 i = rep(i, "var API = 'https://script.google.com", "var API = window.MORVA_API = 'https://script.google.com")
 i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
 i, n = re.subn(r'<p class="lead">این صفحه فقط از داخل ربات کار می‌کند\..*?</p>', '<p class="lead" id="ios-msg">اتصال اینترنتت را ببین و دوباره بزن.</p><button id="ios-retry" class="btn" type="button">دوباره</button>', i, flags=re.S); assert n == 1
-i = rep(i, '📨 فرستادن در چت', '📤 هم‌رسانی', 3)
+i = rep(i, 'فرستادن در چت', 'هم‌رسانی', 3)
 i = rep(i, "txt(b, '✓ در چت فرستاده شد'); hap('ok'); toast('فال در چت مُروا فرستاده شد.');", "b.disabled = false; hap('ok');")
 i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button>', '<button id="b-motion" type="button" class="linkbtn">کاهش حرکت</button><button id="ios-data" type="button" class="linkbtn">حریم خصوصی و داده‌ها</button>')
-# آیفون نشان 🕮 را ندارد و ترتیب تاریخ فارسی را به هم می‌ریزد
-i = rep(i, '🕮', '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>', 2)
+# آیفون ترتیب تاریخ فارسی را به هم می‌ریزد
 i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));", "return MorvaIOS.date(day, true);")
 i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) +", "return MorvaIOS.date(m[1], false) +")
 r = (src / 'ritual.html').read_text('utf8')

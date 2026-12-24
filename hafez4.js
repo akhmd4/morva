@@ -31,7 +31,6 @@
 
   function css() {
     if ($('hz-css')) return; var s = el('style'); s.id = 'hz-css'; s.textContent = `
-@font-face{font-family:MorvaTitle;src:url(art/title.woff2) format("woff2");font-display:swap}
 .hz-nas{font-family:MorvaTitle,Vazirmatn,sans-serif;font-weight:400}
 /* نیت */
 .hzt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
@@ -193,7 +192,7 @@
   function view(d, sid) {
     css(); var p = parse(d.hafez.text), o = el('div', 'hzr hz'), head = el('div', 'top1'), body = el('div');
     var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), src = el('p', 'src', d.fa);
-    var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">▶</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
+    var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">' + MorvaIcon('play') + '</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
     var note = el('div', 'voice'); note.id = 'voice-note';
     add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', CREDIT));
     if (p.key) attempt(); else plain(p.poem);

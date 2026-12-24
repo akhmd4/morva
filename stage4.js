@@ -31,7 +31,7 @@ var MorvaStage = (function () {
 
   function build() {
     root = document.createElement('div'); root.className = 'stage4'; root.hidden = true;
-    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="صدا">🔊</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
+    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="صدا">صدا: روشن</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
       '<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>شست چپ</span></div><button type="button" class="st-ok">بس است</button><div class="st-pad" data-k="R"><i></i><span>شست راست</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>';
     document.body.appendChild(root); pads = { L: $('[data-k=L]'), R: $('[data-k=R]') };
     Object.keys(pads).forEach(function (k) { var el = pads[k], o = k === 'L' ? 'R' : 'L';
@@ -42,7 +42,7 @@ var MorvaStage = (function () {
     addEventListener('blur', function () { if (mode !== 'off') allOff(); }); document.addEventListener('visibilitychange', function () { if (document.hidden && mode !== 'off') allOff(); });
     root.addEventListener('contextmenu', function (e) { e.preventDefault(); }); root.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false }); addEventListener('resize', layout);
     $('.st-r').onclick = function () { want = !want; this.textContent = want ? 'عمودی' : 'افقی'; try { var T = H.tg; if (want && H.l[0] === 'telegram' && T.isVersionAtLeast('8.0') && /ios|android/.test(T.platform) && !T.isFullscreen) T.requestFullscreen(); } catch (e) {} layout(); };
-    $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? '🔊' : '🔇'; unlock(); }; $('.st-c').onclick = startCal;
+    $('.st-s').onclick = function () { sound = !sound; this.textContent = sound ? 'صدا: روشن' : 'صدا: خاموش'; unlock(); }; $('.st-c').onclick = startCal;
     $('.st-ok').onclick = function () { if (mode !== 'play' || S.ops.length < MIN || S.active()) return; var o = S.ops, f = cb; mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); tap(0.6); f(o); };
   }
   function layout() { var r = want && innerHeight > innerWidth, s = $('.st-in').style; $('.st-in').classList.toggle('rot', r); s.width = r ? innerHeight + 'px' : ''; s.height = r ? innerWidth + 'px' : ''; s.transform = r ? 'translateX(' + innerWidth + 'px) rotate(90deg)' : ''; }
