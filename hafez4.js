@@ -108,7 +108,7 @@
     $('hz-in').oninput = function () { if (manual) return; var g = guess(this.value); if (g !== topic) { topic = g; chips(); } };
     $('b-hz-go').onclick = go;
     $('hz-bk').innerHTML = '<i class="back"></i><i class="leaf"></i><i class="leaf fly"></i><i class="leaf fly f2"></i><i class="leaf fly f3"></i><i class="leaf fly f4"></i><i class="cov">' + cover() + '</i>';
-    bindBook();
+    bindBook(); if (window.MorvaLive) MorvaLive.attach($('hz-bk').querySelector('.cov img'), 'hafez-x', 'emerald');
   }
   function chips() {
     Array.prototype.forEach.call($('hzt').children, function (b, i) { b.setAttribute('aria-checked', String(i === topic)); });

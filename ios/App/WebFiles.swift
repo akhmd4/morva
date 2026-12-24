@@ -2,7 +2,7 @@ import WebKit
 
 /// همهٔ صفحه‌ها، کارت‌ها و صداها داخل خود اپ‌اند: morva://app/…
 final class WebFiles: NSObject, WKURLSchemeHandler {
-    private let root = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true).standardizedFileURL
+    private let root = Bundle.main.resourceURL!.appendingPathComponent(Bundle.main.object(forInfoDictionaryKey: "MorvaWeb") as? String ?? "web", isDirectory: true).standardizedFileURL
     private static let mime = ["html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css", "webp": "image/webp", "jpg": "image/jpeg", "png": "image/png", "mp3": "audio/mpeg", "woff2": "font/woff2"]
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {

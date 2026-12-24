@@ -1,10 +1,13 @@
 import AVFoundation
+import CoreMotion
 import UIKit
 import WebKit
 
 final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private var web: WKWebView!
     private let haptics = Haptics()
+    private let motion = CMMotionManager()
+    private var tilt = CGPoint(x: 9, y: 9)
     private let spinner = UIActivityIndicatorView(style: .large)
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
@@ -37,8 +40,23 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
         spinner.autoresizingMask = [.flexibleTopMargin, .flexibleBottomMargin, .flexibleLeftMargin, .flexibleRightMargin]
         view.addSubview(spinner)
         haptics.start()
-        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.haptics.start() }
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.haptics.start(); self?.light(true) }
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.light(false) }
         open()
+    }
+
+    /// نورِ طلا و سنگ با کج‌شدن گوشی: فقط جهت جاذبه، روی خود دستگاه؛ چیزی ذخیره یا فرستاده نمی‌شود.
+    private func light(_ on: Bool) {
+        motion.stopDeviceMotionUpdates()
+        guard on, motion.isDeviceMotionAvailable, !UIAccessibility.isReduceMotionEnabled else { return }
+        motion.deviceMotionUpdateInterval = 1 / 30
+        motion.startDeviceMotionUpdates(to: .main) { [weak self] d, _ in
+            guard let self, let g = d?.gravity else { return }
+            let p = CGPoint(x: max(-1, min(1, g.x * 1.9)), y: max(-1, min(1, (-g.y - 0.7) * -1.7)))
+            guard abs(p.x - self.tilt.x) + abs(p.y - self.tilt.y) > 0.012 else { return }
+            self.tilt = p
+            self.web.evaluateJavaScript(String(format: "window.MorvaLive&&MorvaLive.tilt(%.3f,%.3f)", p.x, p.y))
+        }
     }
 
     private func open() {

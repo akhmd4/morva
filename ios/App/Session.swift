@@ -4,7 +4,7 @@ import Security
 /// ورود بی‌نام: سرور برای هر نصب یک نشان امضاشده می‌دهد و نشان فقط در Keychain همین گوشی می‌ماند.
 enum Session {
     static let api = URL(string: "https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec?api=1")!
-    private static let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.akhmd4.morva", kSecAttrAccount as String: "token"]
+    private static let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.akhmd4.morva", kSecAttrAccount as String: "token"]
 
     static var token: String? {
         var q = query, out: CFTypeRef?

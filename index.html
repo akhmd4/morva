@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1533">
 <meta name="referrer" content="no-referrer">
 <title>مُروا · فال نیک</title>
-<link rel="icon" href="avatar.jpg">
+<link rel="icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -225,15 +225,20 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=4"><script src="lux4.js?v=1"></script>
+<link rel="stylesheet" href="lux4.css?v=5"><script src="lux4.js?v=1"></script><script src="live4.js?v=1"></script>
 </head>
 <body>
+<script>
+/* یک هسته، دو اپ: tarot و hafez. بی‌نام = درگاه هر دو */
+var MORVA_ED = window.MORVA_ED || (/[?&]ed=(tarot|hafez)/.exec(location.search) || [])[1] || '';
+document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = '1';
+</script>
 <div class="stars" aria-hidden="true"></div>
 <main id="app">
   <header class="top">
     <button id="b-back" class="icon-btn hidden" type="button" aria-label="برگشت" data-i="back"></button>
-    <img src="art/logo.webp" alt="">
-    <div class="brand"><b>مُروا</b><small id="top-sub">فال نیک</small></div>
+    <img class="lg-t" src="art/logo-tarot.webp" alt=""><img class="lg-h" src="art/logo-hafez.webp" alt="">
+    <div class="brand"><b class="b0">مُروا</b><b class="bt4">تاروت مُروا</b><b class="bh4">حافظ مُروا</b><small id="top-sub">فال نیک</small></div>
     <button id="b-hist-top" class="icon-btn" type="button" aria-label="فال‌های پیشین" data-i="book"></button>
   </header>
 
@@ -247,21 +252,26 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 
   <!-- بارگذاری -->
   <section id="s-load" class="screen">
-    <div class="hero"><div class="emblem"><img src="avatar.jpg" alt=""></div><div class="skel" style="height:22px;width:60%;margin:10px auto"></div></div>
+    <div class="hero"><div class="emblem"><img class="lg-t" src="art/logo-tarot.webp" alt=""><img class="lg-h" src="art/logo-hafez.webp" alt=""></div><div class="skel" style="height:22px;width:60%;margin:10px auto"></div></div>
   </section>
 
   <!-- خانه -->
   <section id="s-home" class="screen hidden">
-    <div class="hero">
-      <div class="emblem"><img src="art/seal.webp" alt=""></div>
+    <div class="hero ed0">
       <h1>مُروا</h1>
       <p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از فال بدانی.</p>
+      <div class="doors">
+        <button id="door-h" type="button" class="door"><span class="gem"><img src="art/gem-hafez.webp" alt=""></span><b>حافظ مُروا</b><span>شعر، پند و پاسخ نیتت</span></button>
+        <button id="door-t" type="button" class="door"><span class="gem"><img src="art/gem-tarot.webp" alt=""></span><b>تاروت مُروا</b><span>کارت‌ها دربارهٔ پرسشت می‌گویند</span></button>
+      </div>
     </div>
+    <div class="hero edt"><div class="gem big"><img id="gem-t" src="art/gem-tarot.webp" alt=""></div><h1>تاروت مُروا</h1><p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از تاروت بدانی.</p></div>
+    <div class="hero edh"><div class="gem big"><img id="gem-h" src="art/gem-hafez.webp" alt=""></div><h1>حافظ مُروا</h1><p>نیت کن و دیوان را باز کن.<br>حافظ بیت‌به‌بیت پاسخت را می‌دهد.</p></div>
     <div id="shopbar"></div>
     <div class="tiles home">
       <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>فال کامل تاروت</b><span>برای پرسشی که برایت مهم است. قدم‌به‌قدم همراهت می‌شویم.</span></span></button>
-      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img src="art/hafez.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>نیت کن، غزلت را بگیر</span></span></button>
-      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img src="art/back.webp" alt=""></span><span class="tx"><b>فال کوتاه تاروت</b><span>یک جواب، همین حالا</span></span></button>
+      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img id="live-h" src="art/hafez.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>نیت کن، غزلت را بگیر</span></span></button>
+      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img id="live-t" src="art/back.webp" alt=""></span><span class="tx"><b>فال کوتاه تاروت</b><span>یک جواب، همین حالا</span></span></button>
       <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>کارت امروز</b><span>امروزت چه رنگی دارد؟ هر روز یک کارت</span></span></button>
       <button id="b-history" class="tile ln" type="button"><span class="ic" data-i="book"></span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
     </div>
@@ -394,14 +404,14 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <p>«مُروای نیک» نام یکی از سی لحن باربد، موسیقی‌دان دورهٔ ساسانی، هم بوده است.</p>
     <h3>نشان مُروا</h3>
     <p>پرنده، هُماست؛ مرغ بخت و سعادت. ستاره، اختر نیک است و کتاب، دیوان حافظ. سی مروارید دورش به یاد سی لحن باربد است و آن یکی که فیروزه است، لحن بیست‌ودوم: مُروای نیک.</p>
-    <h3>تاروت چیست؟</h3>
-    <p>۷۸ کارت تصویری است و هر کارت حرفی دارد. تو پرسشی در دل داری و کارت می‌کشی؛ مُروا می‌گوید آن کارت، در آن جایگاه، دربارهٔ پرسش تو چه نشان می‌دهد. لازم نیست هیچ کارتی را بشناسی.</p>
-    <h3>کدام فال برای من است؟</h3>
-    <p>پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.</p>
-    <h3>مُروا چگونه می‌خواند</h3>
-    <p>کارت در همان لحظه‌ای که لمس می‌کنی ثبت می‌شود و دیگر عوض نمی‌شود. در فال کامل تاروت، جایگاه هر کارت، راست یا وارونه بودنش، کارت‌های همسایه، عددها و پرسش تو با هم سنجیده می‌شوند؛ هیچ کارتی جدا از بقیه خوانده نمی‌شود.</p>
-    <h3>فال حافظ</h3>
-    <p>خوانش غزل‌ها: فریدون فرح‌اندوز.<br>متن غزل‌ها: بر پایهٔ تصحیح سلیم نیساری، با بهره از سایت گنجور.</p>
+    <h3 class="ot">تاروت چیست؟</h3>
+    <p class="ot">۷۸ کارت تصویری است و هر کارت حرفی دارد. تو پرسشی در دل داری و کارت می‌کشی؛ مُروا می‌گوید آن کارت، در آن جایگاه، دربارهٔ پرسش تو چه نشان می‌دهد. لازم نیست هیچ کارتی را بشناسی.</p>
+    <h3 class="ob">کدام فال برای من است؟</h3>
+    <p class="ob">پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.</p>
+    <h3 class="ot">مُروا چگونه می‌خواند</h3>
+    <p class="ot">کارت در همان لحظه‌ای که لمس می‌کنی ثبت می‌شود و دیگر عوض نمی‌شود. در فال کامل تاروت، جایگاه هر کارت، راست یا وارونه بودنش، کارت‌های همسایه، عددها و پرسش تو با هم سنجیده می‌شوند؛ هیچ کارتی جدا از بقیه خوانده نمی‌شود.</p>
+    <h3 class="oh">فال حافظ</h3>
+    <p class="oh">خوانش غزل‌ها: فریدون فرح‌اندوز.<br>متن غزل‌ها: بر پایهٔ تصحیح سلیم نیساری، با بهره از سایت گنجور.</p>
     <h3>داده‌های تو</h3>
     <p>تفسیر با کمک هوش مصنوعی نوشته می‌شود. کارت‌ها، پرسش و اگر حرف بزنی صدایت، فقط برای همین کار به سرویس‌های هوش مصنوعیِ شرکت‌های دیگر، از جمله در آمریکا، فرستاده می‌شود. متن پرسش و صدا در مُروا ذخیره نمی‌شود. کارت‌ها و تفسیر ۳۰ روز در تاریخچه می‌مانند.</p>
     <h3>یادآوری</h3>
@@ -534,8 +544,11 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     window.scrollTo(0, 0);
     syncBack();
   }
+  function setEd(e) { document.body.dataset.ed = e; try { if (TG && TG.setHeaderColor) { var c = e === 'hafez' ? '#04211b' : '#0b1533'; TG.setHeaderColor(c); TG.setBackgroundColor(c); if (TG.setBottomBarColor) TG.setBottomBarColor(e === 'hafez' ? '#010d0a' : '#060d26'); } } catch (x) {} }
+  function ed() { return document.body.dataset.ed; }
   function canBack() {
-    if (['s-load', 's-noauth', 's-home'].indexOf(current) >= 0) return false;
+    if (current === 's-home') return !MORVA_ED && !!ed();
+    if (['s-load', 's-noauth'].indexOf(current) >= 0) return false;
     if (current === 's-hzbook' && MorvaHafez.locked()) return false;
     if (current === 's-play' && state.session && !state.readonly && state.session.status !== 'COMPLETE' && state.mode !== 'start') return false;   // در گردش: برگشت نه
     return true;
@@ -549,6 +562,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     if (MorvaShop.isOpen()) { MorvaShop.back(); return; }
     if (!canBack()) return;
     hap('light');
+    if (current === 's-home') { setEd(''); stack = []; show('s-home'); return; }
     if (current === 's-play' && state.session && state.session.status !== 'COMPLETE' && !state.readonly) { resetSession(); }   // پیش از آغاز: جلسهٔ آماده رها می‌شود
     if (current === 's-play' && state.session && state.session.status === 'COMPLETE' && !state.readonly) { resetSession(); stack = []; show('s-home'); return; }
     var prev = stack.pop() || 's-home';
@@ -556,6 +570,11 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     show(prev);
   }
   $('b-back').onclick = back;
+  if (MORVA_ED) setEd(MORVA_ED);
+  [['h', 'hafez'], ['t', 'tarot']].forEach(function (d) { $('door-' + d[0]).onclick = function () { hap('medium'); setEd(d[1]); show('s-home'); }; });
+  MorvaLive.attach(document.querySelector('#door-h img'), 'gem-hafez', 'emerald', { turn: 9 }); MorvaLive.attach(document.querySelector('#door-t img'), 'gem-tarot', 'lapis', { turn: 9 });
+  MorvaLive.attach($('gem-t'), 'gem-tarot', 'lapis', { turn: 10 }); MorvaLive.attach($('gem-h'), 'gem-hafez', 'emerald', { turn: 10 });
+  MorvaLive.attach($('live-h'), 'hafez-x', 'emerald', { turn: 7 }); MorvaLive.attach($('live-t'), 'back-x', 'lapis', { turn: 7 });
 
   function rid(n) {
     var a = new Uint8Array(n), s = '', al = 'abcdefghijkmnopqrstuvwxyz23456789';
@@ -591,7 +610,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('b-hx').classList.toggle('hidden', !r.owner);
     show('s-home');
     var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
-    if (sp === 'daily') openDaily(); else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) MorvaHafez.open();
+    if (sp === 'daily') { setEd('tarot'); openDaily(); } else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { setEd('hafez'); MorvaHafez.open(); }
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
   /* ── هدیه و ستاره ── */
@@ -946,7 +965,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
       var v = r.daily, d = v.draws[0];
       txt($('daily-date'), faDate(v.day) + ' · کارت امروزِ تو تا فردا همین می‌ماند.');
       var el = cardEl(d, true, false), f = el.querySelector('.flip'); f.classList.remove('open');
-      $('daily-card').innerHTML = ''; $('daily-card').appendChild(el);
+      $('daily-card').innerHTML = ''; $('daily-card').appendChild(el); MorvaLive.attach(el.querySelector('.face.back'), 'back-x', 'lapis');
       var meta = el.querySelector('.meta'); meta.style.visibility = 'hidden';
       var go = function () {
         if (f.classList.contains('open')) return;
@@ -974,6 +993,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     var box = $('hist'); box.innerHTML = '<div class="skel"></div><div class="skel"></div>';
     call({ action: 'history' }, function (r) {
       box.innerHTML = '';
+      if (ed()) r.items = r.items.filter(function (it) { return (it.deck === 'hafez') === (ed() === 'hafez'); });
       if (!r.items.length) { box.innerHTML = '<div class="empty">هنوز فالی نگرفته‌ای.<br>نخستین فالت اینجا می‌ماند.</div>'; return; }
       r.items.forEach(function (it) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'hi';

@@ -87,7 +87,7 @@ body .bk>i{border-radius:5px}body .bk .cov{background:#0a1544;border:0}body .bk 
 body .bk .back{background:url(art/lining.webp) center/100% 100%;border:0}
 body .bk .leaf{border-radius:3px;background:linear-gradient(270deg,rgba(96,70,24,.6),rgba(140,108,50,.18) 7%,transparent 18%),linear-gradient(100deg,#efe3c6,#faf4e4 45%,#f2e7cc)}
 body .bk .leaf::after,body .bk .leaf.fly::after{inset:7% 9%;background:none;-webkit-mask:none;mask:none;border:1px solid rgba(176,134,60,.65);outline:.5px solid rgba(176,134,60,.4);outline-offset:-5px}
-body .bk .leaf:not(.fly)::before{content:"";position:absolute;inset:0;margin:auto;width:44%;aspect-ratio:1;background:url(art/seal.webp) center/contain no-repeat;opacity:.9}
+body .bk .leaf:not(.fly)::before{content:"";position:absolute;inset:0;margin:auto;width:44%;aspect-ratio:1;background:url(art/seal-h.webp) center/contain no-repeat;opacity:.92}
 body .hzc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}body .hza{border:1px solid rgba(214,180,110,.5);border-radius:18px;padding:16px;background:#0b1748 url(art/enamel.webp) 50% 0/cover}
 body .hza .bt{background:rgba(4,8,28,.42)}body .hza .tabs button{background:none}body .hzd{padding:0}body .hzd summary{font-family:var(--tt);font-weight:400;font-size:20px}
 body .hzr .player{background:rgba(6,12,38,.94)}body .pp{background:var(--satin);color:#1c1504}body .pp svg.lx{width:20px;height:20px;fill:currentColor;stroke:none}
@@ -121,9 +121,40 @@ body .bar{height:2px;border-radius:0;background:rgba(214,180,110,.25)}body .bar:
 .mean cite{display:block;font:13px/2 Vazirmatn,sans-serif;color:var(--mut)}
 .mean .linkbtn{margin-top:4px}
 
-/* دنیای حافظ: زمرد و فیروزه؛ دنیای تاروت همان لاجورد شب است */
-body[data-s=s-hz],body[data-s=s-hzbook]{--navy:#05211f;--lapis:#0f4a45;--glass:rgba(16,74,68,.30);--line:rgba(214,186,120,.28);--mut:#9fc0b8;background:radial-gradient(120% 60% at 50% -12%,#14695f 0%,rgba(12,70,64,.38) 45%,transparent 72%),linear-gradient(#06262a,#021312 70%);background-attachment:fixed}
-body[data-s=s-play]:has(#s-play .hzr){--navy:#05211f;--lapis:#0f4a45;--glass:rgba(16,74,68,.30);--line:rgba(214,186,120,.28);--mut:#9fc0b8;background:radial-gradient(120% 60% at 50% -12%,#14695f 0%,rgba(12,70,64,.38) 45%,transparent 72%),linear-gradient(#06262a,#021312 70%);background-attachment:fixed}
-body .bk .cov{background:#04302c}body .hza{background:#06302d url(art/band-h.webp) 50% 0/cover}
-.home .tile.obj .ic img{border-radius:5px}
-body[data-s=s-play] .hzr .player{background:rgba(4,34,32,.95)}
+/* ───────── دو سنگ: تاروت = لاجورد، حافظ = زمرد ───────── */
+html{background:#04081c}body{background:none}
+body::before,body::after{content:"";position:fixed;inset:-3%;z-index:-1;pointer-events:none;background:url(art/lapis-bg.webp) 50% 0/cover;transition:opacity .7s}
+body::after{background-image:url(art/emerald-bg.webp);opacity:0}
+body[data-ed=hafez]::after,body[data-s=s-hz]::after,body[data-s=s-hzbook]::after,body[data-s=s-play]:has(#s-play .hzr)::after{opacity:1}
+body[data-ed=hafez],body[data-s=s-hz],body[data-s=s-hzbook],body[data-s=s-play]:has(#s-play .hzr){--navy:#04231c;--lapis:#0c4a39;--glass:rgba(4,40,30,.46);--line:rgba(220,192,124,.30);--mut:#a9c9ba}
+.lg-h{display:none}body[data-ed=hafez] .lg-h,body[data-s=s-hz] .lg-h,body[data-s=s-hzbook] .lg-h{display:block}body[data-ed=hafez] .lg-t,body[data-s=s-hz] .lg-t,body[data-s=s-hzbook] .lg-t{display:none}
+.top img{border-radius:10px!important;box-shadow:0 3px 10px rgba(0,0,0,.45)!important}
+/* نور زنده */
+.live{position:relative;display:block;width:100%;height:100%;will-change:transform}.live>img{display:block;width:100%;height:100%}.live>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;border-radius:inherit;pointer-events:none}.live.on>canvas{opacity:1}
+.face.back.live{position:absolute}.bk .cov .live{position:absolute;inset:0}
+/* نگین: گوشه‌های پخ مثل تراش زمرد */
+.gem{display:block;aspect-ratio:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}.gem .live,.gem>img{clip-path:polygon(9.5% 0,90.5% 0,100% 9.5%,100% 90.5%,90.5% 100%,9.5% 100%,0 90.5%,0 9.5%)}
+.gem.big{width:min(62vw,250px);margin:6px auto 16px}
+.edt,.edh{display:none}body[data-ed=tarot] .edt,body[data-ed=hafez] .edh{display:block}body[data-ed=tarot] .ed0,body[data-ed=hafez] .ed0{display:none}
+.hero.ed0{padding-top:26px}.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.door{background:none;border:0;padding:0;color:var(--txt);font:inherit;min-width:0;cursor:pointer}.door b{display:block;font:400 21px/1.5 var(--tt);color:var(--gold2);margin-top:14px}.door>span:last-child{display:block;color:var(--mut);font-size:13px;line-height:1.7}
+.door:active .gem{transform:scale(.97)}.door .gem{transition:transform .2s}
+body[data-ed=""] #s-home .tiles.home,body[data-ed=""] #shopbar{display:none}
+body[data-ed=hafez] #b-ritual,body[data-ed=hafez] #b-begin,body[data-ed=hafez] #b-daily,body[data-ed=tarot] #b-hafez{display:none}
+body[data-ed=tarot] .home #b-begin{grid-column:1/-1;display:grid;grid-template-columns:96px 1fr;align-items:center;text-align:start;gap:18px;padding:8px 6px}body[data-ed=tarot] .home #b-begin .ic{width:92px;margin:0}body[data-ed=tarot] .home #b-begin .tx{text-align:start}
+body[data-ed=hafez] .home #b-hafez{grid-column:1/-1}body[data-ed=hafez] .home #b-hafez .ic{width:min(64vw,250px);height:auto;aspect-ratio:.6667;margin:0 auto 6px}body[data-ed=hafez] .home #b-hafez .tx b{font-size:28px}
+body[data-ed=hafez] .hero .gem.big{width:min(44vw,176px)}
+.home .tile.obj .ic .live{border-radius:6px}.home .tile.obj .ic img{border-radius:6px}
+body[data-ed=hafez] .ot,body[data-ed=hafez] .ob,body[data-ed=tarot] .oh,body[data-ed=tarot] .ob{display:none}
+body[data-s=s-home]:not([data-solo]):not([data-ed=""]) .top{z-index:3}
+body .bk .cov{background:#04302c}body .hza{background:linear-gradient(rgba(3,34,26,.72),rgba(3,28,22,.86)),url(art/emerald-bg.webp) 50% 0/cover}
+body[data-s=s-play] .hzr .player{background:rgba(3,34,27,.95)}
+.home .tile.obj .ic .live{height:168px;width:112px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.55))}.home #b-begin.obj .ic .live{width:94px}.home .tile.obj .ic .live img{height:100%;width:100%;filter:none}
+body[data-ed=hafez] .home #b-hafez .ic .live{width:100%;height:100%}body[data-ed=hafez] .home #b-hafez .ic>img{height:100%;width:100%}
+body[data-ed=hafez] .home #b-history{margin-top:14px}
+body[data-ed=hafez] .hero h1,body[data-ed=tarot] .hero h1{font-size:40px}
+.top img{clip-path:polygon(9% 0,91% 0,100% 9%,100% 91%,91% 100%,9% 100%,0 91%,0 9%);border-radius:0!important;box-shadow:none!important}
+body[data-ed=hafez] textarea,body[data-s=s-hz] textarea{background:rgba(0,18,12,.55)}
+body .hzr .bt{background:rgba(0,16,11,.42)}
+.brand .bt4,.brand .bh4,body[data-ed=tarot] .brand .b0,body[data-ed=hafez] .brand .b0{display:none}body[data-ed=tarot] .brand .bt4,body[data-ed=hafez] .brand .bh4{display:block}
+#s-load .emblem{width:132px;height:132px}#s-load .emblem img{border-radius:0;clip-path:polygon(9% 0,91% 0,100% 9%,100% 91%,91% 100%,9% 100%,0 91%,0 9%)}

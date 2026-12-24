@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """صفحه‌های مُروا را برای بستهٔ آیفون آماده می‌کند. هر جایگزینی باید دقیقاً به تعداد گفته‌شده پیدا شود، وگرنه ساخت می‌ایستد."""
 import pathlib, re, shutil, sys
-here = pathlib.Path(__file__).resolve().parent; src = here.parent; out = here / 'build' / 'web'
+# یک هسته، دو اپ: build-web.py tarot | hafez ؛ بی‌نام = درگاه هر دو (فقط برای آزمون)
+ed = sys.argv[1] if len(sys.argv) > 1 else ''; assert ed in ('', 'tarot', 'hafez')
+here = pathlib.Path(__file__).resolve().parent; src = here.parent; out = here / 'build' / ('web' + (ed and '-' + ed))
 shutil.rmtree(out, ignore_errors=True); (out / 'fonts').mkdir(parents=True)
 def rep(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}× statt {n}×: {a[:80]}'
     return s.replace(a, b)
-JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'sheet4.js', 'hafez4.js']
+JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'live4.js', 'sheet4.js', 'hafez4.js']
 for f in JS: shutil.copy(src / f, out / f)
-for f in ['avatar.jpg']: shutil.copy(src / f, out / f)
-for d in ['cards', 'voice', 'art', 'hz']: shutil.copytree(src / d, out / d)
+for f in ['apple-touch-icon.png']: shutil.copy(src / f, out / f)
+for d in ['cards', 'voice', 'art', 'hz']:
+    if d not in {'tarot': ['hz'], 'hafez': ['cards', 'voice']}.get(ed, []): shutil.copytree(src / d, out / d)
+for p in {'tarot': 'hafez hafez-x hafez-x-n hafez-s gem-hafez gem-hafez-n logo-hafez seal-h emerald-bg emerald t-hfz band-h lining'.split(), 'hafez': 'back back-x back-x-n back-s gem-tarot gem-tarot-n logo-tarot seal lapis-bg lapis t-fal band'.split()}.get(ed, []): (out / 'art' / (p + '.webp')).unlink()
 for f in ['lux4.css', 'lux4.js']: shutil.copy(src / f, out / f)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)
@@ -18,6 +22,7 @@ HEAD = '<link rel="stylesheet" href="ios.css"><script src="ios.js"></script>'
 fonts = re.compile(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?')
 i = (src / 'index.html').read_text('utf8')
 i = fonts.sub('', i)
+if ed: i = rep(i, 'var MORVA_ED = window.MORVA_ED ||', f"var MORVA_ED = '{ed}' ||"); i = re.sub(r'<title>.*?</title>', '<title>' + {'tarot': 'تاروت مُروا', 'hafez': 'حافظ مُروا'}[ed] + '</title>', i)
 i = rep(i, '<script src="https://telegram.org/js/telegram-web-app.js"></script>', HEAD)
 i = rep(i, "var API = 'https://script.google.com", "var API = window.MORVA_API = 'https://script.google.com")
 i = rep(i, '<h2>مُروا را از تلگرام باز کن</h2>', '<h2>به مُروا نرسیدم</h2>')
