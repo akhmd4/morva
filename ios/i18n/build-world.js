@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), here = __dirname, TG = process
 const P = /[\u0600-\u06ff]/, LANGS = ['en', 'de', 'fr'], LOC = { en: 'en-GB', de: 'de-DE', fr: 'fr-FR' }, STT = { en: 'en-US', de: 'de-DE', fr: 'fr-FR' }, names = require('./names'), route = require('./route');
 const NB = '\u00a0', FAD = '۰۱۲۳۴۵۶۷۸۹';
 /* ß: «ss» سوئیسی در جدول؛ در بسته املای رایج آلمان */
-const SZ = [[/\b(G|g)ross(?=e|\b|zügig|artig)/g, '$1roß'], [/größere?/g, m => m], [/(gr|Gr)össe/g, '$1öße'], [/chliess/g, 'chließ'], [/\bhiess\b/g, 'hieß'], [/liess(?=en|t|e\b)/g, 'ließ'], [/\b(h|H)eiss(?=t|en|e\b)/g, '$1eiß'], [/\b(w|W)eiss\b/g, '$1eiß'], [/Fusssohle/g, 'Fußsohle'], [/Füsse/g, 'Füße'], [/dreissig/g, 'dreißig'], [/\b(F|f)leiss/g, '$1leiß'], [/usssen/g, 'ußen'], [/\b(a|A)ussen/g, '$1ußen'], [/\b(ä|Ä)usser/g, '$1ußer'], [/(ü|Ü)bermass/g, '$1bermaß'], [/\bMass\b/g, 'Maß'], [/Mässig/g, 'Mäßig'], [/miss alles/g, 'miss alles']];
+const SZ = [[/\bweisst\b/g, 'weißt'], [/\b(G|g)ross(?=e|\b|zügig|artig)/g, '$1roß'], [/größere?/g, m => m], [/(gr|Gr)össe/g, '$1öße'], [/chliess/g, 'chließ'], [/\bhiess\b/g, 'hieß'], [/liess(?=en|t|e\b)/g, 'ließ'], [/\b(h|H)eiss(?=t|en|e\b)/g, '$1eiß'], [/\b(w|W)eiss\b/g, '$1eiß'], [/Fusssohle/g, 'Fußsohle'], [/Füsse/g, 'Füße'], [/dreissig/g, 'dreißig'], [/\b(F|f)leiss/g, '$1leiß'], [/usssen/g, 'ußen'], [/\b(a|A)ussen/g, '$1ußen'], [/\b(ä|Ä)usser/g, '$1ußer'], [/(ü|Ü)bermass/g, '$1bermaß'], [/\bMass\b/g, 'Maß'], [/Mässig/g, 'Mäßig'], [/miss alles/g, 'miss alles']];
 function typo(l, t) {
   t = t.replace(/'/g, '’');
   if (l === 'fr') t = t.replace(/« /g, '«' + NB).replace(/ (»)/g, NB + '$1').replace(/ ([;:?!])/g, NB + '$1');
@@ -132,6 +132,7 @@ for (const l of LANGS) {
     s = rep(s, "'نه، ' + I.t + ' را با هدیه می‌گیرم'", { en: "'No, use the gift for: ' + I.t", de: "'Nein, Geschenk einlösen für: ' + I.t", fr: "'Non, utiliser le cadeau pour : ' + I.t" }[l]);
     s = rep(s, "I.t + ' را با هدیه باز کن'", { en: "'Open as a gift: ' + I.t", de: "'Als Geschenk öffnen: ' + I.t", fr: "'Ouvrir en cadeau : ' + I.t" }[l]);
     s = rep(s, "(x[0] > 1 ? FA(x[0]) + ' ' : '')", "(x[0] > 1 ? FA(x[0]) + ' × ' : '')");
+    s = rep(s, "'آغاز ' + IT[item].t", { en: "'Begin'", de: "'Beginnen'", fr: "'Commencer'" }[l]);
     s = rep(s, "k = Object.keys(V.open);", "k = Object.keys(V.open).filter(function (i) { return IT[i]; });");
     s = rep(s, "'«' + x.card + '» امروز کوتاه", "x.card + ' امروز کوتاه");
     s = rep(s, "h === 21 ? '۹ شب' : FA(h) + ' صبح'", { en: "h === 21 ? '9 pm' : h + ' am'", de: "h + ' Uhr'", fr: "h + ' h'" }[l]);
