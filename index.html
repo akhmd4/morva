@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=2"></script><script src="hafez4.js?v=3"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.js?v=3"></script><script src="shop4.js?v=6"></script><script src="sheet4.js?v=2"></script><script src="hafez4.js?v=4"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -225,14 +225,14 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=1"><script src="lux4.js?v=1"></script>
+<link rel="stylesheet" href="lux4.css?v=2"><script src="lux4.js?v=1"></script>
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
 <main id="app">
   <header class="top">
     <button id="b-back" class="icon-btn hidden" type="button" aria-label="برگشت" data-i="back"></button>
-    <img src="avatar.jpg" alt="">
+    <img src="art/logo.webp" alt="">
     <div class="brand"><b>مُروا</b><small id="top-sub">فال نیک</small></div>
     <button id="b-hist-top" class="icon-btn" type="button" aria-label="فال‌های پیشین" data-i="book"></button>
   </header>
@@ -255,14 +255,14 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     <div class="hero">
       <div class="emblem"><img src="art/seal.webp" alt=""></div>
       <h1>مُروا</h1>
-      <p>تو نیت می‌کنی، تو لحظه را انتخاب می‌کنی،<br>مُروا روایت می‌کند.</p>
+      <p>هر چه در دلت است بپرس.<br>لازم نیست چیزی از فال بدانی.</p>
     </div>
     <div id="shopbar"></div>
     <div class="tiles home">
-      <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>آیین تاروت</b><span>حرف دلت را بگو، بُر بزن و تفسیر کامل بگیر</span></span></button>
-      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img src="art/hafez.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>پاسخ نیتت را بشنو</span></span></button>
-      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img src="art/back.webp" alt=""></span><span class="tx"><b>فال تاروت</b><span>لحظهٔ کشیدن با توست</span></span></button>
-      <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>فال امروز</b><span>یک کارت برای امروزِ تو؛ تا فردا همین می‌ماند</span></span></button>
+      <button id="b-ritual" class="tile hidden" type="button"><span class="fan3" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx"><b>فال کامل تاروت</b><span>برای پرسشی که برایت مهم است. قدم‌به‌قدم همراهت می‌شویم.</span></span></button>
+      <button id="b-hafez" class="tile obj hidden" type="button"><span class="ic"><img src="art/hafez.webp" alt=""></span><span class="tx"><b>فال حافظ</b><span>نیت کن، غزلت را بگیر</span></span></button>
+      <button id="b-begin" class="tile obj" type="button"><span class="ic"><img src="art/back.webp" alt=""></span><span class="tx"><b>فال کوتاه تاروت</b><span>یک جواب، همین حالا</span></span></button>
+      <button id="b-daily" class="tile ln" type="button"><span class="ic" data-i="sun"></span><span class="tx"><b>کارت امروز</b><span>امروزت چه رنگی دارد؟ هر روز یک کارت</span></span></button>
       <button id="b-history" class="tile ln" type="button"><span class="ic" data-i="book"></span><span class="tx"><b>فال‌های پیشین</b><span>ده فال آخرت با روایت‌شان</span></span></button>
     </div>
     <div class="foot">
@@ -273,26 +273,28 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
     </div>
   </section>
 
-  <!-- ۱. دسته -->
+  <!-- ۱. پرسش: زبان آدم ناآشنا؛ اصطلاح‌ها فقط در «خودم تنظیم می‌کنم» -->
   <section id="s-deck" class="screen hidden">
-    <div class="steplbl">گام ۱ از ۴</div><div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
-    <h2>کدام فال؟</h2>
-    <p class="lead">دسته‌ای را برگزین که امروز به دلت نزدیک‌تر است.</p>
-    <div class="tiles" id="deck-list" role="radiogroup" aria-label="دسته"></div>
-    <div id="deck-opts">
-      <div class="opt-h">چند کارت؟</div>
-      <div class="seg" id="spread-list" role="radiogroup" aria-label="چیدمان"></div>
+    <h2>چه می‌خواهی بدانی؟</h2>
+    <p class="lead">یکی را انتخاب کن. کارت‌ها و چیدمان با مُروا.</p>
+    <div id="spread-list" class="asks" role="radiogroup" aria-label="چه می‌خواهی بدانی؟"></div>
+    <label class="opt-h" for="ask-q" style="display:block">پرسشت چیست؟ <small>اگر دوست داری بنویس</small></label>
+    <textarea id="ask-q" maxlength="300" placeholder="مثلاً: این کار تازه را قبول کنم؟"></textarea>
+    <p class="small">نوشته‌ات ذخیره نمی‌شود؛ فقط برای نوشتن همین پاسخ به سرویس هوش مصنوعی می‌رود.</p>
+    <div style="margin-top:16px"><button id="b-deck-next" class="btn" type="button">کارت‌ها را بیاور</button></div>
+    <details class="intent" id="deck-opts"><summary>تاروت را می‌شناسم؛ خودم تنظیم می‌کنم</summary>
       <p class="small" id="spread-help"></p>
-      <div class="switch"><div class="tx">کارت برعکس هم بیاید<span>کارت وارونه معنای سایه‌دار همان کارت را می‌گوید</span></div>
-        <button id="c-rev" class="tg" type="button" role="switch" aria-checked="false" aria-label="کارت برعکس"></button></div>
-    </div>
-    <div style="margin-top:18px"><button id="b-deck-next" class="btn" type="button">ادامه </button></div>
+      <div class="opt-h">با کدام کارت‌ها؟</div>
+      <div class="tiles" id="deck-list" role="radiogroup" aria-label="دسته"></div>
+      <div class="switch"><div class="tx">کارت وارونه هم بیاید<span>کارت وارونه روی سایه‌دار همان معنا را می‌گوید</span></div>
+        <button id="c-rev" class="tg" type="button" role="switch" aria-checked="false" aria-label="کارت وارونه"></button></div>
+      <div style="margin-top:16px"><button id="b-tune" class="btn ghost" type="button">عدد و آهنگ گردش را هم انتخاب می‌کنم</button></div>
+    </details>
   </section>
 
   <!-- ۲. عدد -->
   <section id="s-num" class="screen hidden">
-    <div class="steplbl">گام ۲ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-    <h2>عدد دلت</h2>
+        <h2>عدد دلت</h2>
     <p class="lead">نخستین عددی را که به دلت می‌نشیند انتخاب کن. این عدد نقطهٔ آغاز گردش دسته است.</p>
     <div class="coins" id="num-grid"></div>
     <div style="margin-top:16px"><button id="b-num-auto" class="btn ghost" type="button">به مُروا می‌سپارم</button></div>
@@ -300,8 +302,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 
   <!-- ۳. آهنگ -->
   <section id="s-tempo" class="screen hidden">
-    <div class="steplbl">گام ۳ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-    <h2>آهنگ گردش</h2>
+        <h2>آهنگ گردش</h2>
     <p class="lead">امروز دلت با کدام آهنگ همراه است؟ آهنگ، ضرباهنگِ گردش پنهان کارت‌هاست.</p>
     <div class="tiles" id="tempo-list" role="radiogroup" aria-label="آهنگ">
       <button type="button" class="tile" data-tempo="moon"><span class="ic" data-i="moon"></span><span class="tx"><b>آهنگ ماه</b><span>آرام و آهسته</span></span><span class="ck">✓</span></button>
@@ -318,7 +319,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 
   <!-- ۴. گردش -->
   <section id="s-play" class="screen hidden">
-    <div id="play-head"><div class="steplbl">گام ۴ از ۴</div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div id="play-head"></div>
     <div id="table">
       <div class="counter" id="counter"></div>
       <div class="stage" id="stage">
@@ -370,7 +371,7 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 
   <!-- فال امروز -->
   <section id="s-daily" class="screen hidden">
-    <h2>فال امروز</h2>
+    <h2>کارت امروز</h2>
     <p class="lead" id="daily-date"></p>
     <div id="daily-card"></div>
     <p class="status" id="daily-msg"></p>
@@ -383,8 +384,12 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
   <!-- توضیحات -->
   <section id="s-about" class="screen about hidden">
     <h2>توضیحات</h2>
+    <h3>تاروت چیست؟</h3>
+    <p>۷۸ کارت تصویری است و هر کارت حرفی دارد. تو پرسشی در دل داری و کارت می‌کشی؛ مُروا می‌گوید آن کارت، در آن جایگاه، دربارهٔ پرسش تو چه نشان می‌دهد. لازم نیست هیچ کارتی را بشناسی.</p>
+    <h3>کدام فال برای من است؟</h3>
+    <p>پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.</p>
     <h3>مُروا چگونه می‌خواند</h3>
-    <p>کارت در همان لحظه‌ای که لمس می‌کنی ثبت می‌شود و دیگر عوض نمی‌شود. در آیین تاروت، جایگاه هر کارت، راست یا وارونه بودنش، کارت‌های همسایه، عددها و پرسش تو با هم سنجیده می‌شوند؛ هیچ کارتی جدا از بقیه خوانده نمی‌شود.</p>
+    <p>کارت در همان لحظه‌ای که لمس می‌کنی ثبت می‌شود و دیگر عوض نمی‌شود. در فال کامل تاروت، جایگاه هر کارت، راست یا وارونه بودنش، کارت‌های همسایه، عددها و پرسش تو با هم سنجیده می‌شوند؛ هیچ کارتی جدا از بقیه خوانده نمی‌شود.</p>
     <h3>فال حافظ</h3>
     <p>خوانش غزل‌ها: فریدون فرح‌اندوز.<br>متن غزل‌ها: بر پایهٔ تصحیح سلیم نیساری، با بهره از سایت گنجور.</p>
     <h3>داده‌های تو</h3>
@@ -623,11 +628,13 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     Array.prototype.forEach.call($('deck-list').children, function (b) { var on = b.dataset.k === state.deck; b.classList.toggle('sel', on); b.setAttribute('aria-checked', String(on)); });
     $('deck-opts').classList.toggle('hidden', state.deck === 'hafez');
   }
+  /* هر چیدمان با پرسشی که آدم واقعاً می‌پرسد */
+  var ASKS = { one: ['یک راهنمایی برای حالا', 'یک کارت'], three: ['ماجرایم به کجا می‌رود؟', 'سه کارت: زمینه، اکنون، گام بعد'], love: ['رابطه‌ام در چه حال است؟', 'چهار کارت: موضوع، درون تو، او با تو، پند'], step: ['قدم بعدی‌ام چیست؟', 'چهار کارت برای روزهای پیشِ رو'], decision: ['بین دو راه مانده‌ام', 'هفت کارت؛ هر دو راه را تا آخر می‌بینی'], cross: ['چه بکنم و چه نکنم؟', 'چهار کارت: موضوع، نکن، بکن، نتیجه'] };
   function buildSpreads() {
     var box = $('spread-list'); box.innerHTML = '';
-    Object.keys(CATALOG.spreads).forEach(function (k) {
-      var sp = CATALOG.spreads[k], b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio');
-      b.textContent = sp.fa;
+    Object.keys(ASKS).concat(Object.keys(CATALOG.spreads).filter(function (k) { return !ASKS[k]; })).forEach(function (k) {
+      var sp = CATALOG.spreads[k]; if (!sp) return; var b = document.createElement('button'), t = document.createElement('b'), d = document.createElement('span'); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'radio');
+      t.textContent = (ASKS[k] || [sp.fa])[0]; d.textContent = (ASKS[k] || ['', FA(sp.k) + ' کارت'])[1]; b.appendChild(t); b.appendChild(d);
       b.onclick = function () { state.spread = k; refreshSpread(); hap('sel'); };
       box.appendChild(b);
     });
@@ -641,8 +648,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   $('b-deck-next').onclick = function () {
     state.reverse = state.deck === 'hafez' ? false : $('c-rev').getAttribute('aria-checked') === 'true';
     if (state.deck === 'hafez') state.spread = 'one';
-    hap('light'); withPass(state.deck === 'hafez' ? 'hafez' : 'tarot', function () { show('s-num', true); });
+    var quick = this !== $('b-tune'); hap('light'); withPass('tarot', function () { if (!quick) return show('s-num', true); state.p = 'auto'; state.tempo = 'homa'; createSession($('b-deck-next')); });
   };
+  $('b-tune').onclick = $('b-deck-next').onclick;
 
   /* ── گام ۲: عدد ── */
   function buildNums() {
@@ -661,18 +669,18 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   });
   $('b-tempo-next').onclick = createSession;
 
-  function createSession() {
-    var btn = $('b-tempo-next'); btn.disabled = true; btn.innerHTML = '<span class="spin-dot"></span> مُروا دسته را آماده می‌کند…';
-    state.intent = $('intent').value.trim();
+  function createSession(from) {
+    var quick = from === $('b-deck-next'), btn = quick ? from : $('b-tempo-next'), label = quick ? 'کارت‌ها را بیاور' : 'آماده کن'; btn.disabled = true; btn.innerHTML = '<span class="spin-dot"></span> مُروا دسته را آماده می‌کند…';
+    state.intent = (quick && $('ask-q').value || $('intent').value || $('ask-q').value).trim();
     if (!state.createKey) state.createKey = 'c' + rid(14);
     call({ action: 'create', deck: state.deck, spread: state.spread, p: state.p, tempo: state.tempo, reverse: state.reverse, create_key: state.createKey },
       function (r) {
-        btn.disabled = false; btn.innerHTML = 'آماده کن';
+        btn.disabled = false; btn.textContent = label;
         state.session = r.session; state.seq = r.session.next_seq; state.readonly = false;
         buildRing(); renderDrawn(); $('s-done').classList.add('hidden'); $('reading').innerHTML = ''; $('table').classList.remove('hidden'); $('play-head').classList.remove('hidden');
         show('s-play', true); hap('ok');
         setMode('start'); updateCounter();
-        txt($('play-msg'), 'دسته آماده است. نفسی بکش و هر وقت آماده بودی «آغاز گردش» را بزن.');
+        txt($('play-msg'), 'نفسی بکش و به پرسشت فکر کن. هر وقت آماده بودی، «آغاز گردش» را بزن.');
       },
       function (r) { btn.disabled = false; txt(btn, 'دوباره تلاش کن'); toast(r.msg || 'خطا.'); });
   }
@@ -797,6 +805,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   }
   function unlockAudio() { try { var a = audioEl(); a.src = SILENT; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
   function loadAudio(n, sid) {
+    if (!MorvaHafez.voiced(n)) return;
     var a = audioEl(), note = $('voice-note');
     if (note) txt(note, 'خوانش غزل آماده می‌شود…');
     call({ action: 'audio', session_id: sid || state.session.id, n: n }, function (r) {
@@ -844,7 +853,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     if (animate) setTimeout(function () { f.classList.add('open'); }, 120);
     return el;
   }
-  var CREDIT = 'خوانش: فریدون فرح‌اندوز · متن: نیساری، گنجور';
+  var CREDIT = 'متن: نیساری، گنجور';
   function hafezEl(d) {
     var el = MorvaHafez.view(d, state.session.id), a = audioEl(); a.removeAttribute('src'); el.appendChild(a);
     el.querySelector('.pp').onclick = function () { hap('light'); if (!a.src || a.src.slice(0, 5) === 'data:') return; if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
@@ -862,8 +871,9 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     $('table').classList.add('hidden'); $('play-head').classList.add('hidden');
     $('s-done').classList.remove('hidden'); syncBack();
     $('b-read').classList.remove('hidden'); $('reading').innerHTML = ''; readLabel();
-    if (state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), 'فرستادن در چت'); }
+    if (canShare() && state.session.deck === 'hafez') { $('b-share').classList.remove('hidden'); $('b-share').disabled = false; txt($('b-share'), 'فرستادن در چت'); }
   }
+  function canShare() { var d = state.session && state.session.draws[0]; return !(d && d.hafez && !MorvaHafez.voiced(d.hafez.n)); }   // فرستادن حافظ در چت = فایل صدا
   function readLabel() { $('b-read').lastChild.textContent = state.session && state.session.deck === 'hafez' ? 'تفسیر ویژهٔ نیت من' : 'تفسیر فال'; }
   $('b-read').onclick = function () { hap('medium'); this.classList.add('hidden'); loadReading(state.intent); };
 
@@ -874,7 +884,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     var badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = rd.source === 'ai' ? 'تفسیر مُروا' : 'تفسیر کوتاه'; box.appendChild(badge);
     rd.readings.forEach(function (x) {
       var d = draws[x.draw_no - 1] || {}, c = document.createElement('div'); c.className = 'rd';
-      var h = document.createElement('h4'); h.textContent = (d.hafez ? d.fa : (d.position + ' · ' + d.fa)); c.appendChild(h);
+      var h = document.createElement('h4'); h.textContent = (d.hafez ? MorvaHafez.name(d.fa) : (d.position + ' · ' + d.fa)); c.appendChild(h);
       var p = document.createElement('div'); p.textContent = x.text; c.appendChild(p); box.appendChild(c);
     });
     [['جمع‌بندی', rd.synthesis, 'rd sum'], ['برای تأمل', rd.reflection, 'rd'], ['گامی کوچک', rd.optional_step, 'rd']].forEach(function (x) {
@@ -891,7 +901,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
       renderReading(box, r.reading, state.session.draws);
       if (!state.readonly) MorvaShop.after(box, state.session.deck === 'hafez' ? 'hafez' : 'tarot', { main: V4 ? openRitual : null, dark: dark(state.session.draws) });
       box.appendChild(MorvaSheet.button('btn ghost', function () { return sheetOf(r.reading); }, call));
-      $('b-share').classList.remove('hidden'); txt($('b-share'), 'فرستادن در چت'); $('b-share').disabled = false;
+      if (canShare()) { $('b-share').classList.remove('hidden'); txt($('b-share'), 'فرستادن در چت'); $('b-share').disabled = false; }
     }, function (r) { box.innerHTML = ''; txt($('err2'), r.msg || 'تفسیر آماده نشد.'); $('b-read').classList.remove('hidden'); });
   }
   /** دادهٔ برگهٔ زرین از همین فال */
@@ -960,7 +970,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
         if (it.deck === 'hafez') { var hz = document.createElement('div'); hz.className = 'hzic'; hz.innerHTML = '<img src="art/hafez-s.webp" alt="">'; th.appendChild(hz); }
         else it.cards.forEach(function (c) { var src = cardSrc(c); if (!src) return; var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; if (c.reversed) im.style.transform = 'rotate(180deg)'; th.appendChild(im); });
         var tx = document.createElement('div'); tx.className = 'tx';
-        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return c.fa; }).join('، ');
+        var t1 = document.createElement('b'); t1.textContent = it.deck === 'hafez' && MorvaHafez.title(it.id) || it.cards.map(function (c) { return it.deck === 'hafez' ? MorvaHafez.name(c.fa) : c.fa; }).join('، ');
         var t2 = document.createElement('span'); t2.textContent = (it.deck === 'hafez' ? 'فال حافظ' : it.deck_fa) + ' · ' + faWhen(it.when);
         tx.appendChild(t1); tx.appendChild(t2); b.appendChild(th); b.appendChild(tx);
         b.onclick = function () { openPast(it.id, it.has_reading); };

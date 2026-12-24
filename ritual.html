@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0b1533"><meta name="referrer" content="no-referrer">
-<title>مُروا · آیین تازه (پیش‌نمایش)</title>
+<title>مُروا · فال کامل تاروت</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#060d26;--navy:#0b1533;--line:rgba(226,190,104,.3);--gold:#d4af37;--gold2:#f5d98b;--gold3:#fff3cf;--txt:#f3ecdc;--mut:#a7b2d2;
@@ -82,7 +82,7 @@ html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12p
 .tf{margin:18px 0 6px}.tf .mut,.tf .er{text-align:center}.er{color:#ffb0b0;margin:0 0 8px}.ts{padding:14px 2px;border-top:1px solid var(--line)}.ts h2{margin:0 0 6px;font-size:18px;color:var(--gold2)}.ts p{margin:0;line-height:2;white-space:pre-line}.ts.k{padding:14px;margin:0 0 10px;border:1px solid var(--gold2);border-radius:18px;background:rgba(16,30,78,.6)}.ts.c h2{color:inherit}.ts.n{opacity:.85}
 @media (prefers-reduced-motion:reduce){.pk,.fc,.flip>div,.rc .tx{transition:none}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=1"><script src="lux4.js?v=1"></script>
+<link rel="stylesheet" href="lux4.css?v=2"><script src="lux4.js?v=1"></script>
 </head>
 <body>
 <main>
@@ -328,7 +328,7 @@ function tafsir(ses, D) {
     r.readings.forEach(function (x) { var d = D[x.draw_no - 1], b = sec(d.fa + (d.reversed ? ' (وارونه)' : ''), x.text, 'c'), g = [WKEY[x.key], WWHO[x.who]].filter(Boolean).join(' · '); b.insertBefore(el('div', 'pos', d.position + (g ? ' · ' + g : '')), b.firstChild); });
     sec('الگوی کل', r.pattern); sec('اگر همین راه بماند', r.if_stay); sec('اگر چیزی عوض شود', r.if_change); sec('روشن‌ترین کارت: ' + D[r.bright.draw_no - 1].fa, r.bright.text); sec('یک کارِ کوچک', r.action, 'k'); sec('پرسشی برای خودت', r.ask); sec('از دنیای تاروت', r.insight, 'n');
     var sh = MorvaSheet.button('go q', function () { var S2 = [['جانِ فال', r.core], ['زیرِ ماجرا', r.hidden]]; r.readings.forEach(function (x) { var d = D[x.draw_no - 1]; S2.push([d.position + ' · ' + d.fa + (d.reversed ? ' (وارونه)' : ''), x.text]); }); S2.push(['الگوی کل', r.pattern], ['اگر همین راه بماند', r.if_stay], ['اگر چیزی عوض شود', r.if_change], ['روشن‌ترین کارت: ' + D[r.bright.draw_no - 1].fa, r.bright.text], ['یک کارِ کوچک', r.action], ['پرسشی برای خودت', r.ask]);
-      return { kind: 'tarot', id: ses.id, sub: 'آیین تاروت مُروا · ' + SPREADS4[me.spread].fa, date: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()), cards: D.map(function (d) { return { id: d.card_id, fa: d.fa, pos: d.position, rev: d.reversed }; }), sections: S2, note: 'جایگاه هر کارت، راست یا وارونه بودنش، همسایه‌ها و عددها با هم سنجیده شده‌اند.' }; }, SRV); sh.style.marginTop = '18px'; bx.appendChild(sh);
+      return { kind: 'tarot', id: ses.id, sub: 'فال کامل تاروت · ' + SPREADS4[me.spread].fa, date: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()), cards: D.map(function (d) { return { id: d.card_id, fa: d.fa, pos: d.position, rev: d.reversed }; }), sections: S2, note: 'جایگاه هر کارت، راست یا وارونه بودنش، همسایه‌ها و عددها با هم سنجیده شده‌اند.' }; }, SRV); sh.style.marginTop = '18px'; bx.appendChild(sh);
     if (r.source === 'local') { var b = el('button', 'ln2', 'دوباره امتحان کن'); b.onclick = once(run); bx.appendChild(b); }
     if (INIT && ses.status === 'COMPLETE') MorvaShop.after(bx, 'main', { action: r.action, dark: dark4_(D) || D.some(hard4_) });
     a.scrollIntoView({ behavior: 'smooth', block: 'start' });

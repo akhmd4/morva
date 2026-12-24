@@ -5,7 +5,7 @@
  */
 (function (root) {
   'use strict';
-  var CREDIT = 'خوانش: فریدون فرح‌اندوز · متن: نیساری، گنجور', C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
+  var CREDIT_TEXT = 'متن: نیساری، گنجور', CREDIT = 'خوانش: فریدون فرح‌اندوز · ' + CREDIT_TEXT, C = null, topic = -1, manual = false, busy = false, hold = null, S = null, cache = {};
   var FA = function (n) { return Number(n).toLocaleString('fa-IR', { useGrouping: false }); };
   var TOP = ['عشق و رابطه', 'آشنایی و ازدواج', 'بازگشت و آشتی', 'کار و شغل', 'پول و معامله', 'درس و امتحان', 'سفر و مهاجرت', 'خانواده و دوستان', 'تصمیم سر دوراهی', 'خبر و انتظار', 'حال دل و نگرانی', 'رقیب و بدخواه'];
   var SHORT = ['عشق', 'ازدواج', 'آشتی', 'کار', 'پول', 'درس', 'سفر', 'خانواده', 'دوراهی', 'خبر', 'حال دل', 'رقیب'];
@@ -42,7 +42,7 @@
 /* دیوان */
 #s-hzbook{text-align:center;-webkit-user-select:none;user-select:none}
 .bkw{height:min(56vh,440px);display:grid;place-items:center;perspective:1500px;touch-action:none;overflow:hidden;margin:0 -16px}
-.bk{position:relative;width:min(56vw,226px);aspect-ratio:.72;transform-style:preserve-3d;transition:transform .7s var(--ease);touch-action:none;-webkit-touch-callout:none;display:block}
+.bk{position:relative;width:min(56vw,226px);aspect-ratio:.667;transform-style:preserve-3d;transition:transform .7s var(--ease);touch-action:none;-webkit-touch-callout:none;display:block}
 .bk::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,217,139,.34),transparent);opacity:.45;transition:opacity .6s}
 .bk.on::before,.bk.wait::before{opacity:1}
 .bk>i{position:absolute;inset:0;display:block;border-radius:12px 5px 5px 12px;transform-origin:100% 50%;-webkit-backface-visibility:visible}
@@ -188,13 +188,18 @@
     }).then(function (x) { return (cache[n] = JSON.parse(new TextDecoder().decode(x))); });
   }
 
+  /* شمارهٔ ۱۰۰۰ به بالا = غزلِ نیساری که صدایش را نداریم؛ ۱۰۰۰ برداشته و شمارهٔ نیساری نشان داده می‌شود */
+  function voiced(n) { return n < 1000; }
+  function name(s) { return String(s || '').replace(/[0-9۰-۹]{4,}/, function (x) { var v = +x.replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }); return v > 1000 ? FA(v - 1000) : x; }); }
+
   /* ── نمای پاسخ ── */
   function view(d, sid) {
     css(); var p = parse(d.hafez.text), o = el('div', 'hzr hz'), head = el('div', 'top1'), body = el('div');
-    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), src = el('p', 'src', d.fa);
+    var mat = el('p', 'mat hz-nas', p.poem.split('\n')[0]), h = el('h2', '', ''), mute = !voiced(d.hafez.n), src = el('p', 'src', name(d.fa));
     var pl = el('div', 'player'); pl.innerHTML = '<button class="pp" type="button" aria-label="پخش و توقف">' + MorvaIcon('play') + '</button><div class="bar" role="slider" aria-label="پیشرفت"><i></i></div><span class="tm"></span>';
     var note = el('div', 'voice'); note.id = 'voice-note';
-    add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', CREDIT));
+    if (mute) { pl.classList.add('hidden'); note.classList.add('hidden'); }
+    add(o, add(head, mat, h, src), pl, note, body, el('p', 'end', mute ? CREDIT_TEXT : CREDIT));
     if (p.key) attempt(); else plain(p.poem);
     function attempt() {
       body.innerHTML = '<div class="skel" style="height:190px;margin-top:14px"></div><div class="skel" style="height:260px;margin-top:14px"></div>';
@@ -251,9 +256,9 @@
       var t = cur >= 0 ? g.T[cur] : null, n = t ? t[2] : g.key, b = g.P[n - 1];
       return { kind: 'hafez', id: sid, sub: 'غزل ' + FA(g.n) + ' · ' + g.title, date: C.today(), poem: g.P.map(function (x) { return x[0] + '\n' + x[1]; }).join('\n'),
         sections: [[t ? 'پاسخ نیت تو · ' + TOP[cur] : 'پیام این غزل', t ? ({ 'بله': 'مساعد', 'نه': 'نامساعد' }[t[0]] || t[0]) + '؛ ' + t[1] : A.pniyat], ['بیتِ پشتوانه', b[0] + ' / ' + b[1]], ['گام درست', A.gam], ['پرهیز', A.parhiz], ['زمان', A.zaman], ['جانِ غزل', A.jan], ['پرسشی برای خودت', A.porsesh]],
-        credit: CREDIT, note: 'این غزل در لحظهٔ رها کردنِ دیوان برگزیده شد و دیگر عوض نشده است.' };
+        credit: CREDIT_TEXT, note: 'این غزل در لحظهٔ رها کردنِ دیوان برگزیده شد و دیگر عوض نشده است.' };
     }, C.call));
   }
 
-  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
+  root.MorvaHafez = { init: function (c) { C = c; }, open: open, view: view, locked: locked, guess: guess, parse: parse, voiced: voiced, name: name, title: function (id) { return (store()[id] || {}).h || ''; }, topicOf: function (id) { var t = (store()[id] || {}).t; return t >= 0 ? 'موضوع نیت: ' + TOP[t] + '.' : ''; } };
 })(window);

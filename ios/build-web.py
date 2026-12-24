@@ -29,7 +29,7 @@ i = rep(i, '<button id="b-motion" type="button" class="linkbtn">کاهش حرک�
 i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));", "return MorvaIOS.date(day, true);")
 i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(m[1] + 'T12:00:00Z')) +", "return MorvaIOS.date(m[1], false) +")
 r = (src / 'ritual.html').read_text('utf8')
-r = fonts.sub('', r); r = rep(r, '<style>', HEAD + '\n<style>'); r = rep(r, 'مُروا · آیین تازه (پیش‌نمایش)', 'مُروا')
+r = fonts.sub('', r); r = rep(r, '<style>', HEAD + '\n<style>'); r = rep(r, 'مُروا · فال کامل تاروت</title>', 'مُروا</title>')
 r = rep(r, "var s, API = 'https://script.google.com", "var s, API = window.MORVA_API = 'https://script.google.com")
 r = rep(r, "new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())", "MorvaIOS.date(new Date().toISOString().slice(0, 10), true)")
 r, n = re.subn(r"\(function \(\) \{ var x = document\.createElement\('script'\); x\.src = 'https://telegram\.org/js/telegram-web-app\.js';.*?\}\)\(\);", '', r, flags=re.S); assert n == 1
