@@ -122,6 +122,10 @@ if gid and not every(f'/v1/betaGroups/{gid}/betaTesters'):
     if me:
         u = me[0]['attributes']; new('/v1/betaTesters', 'betaTesters', {'email': u['username'], 'firstName': u['firstName'], 'lastName': u['lastName']}, betaGroups={'data': [{'type': 'betaGroups', 'id': gid}]})
 print('Tester intern:', len(every(f'/v1/betaGroups/{gid}/betaTesters')) if gid else 0)
+for x in every(f'/v1/betaGroups/{gid}/betaTesters'): print('Einladung', x['attributes'].get('state'), x['attributes'].get('inviteType'))
+for b in every(f'/v1/builds?filter[app]={APP}&limit=3'):
+    q = call('GET', f"/v1/builds/{b['id']}/buildBetaDetail", soft=True); print('Build', b['attributes']['version'], 'verschlüsselung', b['attributes'].get('usesNonExemptEncryption'), q and {k: v for k, v in q['data']['attributes'].items()})
+print('Gruppen', [(x['attributes']['name'], x['attributes'].get('hasAccessToAllBuilds')) for x in every(f'/v1/apps/{APP}/betaGroups')])
 bs = [b for b in every(f'/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=5') if b['attributes']['processingState'] == 'VALID']
 if bs: call('PATCH', f"/v1/appStoreVersions/{ver['id']}/relationships/build", rel('builds', bs[0]['id'])); print('Version 1.0.0 nutzt Build', bs[0]['attributes']['version'])
 print('Fehler:', bad); sys.exit(1 if bad else 0)
