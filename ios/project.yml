@@ -7,7 +7,7 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
-# یک هسته، دو اپ: Morva = تاروت مُروا ، Hafez = حافظ مُروا
+# یک هسته، دو اپ: World = Tarot Morva (انگلیسی، آلمانی، فرانسوی، فارسی) ، Hafez = حافظ مُروا
 targetTemplates:
   App:
     type: application
@@ -37,25 +37,15 @@ targetTemplates:
         PRODUCT_BUNDLE_IDENTIFIER: ${bundle}
         ASSETCATALOG_COMPILER_APPICON_NAME: ${icon}
 targets:
-  Morva:
-    templates: [App]
-    templateAttributes: { web: web-tarot, title: تاروت مُروا, bundle: com.akhmd4.morva, icon: AppIcon, mic: &mic "اگر بخواهی به جای نوشتن حرف بزنی، صدایت برای نوشته شدن فرستاده می‌شود و نگه داشته نمی‌شود.", photo: &photo "برای ذخیرهٔ برگهٔ زرین فالت در عکس‌ها." }
-    info: { properties: { CFBundleLocalizations: [fa] } }
   Hafez:
     templates: [App]
-    templateAttributes: { web: web-hafez, title: حافظ مُروا, bundle: com.akhmd4.morvahafez, icon: AppIconHafez, mic: *mic, photo: *photo }
+    templateAttributes: { web: web-hafez, title: حافظ مُروا, bundle: com.akhmd4.morvahafez, icon: AppIconHafez, mic: "اگر بخواهی به جای نوشتن حرف بزنی، صدایت برای نوشته شدن فرستاده می‌شود و نگه داشته نمی‌شود.", photo: "برای ذخیرهٔ برگهٔ زرین فالت در عکس‌ها." }
     info: { properties: { CFBundleLocalizations: [fa] } }
   World:
     templates: [App]
-    templateAttributes: { web: web-world, title: Tarot Morva, bundle: com.akhmd4.tarotmorva, icon: AppIcon, mic: "If you choose to speak instead of typing, your voice is sent only to be written down and is not kept.", photo: "To save the golden sheet of your reading to Photos." }
+    templateAttributes: { web: web-world, title: Tarot Morva, bundle: com.akhmd4.morva, icon: AppIcon, mic: "If you choose to speak instead of typing, your voice is sent only to be written down and is not kept.", photo: "To save the golden sheet of your reading to Photos." }
     sources: [{ path: Lang }]
-    info: { properties: { CFBundleDevelopmentRegion: en, CFBundleLocalizations: [en, de, fr] } }
-  MorvaUITests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources: [UITests/MorvaUITests.swift, UITests/Walk.swift]
-    dependencies: [{ target: Morva }]
-    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.akhmd4.morva.uitests, ENABLE_USER_SCRIPT_SANDBOXING: NO } }
+    info: { properties: { CFBundleDevelopmentRegion: en, CFBundleLocalizations: [en, de, fr, fa] } }
   HafezUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -67,12 +57,8 @@ targets:
     platform: iOS
     sources: [UITests/WorldUITests.swift, UITests/Walk.swift]
     dependencies: [{ target: World }]
-    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.akhmd4.tarotmorva.uitests, ENABLE_USER_SCRIPT_SANDBOXING: NO } }
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.akhmd4.morva.uitests, ENABLE_USER_SCRIPT_SANDBOXING: NO } }
 schemes:
-  Morva:
-    build: { targets: { Morva: all, MorvaUITests: [test] } }
-    test: { targets: [MorvaUITests] }
-    archive: { config: Release }
   Hafez:
     build: { targets: { Hafez: all, HafezUITests: [test] } }
     test: { targets: [HafezUITests] }

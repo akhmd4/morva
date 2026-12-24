@@ -15,7 +15,7 @@ enum Session {
     /// پیام به زبان همان اپ؛ در نسخهٔ خارجی زبانِ گوشی.
     private static func say(_ fa: String, _ en: String, _ de: String, _ fr: String) -> String {
         guard Bundle.main.object(forInfoDictionaryKey: "MorvaWeb") as? String == "web-world" else { return fa }
-        switch Bundle.main.preferredLocalizations.first?.prefix(2) { case "de": return de; case "fr": return fr; default: return en }
+        switch Bundle.main.preferredLocalizations.first?.prefix(2) { case "de": return de; case "fr": return fr; case "fa": return fa; default: return en }
     }
     static func clear() { SecItemDelete(query as CFDictionary) }
     private static func save(_ t: String) {

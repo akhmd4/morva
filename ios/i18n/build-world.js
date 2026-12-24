@@ -22,7 +22,7 @@ rows('extra.txt').concat(rows('tg.txt')).forEach(c => LANGS.forEach((l, i) => T[
 const OOPS = { en: 'That did not work. Please try again.', de: 'Das hat nicht geklappt. Versuch es noch einmal.', fr: typo('fr', "Cela n'a pas marché. Réessaie.") };
 const missing = new Set();
 function tr(l, t, f) {
-  const k = t.trim(); if (!P.test(t)) return t;
+  const k = t.trim(); if (!P.test(t)) return t; if (k === 'فارسی') return t;
   if (t === 'نه' && f === 'stage4.js') return { en: 'No', de: 'Nein', fr: 'Non' }[l];
   if (T[l].has(t)) return T[l].get(t); if (T[l].has(k)) return T[l].get(k);
   if (/^[۰-۹، ]+$/.test(t)) return t.replace(/[۰-۹]/g, d => FAD.indexOf(d)).replace(/،/g, ',');
@@ -71,7 +71,7 @@ fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, 'f
 fs.readdirSync(path.join(here, 'fonts')).forEach(f => fs.copyFileSync(path.join(here, 'fonts', f), path.join(out, 'fonts', f)));
 fs.readdirSync(path.join(here, 'art')).forEach(f => fs.copyFileSync(path.join(here, 'art', f), path.join(out, 'art', f)));
 if (fs.existsSync(path.join(here, 'voice'))) fs.cpSync(path.join(here, 'voice'), path.join(out, 'voice'), { recursive: true });
-fs.copyFileSync(path.join(src, 'apple-touch-icon.png'), path.join(out, 'apple-touch-icon.png')); fs.copyFileSync(path.join(here, 'go.html'), path.join(out, 'index.html'));
+fs.copyFileSync(path.join(src, 'apple-touch-icon.png'), path.join(out, 'apple-touch-icon.png')); fs.writeFileSync(path.join(out, 'index.html'), fs.readFileSync(path.join(here, 'go.html'), 'utf8').replace("['en','de','fr']", TG ? "['en','de','fr']" : "['en','de','fr','fa']"));
 /* CSS: یک بار برای هر سه زبان */
 const FACES = fs.readdirSync(path.join(here, 'fonts')).filter(f => /woff2$/.test(f)).map(f => { const m = /^(.*)-(latin|latin-ext)-(\d+)-/.exec(f); return `@font-face{font-family:${m[1] === 'marcellus' ? 'MorvaTitle' : 'Vazirmatn'};src:url(fonts/${f}) format("woff2");font-weight:${m[3]};font-display:block;unicode-range:${m[2] === 'latin' ? 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' : 'U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF'}}`; }).join('\n');
 const ltr = s => s.replace(/text-align:right/g, 'text-align:left').replace(/direction:rtl/g, 'direction:ltr');
@@ -152,7 +152,7 @@ for (const l of LANGS) {
   const cut = (s, x, y) => { const p = s.indexOf(x), q = s.indexOf(y, p); if (p < 0 || q < 0) throw Error('cut ' + x); return s.slice(0, p) + s.slice(q); };
   I = I.replace(/ *<(h3|p|div) class="oh[^"]*">[\s\S]*?<\/\1>\n/g, ''); I = I.replace(/ *<blockquote class="oh">[\s\S]*?<\/blockquote>\n/g, ''); I = rep(I, '<div class="hero edh">', '<div class="hero edh" hidden>');
   I = rep(I, '<img class="lg-h" src="art/logo-hafez.webp" alt="">', '', 2); I = I.replace(/ src="art\/(gem-hafez|hafez|logo-hafez)\.webp(\?v=\d+)?"/g, '');
-  I = rep(I, '<div class="foot">', '<div class="langs" role="group" aria-label="Language">' + [['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français']].map(x => `<button type="button" lang="${x[0]}"${x[0] === l ? ' aria-current="true"' : ''} onclick="MorvaLangs.set('${x[0]}')">${x[1]}</button>`).join('') + '</div>\n    <div class="foot">');
+  I = rep(I, '<div class="foot">', '<div class="langs" role="group" aria-label="Language">' + [['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français']].concat(TG ? [] : [['fa', '\u0641\u0627\u0631\u0633\u06cc']]).map(x => `<button type="button" lang="${x[0]}"${x[0] === l ? ' aria-current="true"' : ''} onclick="MorvaLangs.set('${x[0]}')">${x[1]}</button>`).join('') + '</div>\n    <div class="foot">');
   I = rep(I, "FA(sp.k) + ' کارت · '", `FA(sp.k) + (sp.k === 1 ? ' ${W.card[0]} · ' : ' ${W.card[1]} · ')`);
   I = rep(I, "پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.<br>دلت شعر و پند می‌خواهد: فال حافظ.", "پرسش مهمی داری و وقت داری: فال کامل تاروت.<br>جوابی کوتاه می‌خواهی: فال کوتاه تاروت.");
   Q = rep(Q, "FA(x.k) + ' کارت می‌گوید: '", `FA(x.k) + (x.k === 1 ? '${W.show[0]}' : '${W.show[1]}')`); Q = rep(Q, "FA(col) + ' کوپ مانده'", `FA(col) + (col === 1 ? '${W.cut[0]}' : '${W.cut[1]}')`); Q = rep(Q, "FA(rest.length) + ' کارتِ دیگر'", `FA(rest.length) + (rest.length === 1 ? '${W.more[0]}' : '${W.more[1]}')`);
@@ -172,8 +172,19 @@ for (const l of LANGS) {
   const O = {}; ['یک سال', 'سه ماه', 'یک هفته', 'یک ماه'].forEach(x => { O[T[l].get(x)] = x; });
   fs.writeFileSync(path.join(out, `lang.${l}.js`), fs.readFileSync(path.join(here, 'lang.js'), 'utf8').replace('__LANG__', l).replace('__DICT__', () => JSON.stringify(D)).replace('__OUT__', () => JSON.stringify(O)).replace('__OOPS__', () => OOPS[l]));
 }
+/* اپ آیفون و اندروید: فارسی هم در همین بسته، بی هیچ تغییر در متن؛ فقط نام فایل‌ها .fa می‌گیرد */
+if (!TG) {
+  const nm = s => { JS.concat(['hafez4.js']).forEach(f => { s = s.replace(new RegExp('(["\'])' + f.replace('.', '\\.') + '(\\?v=\\d+)?\\1', 'g'), '$1' + f.replace('.js', '.fa.js') + '$1'); }); return s.replace(/(['"])(index|ritual)\.html/g, '$1$2.fa.html').replace(/(["'])(lux4|ios)\.css(\?v=\d+)?\1/g, '$1$2.fa.css$1'); };
+  JS.concat(['hafez4.js']).forEach(f => fs.writeFileSync(path.join(out, f.replace('.js', '.fa.js')), nm(fs.readFileSync(path.join(src, f), 'utf8'))));
+  ['lux4', 'ios'].forEach(f => fs.copyFileSync(path.join(src, f + '.css'), path.join(out, f + '.fa.css')));
+  fs.appendFileSync(path.join(out, 'lux4.fa.css'), '\n.langs{display:flex;justify-content:center;gap:6px;margin:18px 0 2px;direction:ltr}.langs button{min-height:44px;padding:6px 14px;color:var(--mut);font-size:15px}.langs [aria-current]{color:var(--gold2);border-bottom:1px solid var(--gold)}\n');
+  ['fonts', 'art'].forEach(d => fs.readdirSync(path.join(src, d)).forEach(f => { const t = path.join(out, d, f); if (!fs.existsSync(t)) fs.copyFileSync(path.join(src, d, f), t); }));
+  fs.readdirSync(path.join(src, 'voice')).forEach(f => fs.copyFileSync(path.join(src, 'voice', f), path.join(out, 'voice', f)));
+  const bar = '<div class="langs" role="group" aria-label="زبان">' + [['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français'], ['fa', 'فارسی']].map(x => `<button type="button" lang="${x[0]}"${x[0] === 'fa' ? ' aria-current="true"' : ''} onclick="try{localStorage.setItem('morva_lang','${x[0]}')}catch(e){}location.replace('index.${x[0]}.html')">${x[1]}</button>`).join('') + '</div>\n    <div class="foot">';
+  fs.writeFileSync(path.join(out, 'index.fa.html'), rep(nm(fs.readFileSync(path.join(src, 'index.html'), 'utf8')), '<div class="foot">', bar)); fs.writeFileSync(path.join(out, 'ritual.fa.html'), nm(fs.readFileSync(path.join(src, 'ritual.html'), 'utf8')));
+}
 if (missing.size) { console.error([...missing].join('\n')); process.exit(1); }
 /* بازماندهٔ فارسی: فقط در فرهنگ lang.*.js مجاز است */
-let bad = 0; fs.readdirSync(out).filter(f => /\.(html|js|css)$/.test(f) && !/^lang\./.test(f)).forEach(f => { fs.readFileSync(path.join(out, f), 'utf8').split('\n').forEach((x, i) => { const m = /.{0,60}[\u0600-\u06ff].{0,60}/.exec(x); if (m) { bad++; console.error(f + ':' + (i + 1) + ' ' + m[0]); } }); });
+let bad = 0; fs.readdirSync(out).filter(f => /\.(html|js|css)$/.test(f) && !/^lang\.|\.fa\.(html|js|css)$/.test(f)).forEach(f => { fs.readFileSync(path.join(out, f), 'utf8').split('\n').forEach((x, i) => { const m = /.{0,60}[\u0600-\u06ff].{0,60}/.exec(x.replace('>فارسی<', '')); if (m) { bad++; console.error(f + ':' + (i + 1) + ' ' + m[0]); } }); });
 if (bad) process.exit(1);
 console.log('world:', fs.readdirSync(out).length, 'entries');
