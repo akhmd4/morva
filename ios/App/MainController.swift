@@ -62,6 +62,14 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
             let a = UIActivityViewController(activityItems: [s], applicationActivities: nil)
             a.popoverPresentationController?.sourceView = view
             present(a, animated: true)
+        case "file":   // برگهٔ زرین: فقط JPEG، حداکثر ۶ مگابایت
+            guard let s = b["b"] as? String, s.count < 8_000_000, let d = Data(base64Encoded: s), d.starts(with: [0xFF, 0xD8, 0xFF]) else { return }
+            let n = String((b["n"] as? String ?? "").filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }.prefix(20))
+            let u = FileManager.default.temporaryDirectory.appendingPathComponent((n.isEmpty ? "Morva" : n) + ".jpg")
+            guard (try? d.write(to: u, options: .atomic)) != nil else { return }
+            let a = UIActivityViewController(activityItems: [u], applicationActivities: nil)
+            a.popoverPresentationController?.sourceView = view
+            present(a, animated: true)
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "retry": open()
         case "reset": Session.clear(); open()

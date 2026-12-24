@@ -5,7 +5,7 @@
   function post(o) { try { window.webkit.messageHandlers.morva.postMessage(o); } catch (e) {} }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data, date: date };
+  window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data, date: date, file: function (b, n) { post({ t: 'file', b: b, n: n }); } };
   window.Telegram = { WebApp: { initData: I.token, initDataUnsafe: {}, platform: 'ios', version: '8.0', ready: function () {}, expand: function () {}, isVersionAtLeast: function () { return true; }, HapticFeedback: { impactOccurred: function (k) { window.MorvaIOS.hap(0.6, k); } } } };
   window.addEventListener('error', function (e) { post({ t: 'log', s: String(e.message) + ' @' + String(e.filename).split('/').pop() + ':' + e.lineno }); });
   try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: function () { post({ t: 'awake', on: true }); return Promise.resolve({ release: function () { post({ t: 'awake', on: false }); return Promise.resolve(); }, addEventListener: function () {} }); } } }); } catch (e) {}
@@ -37,7 +37,7 @@
     w.appendChild(p); document.body.appendChild(w); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true });
   }
   function consent() {
-    sheet('اجازه برای تفسیر', ['برای نوشتن تفسیر، کارت‌ها و پرسشی که می‌نویسی به OpenAI فرستاده می‌شود. اگر OpenAI جواب ندهد، همان‌ها به Google Gemini می‌رود.', 'اگر به جای نوشتن حرف بزنی، صدایت فقط برای نوشته شدن به Google Gemini می‌رود.', 'نام، شماره و مکانت گرفته نمی‌شود. بهتر است در پرسش نام کامل کسی را ننویسی.', 'بی این اجازه هم می‌توانی کارت بکشی و معنای کارت‌ها را ببینی.'],
+    sheet('اجازه برای تفسیر', ['تفسیر را هوش مصنوعی می‌نویسد. برای این کار کارت‌ها و پرسشی که می‌نویسی به سرویس‌های هوش مصنوعیِ شرکت‌های دیگر، از جمله در آمریکا، فرستاده می‌شود.', 'اگر به جای نوشتن حرف بزنی، صدایت هم فقط برای نوشته شدن به همین سرویس‌ها می‌رود.', 'نام، شماره و مکانت گرفته نمی‌شود. بهتر است در پرسش نام کامل کسی را ننویسی.', 'بی این اجازه هم می‌توانی کارت بکشی و معنای کارت‌ها را ببینی.'],
       [['اجازه می‌دهم', function () { set(KEY, '1'); }], ['بدون هوش مصنوعی', function () { set(KEY, '0'); }]]);
   }
   function data() {

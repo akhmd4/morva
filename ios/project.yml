@@ -27,6 +27,7 @@ targets:
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         NSMicrophoneUsageDescription: اگر بخواهی به جای نوشتن حرف بزنی، صدایت برای نوشته شدن فرستاده می‌شود و نگه داشته نمی‌شود.
+        NSPhotoLibraryAddUsageDescription: برای ذخیرهٔ برگهٔ زرین فالت در عکس‌ها.
         UILaunchScreen: { UIColorName: Night }
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

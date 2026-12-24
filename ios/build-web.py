@@ -6,10 +6,10 @@ shutil.rmtree(out, ignore_errors=True); (out / 'fonts').mkdir(parents=True)
 def rep(s, a, b, n=1):
     assert s.count(a) == n, f'{s.count(a)}× statt {n}×: {a[:80]}'
     return s.replace(a, b)
-JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js']
+JS = ['feel.js', 'shop4.js', 'engine4.js', 'cards4.js', 'spreads4.js', 'book4.js', 'voice4.js', 'lines4.js', 'orb4.js', 'breath4.js', 'stage4.js', 'sheet4.js']
 for f in JS: shutil.copy(src / f, out / f)
 for f in ['avatar.jpg']: shutil.copy(src / f, out / f)
-for d in ['cards', 'voice']: shutil.copytree(src / d, out / d)
+for d in ['cards', 'voice', 'art']: shutil.copytree(src / d, out / d)
 for f in ['ios.js', 'ios.css']: shutil.copy(here / 'web-src' / f, out / f)
 for f in (here / 'web-src').glob('*.woff2'): shutil.copy(f, out / 'fonts' / f.name)
 shutil.copy(here / 'web-src' / 'Vazirmatn-OFL.txt', out / 'fonts' / 'OFL.txt')
@@ -31,6 +31,7 @@ i = rep(i, "return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric
 r = (src / 'ritual.html').read_text('utf8')
 r = fonts.sub('', r); r = rep(r, '<style>', HEAD + '\n<style>'); r = rep(r, 'مُروا · آیین تازه (پیش‌نمایش)', 'مُروا')
 r = rep(r, "var s, API = 'https://script.google.com", "var s, API = window.MORVA_API = 'https://script.google.com")
+r = rep(r, "new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())", "MorvaIOS.date(new Date().toISOString().slice(0, 10), true)")
 r, n = re.subn(r"\(function \(\) \{ var x = document\.createElement\('script'\); x\.src = 'https://telegram\.org/js/telegram-web-app\.js';.*?\}\)\(\);", '', r, flags=re.S); assert n == 1
 (out / 'index.html').write_text(i, 'utf8'); (out / 'ritual.html').write_text(r, 'utf8')
 with open(out / 'feel.js', 'a', encoding='utf8') as f:

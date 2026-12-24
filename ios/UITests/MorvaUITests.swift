@@ -11,13 +11,20 @@ final class MorvaUITests: XCTestCase {
         if !q.waitForExistence(timeout: t) { shot(app, "missing"); XCTFail("نبود: " + label); return }
         q.tap()
     }
+    /// برگه‌ها پویانمایی دارند و لمس نخست گاهی نمی‌نشیند: تا بسته نشده، دوباره بزن.
+    private func close(_ app: XCUIApplication, _ label: String, _ t: TimeInterval = 60) {
+        let b = app.webViews.buttons[label].firstMatch
+        if !b.waitForExistence(timeout: t) { shot(app, "missing"); XCTFail("نبود: " + label); return }
+        for _ in 0..<4 { sleep(1); if !b.exists { return }; b.tap(); if b.waitForNonExistence(timeout: 3) { return } }
+        shot(app, "missing"); XCTFail("بسته نشد: " + label)
+    }
     func testWalk() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
-        tap(app, "بدون هوش مصنوعی", 60)
+        close(app, "بدون هوش مصنوعی")
         shot(app, "1-home")
-        tap(app, "حریم خصوصی و داده‌ها"); sleep(1); shot(app, "2-data"); tap(app, "بستن")
+        tap(app, "حریم خصوصی و داده‌ها"); sleep(1); shot(app, "2-data"); close(app, "بستن")
         tap(app, "فال امروز"); sleep(6); shot(app, "3-daily-back")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap(); sleep(2); shot(app, "4-daily-front")
         app.terminate(); app.launch()
