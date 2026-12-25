@@ -48,7 +48,7 @@ var MorvaGuide = (function () {
   'use strict';
   var PK = 0.16, LINES = {}, v = 'f', AC, an, buf, out, pad, wind, cache = {}, cur = null, cap = null, gen = 0;
   
-  function draw() { var a = new Uint8Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return (v = 'f'); }
+  function draw() { var a = new Uint8Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return (v = a[0] & 1 ? 'm' : 'f'); }
   draw();
   function unlock() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); an = AC.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(512); out = AC.createGain(); out.connect(AC.destination); an.connect(out); } if (AC.state !== 'running') AC.resume(); } catch (e) { AC = null; } }
   function level() { if (!an || !cur || !cur.n) return 0; an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < buf.length; i++) { var x = (buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / buf.length) * 5); }
