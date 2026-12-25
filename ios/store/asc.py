@@ -75,7 +75,7 @@ want.update({k: False for k in ['advertising', 'ageAssurance', 'datingAndRelatio
 want['ageRatingOverrideV2'] = 'EIGHTEEN_PLUS'
 put('ageRatingDeclarations', age['id'], {k: v for k, v in want.items() if k in cur})
 ver = [v for v in every(f'/v1/apps/{APP}/appStoreVersions') if v['attributes']['platform'] == 'IOS'][0]
-put('appStoreVersions', ver['id'], {'copyright': '2026 Amir Khosravi', 'releaseType': 'MANUAL', 'versionString': '1.0.0'})
+put('appStoreVersions', ver['id'], {'copyright': '2026 Amir Khosravi', 'releaseType': 'AFTER_APPROVAL', 'versionString': '1.0.0'})
 have = {x['attributes']['locale']: x['id'] for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")}
 for l, x in T.items():
     a = {'description': x['description'], 'keywords': x['keywords'], 'promotionalText': x['promo'], 'supportUrl': P + 'support.html?l=' + WL(l)}
@@ -103,6 +103,10 @@ Where to find the in-app purchases: the first three readings are free. Open a re
 
 Delete data: home page, "Privacy and data", "Delete all my data".
 
+Reminder: only if the user asks for it. After the card of the day (or a reading) the app offers four times of day; it then schedules a local notification. It is switched off on the home page.
+
+Golden sheet: a finished reading can be saved or shared as a picture. It carries a QR code that leads to our own page about the app.
+
 Languages: English, German, French, Persian (buttons at the bottom of the home page). For ages 18 and over."""
 if HZ: NOTES = """Hafez Morva is a calm, literary companion to the Persian poet Hafez (14th century). The whole app is in Persian, because the poems are. It does not predict the future and says so in the app.
 
@@ -111,6 +115,10 @@ What is different here: 424 ghazals with our own couplet-by-couplet explanations
 The recitations are streamed from Ganjoor (ganjoor.net) and credited in the app. Ganjoor states that recitations sent to it may be reused, also commercially, if reader and source are named: https://ava.ganjoor.net/about/
 
 No account and no login. On first start the app asks for consent before anything is sent to AI services of other companies. The second button ("without AI") is a full choice.
+
+Reminder: only if the user asks for it. After a reading the app offers a reminder on Thursday evenings, Yalda night and Nowruz; these are local notifications, switched off on the home page.
+
+Golden sheet: a finished reading can be saved or shared as a picture. It carries a QR code that leads to our own page about the app.
 
 In-app purchases: the first three ghazals are free. The big book on the home page opens a page with the free ones; after the third, the same page shows one ghazal or a pack of five.
 
