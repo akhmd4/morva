@@ -65,29 +65,19 @@ details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;c
 .err{color:#ffb0b0;min-height:1.6em;margin:8px 0 0;text-align:center}
 html.locked .err:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + var(--b));z-index:60;margin:0;padding:10px 12px;border-radius:14px;border:1px solid #ff9d9d;background:#2a0d1c}
 /* میز بُر */
-.stage4{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:#0b1230;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-.st-in{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;padding:var(--t) var(--rr) var(--b) var(--l)}.st-in.rot{transform-origin:0 0;padding:var(--rr) var(--b) var(--l) var(--t)}
-.st-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px}.st-t{color:var(--gold2)}.st-top span{display:flex;gap:6px}
-.stage4 button{background:#26306a;border-radius:11px;min-height:44px;padding:4px 12px}.stage4 button.g,.stage4 .st-ok{background:var(--gold2);color:#1a1405;font-weight:700}
-.st-mid{flex:1;min-height:0;position:relative;display:flex;justify-content:space-between;direction:ltr}.st-mid canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
-.st-pad{flex:0 0 27%;margin:8px;border-radius:22px;border:2px dashed #4a58a6;background:rgba(40,54,130,.28);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden;touch-action:none}.st-pad.on{border-color:var(--gold2)}
-.st-pad i{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(0deg,rgba(231,195,106,.5),rgba(231,195,106,.06))}.st-pad span{position:relative;pointer-events:none}
-.stage4 .st-ok{position:relative;align-self:flex-end;margin-bottom:12px;direction:rtl;white-space:nowrap}.st-ok:disabled{opacity:.25}
-.st-msg{text-align:center;padding:4px 12px 12px;min-height:54px;color:var(--mut)}.st-msg b{color:var(--gold2)}
-.st-card{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(11,18,48,.88);padding:20px}.st-card>div{max-width:440px;text-align:center}.st-card button{margin:4px}
 @media (max-height:500px){.note{position:absolute;left:16px;right:16px;top:var(--t);justify-content:flex-end}#demo{display:none}h1{font-size:19px;margin:0}main{padding-top:calc(4px + var(--t));padding-bottom:var(--b)}p{margin-bottom:4px;font-size:14px}.table{margin:2px 0}}
 @media (prefers-reduced-motion:reduce){.cap.in{animation:none}}
 .tf{margin:18px 0 6px}.tf .mut,.tf .er{text-align:center}.er{color:#ffb0b0;margin:0 0 8px}.ts{padding:14px 2px;border-top:1px solid var(--line)}.ts h2{margin:0 0 6px;font-size:18px;color:var(--gold2)}.ts p{margin:0;line-height:2;white-space:pre-line}.ts.k{padding:14px;margin:0 0 10px;border:1px solid var(--gold2);border-radius:18px;background:rgba(16,30,78,.6)}.ts.c h2{color:inherit}.ts.n{opacity:.85}
 @media (prefers-reduced-motion:reduce){.pk,.fc,.flip>div,.rc .tx{transition:none}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=9"><script src="lux4.js?v=1"></script><script src="live4.js?v=4"></script><script>document.addEventListener("DOMContentLoaded",function(){MorvaLive.ground()})</script>
+<link rel="stylesheet" href="lux4.css?v=11"><script src="lux4.js?v=1"></script><script src="live4.js?v=4"></script><script>document.addEventListener("DOMContentLoaded",function(){MorvaLive.ground()})</script>
 </head>
 <body>
 <main>
   <div class="note"><span id="demo">پیش‌نمایش؛ در تاریخچه ثبت نمی‌شود</span><span><button type="button" id="back" hidden>برگشت</button></span></div>
   <section id="app"></section><p class="err" id="err" role="alert"></p>
 </main>
-<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=7"></script><script src="sheet4.js?v=4"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script><script src="stage4.js?v=7"></script>
+<script src="feel.js?v=3"></script><script src="engine4.js"></script><script src="cards4.js"></script><script src="spreads4.js"></script><script src="book4.js"></script><script src="shop4.js?v=8"></script><script src="sheet4.js?v=4"></script><script src="voice4.js?v=2"></script><script src="lines4.js?v=3"></script><script src="orb4.js?v=8"></script><script src="breath4.js?v=3"></script><script src="prelude4.js?v=1"></script><script src="stage4.js?v=8"></script>
 <script>
 (function () {
 'use strict';
@@ -218,7 +208,7 @@ function signifier() {
 /* ── ۴. بُر و کوپ ── */
 /** نخست فالگیر بُر می‌زند (ص ۲۷۷): دسته در همین لحظه روی سرور ساخته می‌شود، بعد نوبت پرسشگر است. */
 async function dealer() { var me = scene(null), w = s.ready, n = 0; page(''); MorvaOrb.breath(0.6); MorvaOrb.warm(1); var go = true; (function flick() { if (!me.live || !go) return; MorvaOrb.breath(0.45 + 0.3 * ((n++ * 7) % 5) / 5); if (n < 22) MorvaStage.tap(0.25 + 0.1 * (n % 4), n % 2 ? 0.5 : -0.5); setTimeout(flick, 230); })(); await MorvaGuide.say('mine'); while (me.live && !w.ok) await sleep(200); go = false; if (!me.live) return; closeScene(); shuffle1(); }
-function shuffle1() { app.textContent = ''; document.getElementById('back').hidden = true; MorvaGuide.say('yours'); MorvaStage.open(78, 'بُر بزن', function (o) { s.n = 78; s.ops = s.ops.concat(o); cut(function (c) { s.ops.push(c); if (s.sig == null) gather(c); else first(c); }); }); }
+function shuffle1() { app.textContent = ''; document.getElementById('back').hidden = true; MorvaGuide.say('yours'); MorvaStage.open(78, 'دسته را بُر بزن', function (o) { s.n = 78; s.ops = s.ops.concat(o); cut(function (c) { s.ops.push(c); if (s.sig == null) gather(c); else first(c); }); }); }
 function shuffle2() { app.textContent = ''; s.n = 77; s.ops = []; MorvaGuide.say('again'); MorvaStage.open(77, 'دوباره، بی‌نشانگر', function (o) { s.ops = o; cut(function (c) { s.ops.push(c); gather(c); }); }); }
 function tableH() { return Math.min(330, Math.max(170, innerHeight - (innerHeight < 500 ? 118 : 250))); }
 function px(n) { return Math.max(4, n * Math.min(3, (tableH() - 52) / 78)); }

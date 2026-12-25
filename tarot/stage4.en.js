@@ -31,7 +31,7 @@ var MorvaStage = (function () {
 
   function build() {
     root = document.createElement('div'); root.className = 'stage4'; root.hidden = true;
-    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="Sound">Sound: on</button><button type="button" class="st-c">Adjust</button><button type="button" class="st-r">Landscape</button></span></div>' +
+    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-x" hidden>Back</button><button type="button" class="st-s" aria-label="Sound">Sound: on</button><button type="button" class="st-c">Adjust</button><button type="button" class="st-r">Landscape</button></span></div>' +
       '<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>Left thumb</span></div><button type="button" class="st-ok">Enough</button><div class="st-pad" data-k="R"><i></i><span>Right thumb</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>';
     document.body.appendChild(root); pads = { L: $('[data-k=L]'), R: $('[data-k=R]') };
     Object.keys(pads).forEach(function (k) { var el = pads[k], o = k === 'L' ? 'R' : 'L';
@@ -79,8 +79,9 @@ var MorvaStage = (function () {
     else if (mode === 'play') { S.tick(now, dt); if (S.active()) say(S.full() ? 'The deck is fully shuffled; lift your thumbs.' : '<b>' + fa(S.ops.length) + '</b> ' + (S.ops.length === 1 ? 'time' : 'times') + (S.ops.length >= MIN ? ' · lift your thumbs whenever it feels enough' : '')); else if (S.L.down || S.R.down) say('Put the other thumb down too.'); }
     ['L', 'R'].forEach(function (k) { pads[k].firstElementChild.style.transform = 'scaleY(' + S[k].I.toFixed(3) + ')'; }); draw(now); requestAnimationFrame(loop); }
 
-  function open(n, title, done) { if (!root) build(); N = n; cb = done; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
+  function close() { if (mode === 'off') return false; allOff(); mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); return true; }
+  function open(n, title, done, quit) { if (!root) build(); N = n; cb = done; $('.st-x').hidden = !quit; $('.st-x').onclick = function () { if (close()) quit(); }; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
     var c = store(); if (c) { S.L.cal = c.L; S.R.cal = c.R; H.use(c.hap); play(); } else if (skipCal) play(); else { mode = 'ask'; card('Hold the phone in both hands, best in landscape. First I get to know your hand for four seconds: two softly, two firmly.', [['Start', startCal], ['Without adjusting', function () { skipCal = true; play(); }]]); }
     prev = performance.now(); requestAnimationFrame(loop); }
-  var api = { open: open, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
+  var api = { open: open, close: close, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
 })();

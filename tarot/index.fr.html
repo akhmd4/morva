@@ -8,7 +8,7 @@
 <title>Tarot Morva</title>
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="ios.css"><script src="lang.fr.js"></script><script src="ios.fr.js"></script><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.fr.js"></script><script src="shop4.fr.js"></script><script src="sheet4.fr.js"></script><script src="hafez4.fr.js"></script><script src="lines4.fr.js"></script><script src="orb4.fr.js"></script><script src="breath4.fr.js"></script><script src="prelude4.fr.js"></script>
+<link rel="stylesheet" href="ios.css"><script src="lang.fr.js?v=5bf450fb"></script><script src="ios.fr.js?v=514a9f2f"></script><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="feel.fr.js?v=05d24b97"></script><script src="shop4.fr.js?v=35d35e40"></script><script src="sheet4.fr.js?v=b73f80f2"></script><script src="hafez4.fr.js?v=59dd7d63"></script><script src="lines4.fr.js?v=c0da2458"></script><script src="orb4.fr.js?v=356bf8b3"></script><script src="breath4.fr.js?v=55d58d80"></script><script src="prelude4.fr.js?v=3489e9ab"></script><script src="stage4.fr.js?v=68f2ac13"></script>
 <style>
 :root{
   --ink:#060d26;--navy:#0b1533;--lapis:#1c3279;--glass:rgba(22,38,92,.42);--line:rgba(226,190,104,.28);
@@ -223,15 +223,16 @@ textarea{width:100%;min-height:76px;margin-top:10px;border-radius:12px;border:1p
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="lux4.css?v=9"><script src="lux4.fr.js"></script><script src="live4.fr.js"></script>
+<link rel="stylesheet" href="lux4.css?v=11"><script src="lux4.fr.js?v=82d2df34"></script><script src="live4.fr.js?v=c747420c"></script>
 </head>
-<body>
+<body class="boot" data-s="s-home" data-ed="tarot">
+<script>try { (function () { var e = window.MORVA_ED || sessionStorage.getItem('morva_ed'); if (e === 'hafez' || e === 'tarot') document.body.dataset.ed = e; })(); } catch (x) {}</script>
 <script>
 
 var MORVA_ED = 'tarot' || (/[?&]ed=(tarot|hafez)/.exec(location.search) || [])[1] || '';
 document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = '1';
 </script>
-<div class="stars" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div><div class="bootln" aria-hidden="true"></div>
 <main id="app">
   <header class="top">
     <button id="b-back" class="icon-btn hidden" type="button" aria-label="Retour" data-i="back"></button>
@@ -249,12 +250,12 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
   </section>
 
   
-  <section id="s-load" class="screen">
+  <section id="s-load" class="screen hidden">
     <div class="hero"><div class="emblem"><img class="lg-t" src="art/logo-tarot.webp" alt=""></div><div class="skel" style="height:22px;width:60%;margin:10px auto"></div></div>
   </section>
 
   
-  <section id="s-home" class="screen hidden">
+  <section id="s-home">
     <div class="hero ed0">
       <h1>Morva</h1>
       <p>Demande ce que tu as sur le cœur.<br>Tu n’as besoin de rien connaître aux tirages.</p>
@@ -392,7 +393,7 @@ document.body.dataset.ed = MORVA_ED; if (MORVA_ED) document.body.dataset.solo = 
     <div id="daily-card"></div>
     <p class="status" id="daily-msg"></p>
     <div id="daily-reading" class="reading"></div>
-    <div class="actions"><button id="b-daily-read" class="btn oracle hidden" type="button">Lire la carte du jour</button>
+    <div class="actions"><button id="b-daily-mix" class="btn hidden" type="button">Mélanger les cartes</button><button id="b-daily-read" class="btn oracle hidden" type="button">Lire la carte du jour</button>
       <button id="b-daily-home" class="btn plain" type="button">Accueil</button></div>
     <div id="daily-after"></div>
   </section>
@@ -535,6 +536,10 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function show(id, push) {
     if (id !== 's-hzp' && MorvaPrelude.on()) MorvaPrelude.close();
     document.body.dataset.s = id;
+    if (document.body.classList.contains('boot')) {          
+      document.body.classList.remove('boot');
+      if (id === 's-home') { document.body.classList.add('booted'); setTimeout(function () { document.body.classList.remove('booted'); }, 700); current = id; window.scrollTo(0, 0); syncBack(); return; }
+    }
     if (push && current && current !== id) stack.push(current);
     current = id;
     SCREENS.forEach(function (s) { var el = $(s); var on = s === id; el.classList.toggle('hidden', !on); if (on) { el.classList.remove('screen'); void el.offsetWidth; el.classList.add('screen'); } });
@@ -557,6 +562,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   }
   function back() {
     if (MorvaShop.isOpen()) { MorvaShop.back(); return; }
+    if (MorvaStage.close()) return;
     if (!canBack()) return;
     hap('light');
     if (current === 's-home') { setEd(''); stack = []; show('s-home'); return; }
@@ -600,15 +606,20 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   $('b-mean').onclick = function () { hap('light'); show('s-about', true); };
   $('b-motion').onclick = function () { var on = document.body.classList.toggle('reduce'); try { localStorage.setItem('morva-reduce', on ? '1' : '0'); } catch (x) {} toast(on ? 'Mouvements réduits.' : 'Mouvements activés.'); };
   if (!AUTH) { show('s-noauth'); $('b-hist-top').classList.add('hidden'); return; }
+  var shopIn = false, shopGoOn = null;
   call({ action: 'boot' }, function (r) {
     CATALOG = r.catalog; txt($('disc1'), CATALOG.disclaimer); txt($('disc2'), CATALOG.disclaimer);
     buildDecks(); buildSpreads(); buildNums();
     $('b-hafez').classList.toggle('hidden', !CATALOG.decks.hafez); $('b-ritual').classList.toggle('hidden', !((r.v4 || r.owner) && TG && TG.initData)); V4 = !!((r.v4 || r.owner) && TG && TG.initData);
-    if (r.pay) MorvaShop.load(refreshShop); else MorvaShop.off();
+    if (!r.pay) MorvaShop.off();
     $('b-hx').classList.toggle('hidden', !r.owner);
-    show('s-home');
-    var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
-    if (sp === 'daily') { setEd('tarot'); openDaily(); } else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { setEd('hafez'); MorvaHafez.open(); }
+    var done = false;                                       
+    function go() {
+      if (done) { refreshShop(); $('shopbar').className = 'late'; return; } done = true; if (r.pay) refreshShop(); show('s-home');
+      var sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || qs.start || '';
+      if (sp === 'daily') { setEd('tarot'); openDaily(); } else if (sp === 'main' && V4) openRitual(); else if (sp === 'hafez' && CATALOG.decks.hafez) { setEd('hafez'); MorvaHafez.open(); }
+    }
+    if (!r.pay || shopIn) go(); else { shopGoOn = go; setTimeout(function () { if (!done) go(); }, 4000); }
   }, function (r) { show('s-noauth'); if (r.error !== 'auth') toast(r.msg); });
 
   
@@ -616,9 +627,11 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function aft(box, d) { MorvaShop.after(box, 'daily', { card: d.fa, main: V4 ? openRitual : null, dark: dark([d]) }); }
   var V4 = false;
   MorvaShop.init({ call: call, tg: function () { return TG; }, tap: function (x) { hap(x ? 'ok' : 'light'); }, toast: toast });
+  MorvaShop.load(function () { shopIn = true; if (shopGoOn) shopGoOn(); });   
   function openRitual() { hap('light'); location.href = 'ritual.fr.html?v=4#tgWebAppData=' + encodeURIComponent(TG.initData) + '&tgWebAppVersion=' + encodeURIComponent(TG.version || '') + '&tgWebAppPlatform=' + encodeURIComponent(TG.platform || ''); }
   function shopGo(i) { if (i === 'main') openRitual(); else if (i === 'daily') openDaily(); else if (i === 'hafez') { hap('light'); MorvaHafez.open(); } else { begin(); state.deck = 'tarot'; refreshDeckSel(); } }
-  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.teaser()) $('b-daily').querySelector('.tx span').textContent = 'Prêt : ' + MorvaShop.teaser(); MorvaShop.tag($('b-begin'), 'tarot'); MorvaShop.tag($('b-hafez'), 'hafez'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, 'tarot'); }); }
+  function dailyTile(on) { $('b-daily').querySelector('.tx span').textContent = on ? 'Ta carte du jour est tirée ; elle reste jusqu’à demain' : 'Attend que tu mélanges ; une carte par jour'; }
+  function refreshShop() { MorvaShop.bar($('shopbar'), shopGo); if (!MorvaShop.on()) return; MorvaShop.tag($('b-ritual'), 'main'); MorvaShop.tag($('b-daily'), 'card'); if (MorvaShop.drawn() !== undefined) dailyTile(MorvaShop.drawn()); MorvaShop.tag($('b-begin'), 'tarot'); MorvaShop.tag($('b-hafez'), 'hafez'); Array.prototype.forEach.call($('deck-list').children, function (b) { MorvaShop.tag(b, 'tarot'); }); }
   function withPass(item, ok) { MorvaShop.gate(item, function () { refreshShop(); ok(); }, { back: refreshShop, main: V4 ? openRitual : null }); }
   
   $('b-hx').onclick = function () { var n = 0; txt($('hx-out'), 'Chemin : ' + HX.l.join(' ← ') + ' · ' + (TG && TG.platform || '?') + ' ' + (TG && TG.version || '?') + ' · Pont : ' + (HX.px ? 'présent' : 'absent')); $('hx-out').classList.remove('hidden'); (function go() { HX.fire(1, performance.now(), 'heavy'); if (++n < 24) setTimeout(go, 90); })(); };
@@ -880,7 +893,7 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
     if (animate) setTimeout(function () { f.classList.add('open'); }, 120);
     return el;
   }
-  var CREDIT = '';
+  var CREDIT = 'Poème : Hafez de Chiraz';
   function hafezEl(d) {
     var el = MorvaHafez.view(d, state.session.id), a = audioEl(); a.removeAttribute('src'); el.appendChild(a);
     el.querySelector('.pp').onclick = function () { hap('light'); if (!a.src || a.src.slice(0, 5) === 'data:') return; if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
@@ -958,7 +971,26 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
   function openDaily() {
     hap('light'); show('s-daily', true);
     $('daily-card').innerHTML = '<div class="skel" style="height:300px"></div>'; $('daily-reading').innerHTML = ''; $('daily-after').innerHTML = ''; $('b-daily-read').classList.add('hidden'); txt($('daily-msg'), ''); txt($('daily-date'), '');
-    call({ action: 'daily' }, function (r) {
+    $('b-daily-mix').classList.add('hidden');
+    call({ action: 'daily', v: 2 }, dailyShow, dailyBad);
+  }
+  function dailyBad(r) { $('daily-card').innerHTML = ''; txt($('daily-msg'), r.msg || 'Erreur.'); }
+  
+  function dailyMix(r) {
+    var b = $('b-daily-mix'), kept = null;
+    txt($('daily-date'), faDate(r.day)); $('daily-card').innerHTML = '';
+    var k = document.createElement('div'); k.className = 'daily-back'; $('daily-card').appendChild(k); MorvaLive.attach(k, 'back-x', 'lapis');
+    txt($('daily-msg'), 'Pense à ta journée. Tu mélanges toi-même, et la carte du dessus est ta carte du jour.'); txt(b, 'Mélanger les cartes'); b.classList.remove('hidden');
+    function send() {
+      b.classList.add('hidden'); txt($('daily-msg'), 'Je prends la carte du dessus …');
+      call({ action: 'daily_draw', ops: kept }, function (x) { if (current === 's-daily') dailyShow(x); }, function (x) { txt($('daily-msg'), x.msg || 'Erreur.'); txt(b, 'Renvoyer le même mélange'); b.classList.remove('hidden'); });
+    }
+    b.onclick = function () { hap('medium'); if (kept) send(); else MorvaStage.open(78, '', function (o) { kept = o; send(); }, function () { hap('light'); }); };
+    k.onclick = function () { b.click(); };
+  }
+  function dailyShow(r) {
+      if (!r.daily) { dailyTile(false); dailyMix(r); return; }
+      dailyTile(true);
       var v = r.daily, d = v.draws[0];
       txt($('daily-date'), faDate(v.day) + ' · Ta carte du jour reste la même jusqu’à demain.');
       var el = cardEl(d, true, false), f = el.querySelector('.flip'); f.classList.remove('open');
@@ -976,7 +1008,6 @@ TapGate.prototype.unlock = function () { this.locked = false; this.cand = null; 
       };
       f.style.cursor = 'pointer'; f.onclick = go; txt($('daily-msg'), 'Touche la carte pour la voir.');
       if (r.reading) go();
-    }, function (r) { $('daily-card').innerHTML = ''; txt($('daily-msg'), r.msg || 'Erreur.'); });
   }
 
   

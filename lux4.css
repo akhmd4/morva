@@ -98,6 +98,19 @@ body .bar{height:2px;border-radius:0;background:rgba(214,180,110,.25)}body .bar:
 .rc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0}.rc h2{font-size:24px}.flip i,.flip img{border:0;border-radius:5px}.flip i{background:url(art/back.webp) center/100% 100%}.fc{border:0;border-radius:5px;background:url(art/back-s.webp) center/100% 100%;box-shadow:0 6px 12px rgba(0,0,0,.4)}
 .lens,.ts.k{border:1px solid rgba(214,180,110,.5);background:#0b1748 url(art/enamel.webp) 50% 0/cover}
 .pk{border:0;border-radius:3px;background:repeating-linear-gradient(#0a1440 0 2px,#c9a35a 2px 3px);box-shadow:0 18px 22px -12px #000}.pk::before{border:0;border-radius:4px 4px 0 0;background:linear-gradient(#2447a6,#0d1b56);box-shadow:inset 0 1.5px 0 var(--gold),inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold);left:0;right:0}
+html.locked,html.locked body{overflow:hidden}
+.stage4 button{border:0;font:inherit;cursor:pointer}.stage4[hidden],.st-card[hidden]{display:none}
+.stage4{--t:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--rr:max(env(safe-area-inset-right,0px),var(--tg-safe-area-inset-right,0px));--b:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));--l:max(env(safe-area-inset-left,0px),var(--tg-safe-area-inset-left,0px));position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:#0b1230;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+.st-in{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;padding:var(--t) var(--rr) var(--b) var(--l)}.st-in.rot{transform-origin:0 0;padding:var(--rr) var(--b) var(--l) var(--t)}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px}.st-t{color:var(--gold2)}.st-top span{display:flex;gap:6px}
+.stage4 button{background:#26306a;border-radius:11px;min-height:44px;padding:4px 12px}.stage4 button.g,.stage4 .st-ok{background:var(--gold2);color:#1a1405;font-weight:700}
+.st-mid{flex:1;min-height:0;position:relative;display:flex;justify-content:space-between;direction:ltr}.st-mid canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
+.st-x{position:relative;z-index:4}.st-top button{white-space:nowrap}
+.st-pad{flex:0 0 27%;margin:8px;border-radius:22px;border:2px dashed #4a58a6;background:rgba(40,54,130,.28);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:var(--mut);font-size:13px;position:relative;overflow:hidden;touch-action:none}.st-pad.on{border-color:var(--gold2)}
+.st-pad i{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(0deg,rgba(231,195,106,.5),rgba(231,195,106,.06))}.st-pad span{position:relative;pointer-events:none}
+.stage4 .st-ok{position:relative;align-self:flex-end;margin-bottom:12px;direction:rtl;white-space:nowrap}.st-ok:disabled{opacity:.25}
+.st-msg{text-align:center;padding:4px 12px 12px;min-height:54px;color:var(--mut)}.st-msg b{color:var(--gold2)}
+.st-card{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(11,18,48,.88);padding:20px}.st-card>div{max-width:440px;text-align:center}.st-card button{margin:4px}
 .stage4{background:radial-gradient(80% 60% at 50% 46%,rgba(8,17,52,.15),rgba(4,8,28,.72)),url(art/lapis-bg.webp) 50% 30%/cover}
 .stage4 button{background:none;border-radius:12px;color:var(--gold2)}.stage4 button.g,.stage4 .st-ok{background:var(--satin);color:#1c1504;border-radius:14px;padding:4px 20px;font-family:var(--tt);font-weight:400;font-size:18px}
 .st-t{font-size:22px}.st-pad{border:0;border-radius:26px;background:radial-gradient(70% 26% at 50% 52%,rgba(92,132,236,.34),transparent 75%),rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}.st-pad.on{box-shadow:inset 0 0 0 1.5px var(--gold2),inset 0 0 50px rgba(230,203,143,.16)}
@@ -164,3 +177,15 @@ body .hzr .bt{background:rgba(0,16,11,.42)}
 #hz-kheyr{margin:4px 0 18px}.omw{padding:22px 0 6px}.vl p{margin:14px 0 0}.vl .vs{margin-top:2px;text-align:start}
 .mean .oh,body[data-ed=hafez] .mean .nh{display:none}body[data-ed=hafez] .mean .oh{display:block}
 body.lit::before,body.lit::after,body.lit[data-ed]::after{opacity:0!important;transition:opacity .7s .5s}
+
+.daily-back{background:url(art/back.webp) 50%/cover;width:min(56vw,210px);aspect-ratio:1/1.7;margin:6px auto 14px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+
+/* ورود: نشان از همان لحظهٔ اول در جای نهایی است و بقیه فقط پیدا می‌شود، بی هیچ جابه‌جایی */
+body.boot #s-home>*:not(.hero),body.boot .doors,body.boot .top{visibility:hidden}body.boot #s-home{pointer-events:none}
+body.boot::before{animation:none}
+.bootln{position:fixed;left:50%;bottom:calc(46px + env(safe-area-inset-bottom,0px));width:120px;height:2px;margin-left:-60px;border-radius:2px;overflow:hidden;background:rgba(214,180,110,.16);visibility:hidden}
+body.boot .bootln{visibility:visible}.bootln::after{content:"";position:absolute;inset:0;width:40%;background:var(--gold2);border-radius:2px;animation:bootln 1.5s ease-in-out infinite}
+@keyframes bootln{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+@keyframes bootin{from{opacity:0}to{opacity:1}}
+body.booted #s-home>*:not(.hero),body.booted .doors,body.booted .top{animation:bootin .5s ease both}
+#shopbar.late{animation:late .7s ease both}@keyframes late{from{max-height:0;opacity:0;overflow:hidden}to{max-height:180px;opacity:1;overflow:hidden}}

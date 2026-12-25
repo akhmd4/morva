@@ -31,7 +31,7 @@ var MorvaStage = (function () {
 
   function build() {
     root = document.createElement('div'); root.className = 'stage4'; root.hidden = true;
-    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-s" aria-label="صدا">صدا: روشن</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
+    root.innerHTML = '<div class="st-in"><div class="st-top"><b class="st-t"></b><span><button type="button" class="st-x" hidden>برگشت</button><button type="button" class="st-s" aria-label="صدا">صدا: روشن</button><button type="button" class="st-c">تنظیم</button><button type="button" class="st-r">افقی</button></span></div>' +
       '<div class="st-mid"><canvas></canvas><div class="st-pad" data-k="L"><i></i><span>شست چپ</span></div><button type="button" class="st-ok">بس است</button><div class="st-pad" data-k="R"><i></i><span>شست راست</span></div></div><div class="st-msg"></div><div class="st-card" hidden><div><p></p><span></span></div></div></div>';
     document.body.appendChild(root); pads = { L: $('[data-k=L]'), R: $('[data-k=R]') };
     Object.keys(pads).forEach(function (k) { var el = pads[k], o = k === 'L' ? 'R' : 'L';
@@ -79,8 +79,9 @@ var MorvaStage = (function () {
     else if (mode === 'play') { S.tick(now, dt); if (S.active()) say(S.full() ? 'دسته کاملاً بُر خورده؛ دست بردارید.' : '<b>' + fa(S.ops.length) + '</b> بار' + (S.ops.length >= MIN ? ' · هر وقت حس کردید بس است، دست بردارید' : '')); else if (S.L.down || S.R.down) say('شستِ دیگر را هم بگذارید.'); }
     ['L', 'R'].forEach(function (k) { pads[k].firstElementChild.style.transform = 'scaleY(' + S[k].I.toFixed(3) + ')'; }); draw(now); requestAnimationFrame(loop); }
 
-  function open(n, title, done) { if (!root) build(); N = n; cb = done; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
+  function close() { if (mode === 'off') return false; allOff(); mode = 'off'; root.hidden = true; document.documentElement.classList.remove('locked'); return true; }
+  function open(n, title, done, quit) { if (!root) build(); N = n; cb = done; $('.st-x').hidden = !quit; $('.st-x').onclick = function () { if (close()) quit(); }; S = new F.Shuffler(n, onPass); api.S = S; flying = []; lastSay = null; $('.st-t').textContent = title; root.hidden = false; document.documentElement.classList.add('locked'); layout(); $('.st-ok').disabled = true;
     var c = store(); if (c) { S.L.cal = c.L; S.R.cal = c.R; H.use(c.hap); play(); } else if (skipCal) play(); else { mode = 'ask'; card('گوشی را در دو دست بگیرید، بهتر است افقی. اول چهار ثانیه دستِ شما را می‌شناسم: دو ثانیه آرام، دو ثانیه محکم.', [['شروع', startCal], ['بدون تنظیم', function () { skipCal = true; play(); }]]); }
     prev = performance.now(); requestAnimationFrame(loop); }
-  var api = { open: open, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
+  var api = { open: open, close: close, tap: tap, pulse: pulse, tgReady: tgReady, S: null }; return api;
 })();
