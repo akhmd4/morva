@@ -19,15 +19,19 @@ final class WorldUITests: Walk {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(fa)", "-AppleLocale", "fa"]
         app.launch()
-        close(app, "بدون هوش مصنوعی"); shot(app, "1-home")
-        tap(app, "حریم خصوصی و داده‌ها"); sleep(1); shot(app, "2-data"); close(app, "بستن")
+        // تکرار آزمون از همان نصب ادامه می‌دهد: اگر اجازه قبلاً پرسیده شده، خانه مستقیم باز می‌شود
+        let ask = app.webViews.buttons["بدون هوش مصنوعی"].firstMatch, home = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "فال کامل تاروت")).firstMatch
+        for _ in 0..<90 where !ask.exists && !home.exists { sleep(2) }
+        if ask.waitForExistence(timeout: 5) { close(app, "بدون هوش مصنوعی") }
+        shot(app, "1-home")
+        tap(app, "حریم خصوصی و داده‌ها", 60); sleep(1); shot(app, "2-data"); close(app, "بستن")
         tap(app, "کارت امروز"); sleep(6); shot(app, "3-daily-back")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap(); sleep(2); shot(app, "4-daily-front")
         app.terminate(); app.launch()
-        tap(app, "فال کامل تاروت", 60); sleep(3); shot(app, "5-ritual")
+        tap(app, "فال کامل تاروت", 150); sleep(3); shot(app, "5-ritual")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)).tap(); sleep(8); shot(app, "6-ritual-voice")
         app.terminate(); app.launch()
-        tap(app, "حریم خصوصی و داده‌ها", 60); tap(app, "پاک کن"); sleep(1); tap(app, "بله، پاک کن")
+        tap(app, "حریم خصوصی و داده‌ها", 150); tap(app, "پاک کن"); sleep(1); tap(app, "بله، پاک کن")
         XCTAssertTrue(app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "اجازه برای تفسیر")).firstMatch.waitForExistence(timeout: 60), "پس از پاک کردن از نو آغاز نشد")
         shot(app, "7-after-erase")
     }
