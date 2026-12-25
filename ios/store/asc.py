@@ -159,7 +159,10 @@ for k, chf in PRICE.items():
         if pts:
             p = min(pts, key=lambda q: abs(float(q['attributes']['customerPrice']) - chf)); print(k, 'CHF', p['attributes']['customerPrice'], 'Erlös', p['attributes'].get('proceeds'))
             new('/v1/inAppPurchasePriceSchedules', 'inAppPurchasePriceSchedules', None, inc=[{'type': 'inAppPurchasePrices', 'id': '${p}', 'attributes': {'startDate': None, 'endDate': None}, 'relationships': {'inAppPurchasePricePoint': rel('inAppPurchasePricePoints', p['id']), 'inAppPurchaseV2': rel('inAppPurchases', i)}}], inAppPurchase=rel('inAppPurchases', i), baseTerritory=rel('territories', 'CHE'), manualPrices={'data': [{'type': 'inAppPurchasePrices', 'id': '${p}'}]})
-for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'): print(x['attributes']['productId'], x['attributes']['state'], price(x['id']))
+time.sleep(20)                                           # Apple verarbeitet neue Prüfbilder erst nach einigen Sekunden
+for x in every(f'/v1/apps/{APP}/inAppPurchasesV2?limit=200'):
+    s_ = (call('GET', f"/v2/inAppPurchases/{x['id']}/appStoreReviewScreenshot", soft=True) or {}).get('data'); s_ = s_ and s_['attributes']
+    print(x['attributes']['productId'], x['attributes']['state'], price(x['id']), 'Prüfbild', s_ and (s_.get('fileName'), (s_.get('assetDeliveryState') or {}).get('state'), (s_.get('imageAsset') or {}).get('width'), (s_.get('imageAsset') or {}).get('height')))
 for x in every(f'/v1/builds?filter[app]={APP}&limit=5'): print('Build', x['attributes']['version'], x['attributes']['processingState'])
 # TestFlight: interne Gruppe nur mit dem Kontoinhaber selbst; keine Adresse wird ausgegeben
 g = [x for x in every(f'/v1/apps/{APP}/betaGroups') if x['attributes']['isInternalGroup']]
