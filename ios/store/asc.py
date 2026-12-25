@@ -177,3 +177,4 @@ if bs: call('PATCH', f"/v1/appStoreVersions/{ver['id']}/relationships/build", re
 print('Fehler:', bad); sys.exit(1 if bad else 0)
 
 # Statuslauf 24.12. 22:52
+
