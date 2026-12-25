@@ -1,0 +1,82 @@
+web: 177 files; 8034 KB
+world: 89 entries
+Hinweis stage4.en.js ], ['No', function () { card('iPhone: in Settings, under “Sounds &
+Hinweis lang.en.js e cards side by side.","نسخهٔ آیفون هنوز روشن نیست.":"The iPhone 
+Hinweis stage4.fa.js ], ['نه', function () { card('آیفون: در تنظیمات گوشی، «Sounds & H
+Hinweis lang.fr.js  de poser les cartes.","نسخهٔ آیفون هنوز روشن نیست.":"La version 
+Hinweis lang.de.js n noch nebeneinander.","نسخهٔ آیفون هنوز روشن نیست.":"Die iPhone-
+Hinweis stage4.de.js  ['Nein', function () { card('iPhone: In den Einstellungen unter „
+Hinweis stage4.fr.js , ['Non', function () { card('iPhone : dans Réglages, « Sons et vi
+android web ok
+> Task :app:bundleReleaseResources
+
+> Task :app:compileReleaseJavaWithJavac
+Note: /home/runner/work/morva/morva/android/app/src/main/java/com/akhmd4/morva/Main.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:writeReleaseAppMetadata
+> Task :app:mergeReleaseArtProfile
+> Task :app:collectReleaseDependencies
+> Task :app:configureReleaseDependencies
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeExtDexRelease
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeDexRelease
+> Task :app:buildReleasePreBundle
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileReleaseArtProfile
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageReleaseBundle
+> Task :app:lintAnalyzeDebug
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/morva/morva/android/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798206736748.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/morva/morva/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 43s
+91 actionable tasks: 91 executed
+app/build/outputs/apk/debug:
+total 17228
+drwxr-xr-x 2 runner runner     4096 Dec 25 13:53 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 13:53 ..
+-rw-r--r-- 1 runner runner 17626670 Dec 25 13:53 app-debug.apk
+-rw-r--r-- 1 runner runner      401 Dec 25 13:53 output-metadata.json
+
+app/build/outputs/bundle/release:
+total 16076
+drwxr-xr-x 2 runner runner     4096 Dec 25 13:53 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 13:53 ..
+-rw-r--r-- 1 runner runner 16452154 Dec 25 13:53 app-release.aab
