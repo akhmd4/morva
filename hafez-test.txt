@@ -1,0 +1,4 @@
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HafezUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.akhmd4.morvahafez.uitests.xctrunner --macro-expansion TESTPRODUCTNAME HafezUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.akhmd4.morvahafez.uitests --copy-value UIDeviceFamily /Users/runner/work/morva/morva/ios/build/dd/Build/Products/Debug-iphonesimulator/HafezUITests-Runner.app/PlugIns/HafezUITests.xctest/Info.plist --outdir /Users/runner/work/morva/morva/ios/build/dd/Build/Products/Debug-iphonesimulator/HafezUITests-Runner.app -- /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+Test Case '-[HafezUITests.HafezUITests testWalk]' started (Iteration 1 of 3).
+Test Case '-[HafezUITests.HafezUITests testWalk]' passed (80.102 seconds).
+** TEST SUCCEEDED **

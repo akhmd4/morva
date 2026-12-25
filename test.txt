@@ -1,0 +1,8 @@
+2026-12-25 14:09:31.821 appintentsmetadataprocessor[25599:69039] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-25 14:09:36.493 appintentsmetadataprocessor[25974:69869] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME WorldUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.akhmd4.morva.uitests.xctrunner --macro-expansion TESTPRODUCTNAME WorldUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.akhmd4.morva.uitests --copy-value UIDeviceFamily /Users/runner/work/morva/morva/ios/build/dd/Build/Products/Debug-iphonesimulator/WorldUITests-Runner.app/PlugIns/WorldUITests.xctest/Info.plist --outdir /Users/runner/work/morva/morva/ios/build/dd/Build/Products/Debug-iphonesimulator/WorldUITests-Runner.app -- /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+Test Case '-[WorldUITests.WorldUITests testPersian]' started (Iteration 1 of 3).
+Test Case '-[WorldUITests.WorldUITests testPersian]' passed (333.024 seconds).
+Test Case '-[WorldUITests.WorldUITests testWalk]' started (Iteration 1 of 3).
+Test Case '-[WorldUITests.WorldUITests testWalk]' passed (125.361 seconds).
+** TEST SUCCEEDED **

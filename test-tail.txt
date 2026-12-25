@@ -1,0 +1,221 @@
+   t =   138.74s     Wait for com.akhmd4.morva to idle
+    t =   144.76s Find the Target Application 'com.akhmd4.morva'
+    t =   205.82s     Find the Target Application 'com.akhmd4.morva' (retry 1)
+    t =   241.79s Tap Target Application 'com.akhmd4.morva'[0.50, 0.40]
+    t =   241.79s     Wait for com.akhmd4.morva to idle
+    t =   241.80s     Find the Target Application 'com.akhmd4.morva'
+    t =   241.91s     Check for interrupting elements affecting "تاروت مُروا" Application
+    t =   241.97s     Synthesize event
+    t =   241.98s         Find the Target Application 'com.akhmd4.morva'
+    t =   242.03s         Find the Target Application 'com.akhmd4.morva'
+    t =   242.08s         Find the Target Application 'com.akhmd4.morva'
+    t =   242.43s     Wait for com.akhmd4.morva to idle
+    t =   244.44s Find the Target Application 'com.akhmd4.morva'
+    t =   244.89s Terminate com.akhmd4.morva:30107
+    t =   245.93s Open com.akhmd4.morva
+    t =   245.93s     Launch com.akhmd4.morva
+    t =   250.34s         Setting up automation session
+    t =   256.24s         Wait for com.akhmd4.morva to idle
+    t =   261.20s Waiting 150.0s for Any (First Match) to exist
+    t =   262.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   262.23s         Checking existence of `Any (First Match)`
+    t =   262.44s         Capturing element debug description
+    t =   263.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   263.29s         Checking existence of `Any (First Match)`
+    t =   266.75s         Capturing element debug description
+    t =   267.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   267.21s         Checking existence of `Any (First Match)`
+    t =   268.45s         Capturing element debug description
+    t =   269.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   269.22s         Checking existence of `Any (First Match)`
+    t =   270.34s Tap Any (First Match)
+    t =   270.34s     Wait for com.akhmd4.morva to idle
+    t =   270.35s     Find the Any (First Match)
+    t =   271.95s     Check for interrupting elements affecting "فال کامل تاروت برای پرسشی که برایت مهم است. قدم‌به‌قدم همراهت می‌شویم. هدیه" Button
+    t =   272.89s     Synthesize event
+    t =   273.34s     Wait for com.akhmd4.morva to idle
+    t =   277.08s Find the Target Application 'com.akhmd4.morva'
+    t =   278.10s Tap Target Application 'com.akhmd4.morva'[0.50, 0.40]
+    t =   278.10s     Wait for com.akhmd4.morva to idle
+    t =   278.13s     Find the Target Application 'com.akhmd4.morva'
+    t =   278.27s     Check for interrupting elements affecting "تاروت مُروا" Application
+    t =   278.73s     Synthesize event
+    t =   278.77s         Find the Target Application 'com.akhmd4.morva'
+    t =   278.83s         Find the Target Application 'com.akhmd4.morva'
+    t =   279.21s         Find the Target Application 'com.akhmd4.morva'
+    t =   279.72s     Wait for com.akhmd4.morva to idle
+    t =   287.73s Find the Target Application 'com.akhmd4.morva'
+    t =   288.59s Terminate com.akhmd4.morva:35214
+    t =   290.61s Open com.akhmd4.morva
+    t =   290.61s     Launch com.akhmd4.morva
+    t =   293.55s         Setting up automation session
+    t =   300.89s         Wait for com.akhmd4.morva to idle
+    t =   304.70s Waiting 150.0s for Any (First Match) to exist
+    t =   305.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   305.74s         Checking existence of `Any (First Match)`
+    t =   308.58s         Capturing element debug description
+    t =   308.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   308.85s         Checking existence of `Any (First Match)`
+    t =   309.96s         Capturing element debug description
+    t =   310.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   310.73s         Checking existence of `Any (First Match)`
+    t =   311.82s Tap Any (First Match)
+    t =   311.82s     Wait for com.akhmd4.morva to idle
+    t =   311.88s     Find the Any (First Match)
+    t =   313.06s     Check for interrupting elements affecting "حریم خصوصی و داده‌ها" Button
+    t =   313.66s     Synthesize event
+    t =   313.72s         Scroll element to visible
+    t =   313.73s         Find the "حریم خصوصی و داده‌ها" Button
+    t =   314.45s         Computed hit point {178, 617} after scrolling to visible
+    t =   314.77s     Wait for com.akhmd4.morva to idle
+    t =   315.14s Waiting 40.0s for Any (First Match) to exist
+    t =   316.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   316.19s         Checking existence of `Any (First Match)`
+    t =   316.44s Tap Any (First Match)
+    t =   316.44s     Wait for com.akhmd4.morva to idle
+    t =   316.46s     Find the Any (First Match)
+    t =   317.00s     Check for interrupting elements affecting "همهٔ داده‌هایم را پاک کن" Button
+    t =   317.34s     Synthesize event
+    t =   317.89s     Wait for com.akhmd4.morva to idle
+    t =   318.91s Waiting 40.0s for Any (First Match) to exist
+    t =   319.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   320.00s         Checking existence of `Any (First Match)`
+    t =   320.31s Tap Any (First Match)
+    t =   320.31s     Wait for com.akhmd4.morva to idle
+    t =   320.33s     Find the Any (First Match)
+    t =   320.66s     Check for interrupting elements affecting "بله، پاک کن" Button
+    t =   321.10s     Synthesize event
+    t =   321.50s     Wait for com.akhmd4.morva to idle
+    t =   321.75s Waiting 60.0s for Any (First Match) to exist
+    t =   322.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   322.78s         Checking existence of `Any (First Match)`
+    t =   323.37s         Capturing element debug description
+    t =   323.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   323.85s         Checking existence of `Any (First Match)`
+    t =   324.34s         Capturing element debug description
+    t =   324.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   324.77s         Checking existence of `Any (First Match)`
+    t =   326.04s Find the Target Application 'com.akhmd4.morva'
+    t =   327.45s Tear Down
+Test Case '-[WorldUITests.WorldUITests testPersian]' passed (333.024 seconds).
+Test Case '-[WorldUITests.WorldUITests testWalk]' started (Iteration 1 of 3).
+    t =     0.00s Start Test at 2026-12-25 14:17:11.743
+    t =     0.05s Set Up
+    t =     0.06s Open com.akhmd4.morva
+    t =     0.06s     Launch com.akhmd4.morva
+    t =     0.06s         Terminate com.akhmd4.morva:36215
+    t =     6.36s         Setting up automation session
+    t =    14.63s         Wait for com.akhmd4.morva to idle
+    t =    17.49s Waiting 60.0s for "Without AI" Button to exist
+    t =    18.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Without AI" Button`
+    t =    18.59s         Checking existence of `"Without AI" Button`
+    t =    19.42s Waiting 60.0s for "Without AI" Button to exist
+    t =    20.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Without AI" Button`
+    t =    20.46s         Checking existence of `"Without AI" Button`
+    t =    21.85s Checking existence of `"Without AI" Button`
+    t =    22.63s Tap "Without AI" Button
+    t =    22.63s     Wait for com.akhmd4.morva to idle
+    t =    22.64s     Find the "Without AI" Button
+    t =    24.71s     Check for interrupting elements affecting "Without AI" Button
+    t =    26.37s     Synthesize event
+    t =    26.87s     Wait for com.akhmd4.morva to idle
+    t =    27.49s Waiting 3.0s for "Without AI" Button to not exist
+    t =    28.55s     Checking `Expect predicate `existsNoRetry == 0` for object "Without AI" Button`
+    t =    28.55s         Checking existence of `"Without AI" Button`
+    t =    29.90s Waiting 60.0s for Any (First Match) to exist
+    t =    30.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.95s         Checking existence of `Any (First Match)`
+    t =    31.56s Tap Any (First Match)
+    t =    31.56s     Wait for com.akhmd4.morva to idle
+    t =    31.83s     Find the Any (First Match)
+    t =    32.76s     Check for interrupting elements affecting "The full reading For a question that matters to you. We walk with you, step by step. gift" Button
+    t =    33.57s     Synthesize event
+    t =    34.10s     Wait for com.akhmd4.morva to idle
+    t =    38.41s Find the Target Application 'com.akhmd4.morva'
+    t =    38.99s Waiting 20.0s for "Touch the light" Button to exist
+    t =    40.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Touch the light" Button`
+    t =    40.01s         Checking existence of `"Touch the light" Button`
+    t =    40.71s Terminate com.akhmd4.morva:37015
+    t =    41.73s Open com.akhmd4.morva
+    t =    41.73s     Launch com.akhmd4.morva
+    t =    43.64s         Setting up automation session
+    t =    48.00s         Wait for com.akhmd4.morva to idle
+    t =    52.67s Waiting 8.0s for "Ohne KI" Button to exist
+    t =    53.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Ohne KI" Button`
+    t =    53.72s         Checking existence of `"Ohne KI" Button`
+    t =    55.58s         Capturing element debug description
+    t =    55.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Ohne KI" Button`
+    t =    55.88s         Checking existence of `"Ohne KI" Button`
+    t =    58.17s         Capturing element debug description
+    t =    58.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Ohne KI" Button`
+    t =    58.74s         Checking existence of `"Ohne KI" Button`
+    t =    59.87s         Capturing element debug description
+    t =    60.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Ohne KI" Button`
+    t =    60.67s         Checking existence of `"Ohne KI" Button`
+    t =    61.00s         Capturing element debug description
+    t =    61.01s     Checking existence of `"Ohne KI" Button`
+    t =    61.46s Collecting debug information to assist test failure triage
+    t =    61.46s     Requesting snapshot of accessibility hierarchy for app with pid 37843
+    t =    62.11s Waiting 60.0s for Any (First Match) to exist
+    t =    63.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.18s         Checking existence of `Any (First Match)`
+    t =    63.96s Tap Any (First Match)
+    t =    63.96s     Wait for com.akhmd4.morva to idle
+    t =    64.68s     Find the Any (First Match)
+    t =    65.37s     Check for interrupting elements affecting "Die große Legung Für eine Frage, die dir wichtig ist. Wir gehen Schritt für Schritt mit dir. Geschenk" Button
+    t =    67.95s     Synthesize event
+    t =    68.75s     Wait for com.akhmd4.morva to idle
+    t =    73.82s Find the Target Application 'com.akhmd4.morva'
+    t =    74.31s Waiting 20.0s for "Berühr das Licht" Button to exist
+    t =    75.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Berühr das Licht" Button`
+    t =    75.43s         Checking existence of `"Berühr das Licht" Button`
+    t =    75.77s Terminate com.akhmd4.morva:37843
+    t =    77.83s Open com.akhmd4.morva
+    t =    77.83s     Launch com.akhmd4.morva
+    t =    78.89s         Setting up automation session
+    t =    83.39s         Wait for com.akhmd4.morva to idle
+    t =    86.75s Waiting 8.0s for "Sans IA" Button to exist
+    t =    87.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Sans IA" Button`
+    t =    87.79s         Checking existence of `"Sans IA" Button`
+    t =    88.23s         Capturing element debug description
+    t =    88.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Sans IA" Button`
+    t =    88.76s         Checking existence of `"Sans IA" Button`
+    t =    91.32s         Capturing element debug description
+    t =    91.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Sans IA" Button`
+    t =    91.76s         Checking existence of `"Sans IA" Button`
+    t =    95.01s         Capturing element debug description
+    t =    95.02s     Checking existence of `"Sans IA" Button`
+    t =   101.53s Collecting debug information to assist test failure triage
+    t =   101.79s     Requesting snapshot of accessibility hierarchy for app with pid 38568
+    t =   102.20s Waiting 60.0s for Any (First Match) to exist
+    t =   103.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.27s         Checking existence of `Any (First Match)`
+    t =   104.13s Tap Any (First Match)
+    t =   104.13s     Wait for com.akhmd4.morva to idle
+    t =   104.16s     Find the Any (First Match)
+    t =   106.48s     Check for interrupting elements affecting "Le grand tirage Pour une question qui compte. On t’accompagne pas à pas. cadeau" Button
+    t =   110.63s     Synthesize event
+    t =   111.49s     Wait for com.akhmd4.morva to idle
+    t =   116.66s Find the Target Application 'com.akhmd4.morva'
+    t =   118.48s Waiting 20.0s for "Touche la lumière" Button to exist
+    t =   119.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Touche la lumière" Button`
+    t =   119.55s         Checking existence of `"Touche la lumière" Button`
+    t =   121.13s Terminate com.akhmd4.morva:38568
+    t =   123.16s Tear Down
+Test Case '-[WorldUITests.WorldUITests testWalk]' passed (125.361 seconds).
+Test Suite 'WorldUITests' passed at 2026-12-25 14:19:17.104.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 458.385 (458.395) seconds
+Test Suite 'WorldUITests.xctest' passed at 2026-12-25 14:19:17.106.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 458.385 (458.398) seconds
+Test Suite 'All tests' passed at 2026-12-25 14:19:17.107.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 458.385 (458.402) seconds
+2026-12-25 14:21:10.662 xcodebuild[16062:45057] [MT] IDETestOperationsObserverDebug: 693.512 elapsed -- Testing started completed.
+2026-12-25 14:21:10.663 xcodebuild[16062:45057] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 14:21:10.663 xcodebuild[16062:45057] [MT] IDETestOperationsObserverDebug: 693.512 sec, +693.512 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/morva/morva/ios/build/dd/Logs/Test/Test-World-2026.12.25_14-06-17-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
