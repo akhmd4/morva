@@ -5,6 +5,7 @@ APP, BID, B = '' if HZ else '6851740866', 'com.akhmd4.morvahafez' if HZ else 'co
 NAME = 'Hafez Morva' if HZ else 'Tarot Morva'
 P = 'https://akhmd4.github.io/morva/'
 T = json.load(open(os.path.join(os.path.dirname(__file__), 'texts-hafez.json' if HZ else 'texts.json'), encoding='utf8'))
+WL = lambda l: 'fa' if l == 'ar-SA' else l[:2]            # Persisch gibt es im Store nicht; die arabische Seite trägt den persischen Text
 PRICE = {'hafez1': 1, 'hafez5': 4} if HZ else {'main1': 2, 'main3': 5, 'tarot1': 1, 'tarot3': 2.5, 'daily7': 1, 'daily30': 3}   # CHF
 key = open(sys.argv[1]).read(); bad = 0
 def tok(): return jwt.encode({'iss': os.environ['ISS'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'}, key, algorithm='ES256', headers={'kid': os.environ['KID']})
@@ -45,7 +46,7 @@ def upload(path, t, f, r):
 def mark(f): return hashlib.md5(open(f, 'rb').read()).hexdigest()[:12] + '.jpg'
 PIC = os.path.join(os.path.dirname(__file__), 'pics-hafez' if HZ else 'pics')
 for l, x in T.items():                                    # Längen prüfen, bevor irgendetwas gesendet wird
-    assert len(x['subtitle']) <= 30 and len(x['keywords']) <= 100 and len(x['promo']) <= 170 and len(x['description']) <= 4000, l
+    assert len(x.get('name', NAME)) <= 30 and len(x['subtitle']) <= 30 and len(x['keywords']) <= 100 and len(x['promo']) <= 170 and len(x['description']) <= 4000, l
     for k, (n, d) in x['items'].items(): assert 2 <= len(n) <= 30 and len(d) <= 45 and k in PRICE, (l, k, len(d))
 if key == 'x': sys.exit('Längen ok')
 if HZ:                                                    # Kennung anlegen; den App-Eintrag selbst kann nur der Inhaber auf der Website anlegen
@@ -60,10 +61,10 @@ if not HZ: put('apps', APP, {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PAR
 N = 'https://script.google.com/macros/s/AKfycbzLs0ZfyMacIL5bJ9oXfrTowFPSgnhNyzaOzMicvEIRDzachNvvLoF1ScYVXcRNgtgUow/exec?api=1'                              # Apple meldet Rückerstattungen an den Server
 if put('apps', APP, {'subscriptionStatusUrl': N, 'subscriptionStatusUrlVersion': 'V2', 'subscriptionStatusUrlForSandbox': N, 'subscriptionStatusUrlVersionForSandbox': 'V2'}): print('Rückerstattungs-Meldung gesetzt')
 info = [i for i in every(f'/v1/apps/{APP}/appInfos') if i['attributes'].get('state', i['attributes'].get('appStoreState')) != 'READY_FOR_DISTRIBUTION'][0]['id']
-put('appInfos', info, {}, primaryCategory=rel('appCategories', 'ENTERTAINMENT'), secondaryCategory=rel('appCategories', 'LIFESTYLE'))
+put('appInfos', info, {}, primaryCategory=rel('appCategories', 'BOOKS' if HZ else 'ENTERTAINMENT'), secondaryCategory=rel('appCategories', 'ENTERTAINMENT' if HZ else 'LIFESTYLE'))
 have = {x['attributes']['locale']: x['id'] for x in every(f'/v1/appInfos/{info}/appInfoLocalizations')}
 for l, x in T.items():
-    a = {'name': NAME, 'subtitle': x['subtitle'], 'privacyPolicyUrl': P + 'privacy.html?l=' + l[:2]}
+    a = {'name': x.get('name', NAME), 'subtitle': x['subtitle'], 'privacyPolicyUrl': P + 'privacy.html?l=' + WL(l)}
     if l in have: put('appInfoLocalizations', have[l], a)
     else: new('/v1/appInfoLocalizations', 'appInfoLocalizations', dict(a, locale=l), appInfo=rel('appInfos', info))
 age = call('GET', f'/v1/appInfos/{info}/ageRatingDeclaration')['data']
@@ -77,7 +78,7 @@ ver = [v for v in every(f'/v1/apps/{APP}/appStoreVersions') if v['attributes']['
 put('appStoreVersions', ver['id'], {'copyright': '2026 Amir Khosravi', 'releaseType': 'MANUAL', 'versionString': '1.0.0'})
 have = {x['attributes']['locale']: x['id'] for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations")}
 for l, x in T.items():
-    a = {'description': x['description'], 'keywords': x['keywords'], 'promotionalText': x['promo'], 'supportUrl': P + 'support.html?l=' + l[:2]}
+    a = {'description': x['description'], 'keywords': x['keywords'], 'promotionalText': x['promo'], 'supportUrl': P + 'support.html?l=' + WL(l)}
     if l in have: put('appStoreVersionLocalizations', have[l], a)
     else: new('/v1/appStoreVersionLocalizations', 'appStoreVersionLocalizations', dict(a, locale=l), appStoreVersion=rel('appStoreVersions', ver['id']))
 for x in every(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations"):

@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreMotion
+import StoreKit
 import UIKit
 import WebKit
 
@@ -91,6 +92,7 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
             guard (try? d.write(to: u, options: .atomic)) != nil else { return }
             let a = UIActivityViewController(activityItems: [u], applicationActivities: nil)
             a.popoverPresentationController?.sourceView = view
+            a.completionWithItemsHandler = { [weak self] _, done, _, _ in if done { self?.askRating() } }
             present(a, animated: true)
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "store": store.handle(b)
@@ -99,6 +101,16 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
         case "log": NSLog("MORVA-JS %@", String(describing: b["s"] ?? ""))
         default: break
         }
+    }
+
+    /// درخواست امتیازِ خود اپل، فقط بعد از دومین برگه‌ای که ذخیره یا فرستاده شد؛ هر نسخه یک بار. متن و دکمهٔ اضافه ندارد.
+    private func askRating() {
+        let d = UserDefaults.standard, v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let n = d.integer(forKey: "sheets") + 1
+        d.set(n, forKey: "sheets")
+        guard n >= 2, d.string(forKey: "rated") != v, let s = view.window?.windowScene else { return }
+        d.set(v, forKey: "rated")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { SKStoreReviewController.requestReview(in: s) }
     }
 
     func webView(_ w: WKWebView, didFinish n: WKNavigation!) { spinner.stopAnimating() }
