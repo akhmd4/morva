@@ -51,6 +51,7 @@ if ed == 'hafez':                                            # آیفون: صد�
     if (p && p.catch) p.catch(function () { if (note && a.src) txt(note, 'برای شنیدن غزل، پخش را بزن'); paint(); });
 """ + i[b:]
 i = fonts.sub('', i)
+if ed: i = rep(i, '<body class="boot" data-s="s-home">', f'<body class="boot" data-s="s-home" data-ed="{ed}">')
 if ed: i = rep(i, 'var MORVA_ED = window.MORVA_ED ||', f"var MORVA_ED = '{ed}' ||"); i = re.sub(r'<title>.*?</title>', '<title>' + {'tarot': 'تاروت مُروا', 'hafez': 'حافظ مُروا'}[ed] + '</title>', i)
 i = rep(i, TGJS, HEAD + (TGJS if tg else ''))
 i = rep(i, "var API = 'https://script.google.com", "var API = window.MORVA_API = 'https://script.google.com")
