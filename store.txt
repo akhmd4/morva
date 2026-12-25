@@ -1,0 +1,40 @@
+Rückerstattungs-Meldung gesetzt
+Alter-Felder: advertising, ageAssurance, ageRatingOverride, ageRatingOverrideV2, alcoholTobaccoOrDrugUseOrReferences, contests, datingAndRelationships, developerAgeRatingInfoUrl, gambling, gamblingSimulated, gracRatingClassificationNumber, gunsOrOtherWeapons, healthOrWellnessTopics, horrorOrFearThemes, kidsAgeBand, koreaAgeRatingOverride, lootBox, matureOrSuggestiveThemes, medicalOrTreatmentInformation, messagingAndChat, parentalControls, profanityOrCrudeHumor, sexualContentGraphicAndNudity, sexualContentOrNudity, sharedLocation, socialMedia, socialMediaAgeRestricted, unrestrictedWebAccess, userGeneratedContent, violenceCartoonOrFantasy, violenceRealistic, violenceRealisticProlongedGraphicOrSadistic
+Bilder en-GB ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder ar-SA ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder en-US ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder en-CA ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder de-DE ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder fr-FR ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Bilder en-AU ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+Kontakt vollständig: True
+Länder 175 ohne CHN 174
+com.akhmd4.morva.main3 READY_TO_SUBMIT [('CHE', '5.0')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+com.akhmd4.morva.tarot3 READY_TO_SUBMIT [('CHE', '2.5')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+com.akhmd4.morva.daily30 READY_TO_SUBMIT [('CHE', '3.0')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+com.akhmd4.morva.daily7 READY_TO_SUBMIT [('CHE', '1.0')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+com.akhmd4.morva.main1 READY_TO_SUBMIT [('CHE', '2.0')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+com.akhmd4.morva.tarot1 READY_TO_SUBMIT [('CHE', '1.0')] Prüfbild ('SOURCE', 'COMPLETE', 1320, 2868)
+Build 42 VALID
+Build 41 VALID
+Build 40 VALID
+Build 39 VALID
+Build 38 VALID
+Build 37 VALID
+Build 36 VALID
+Build 28 VALID
+Build 26 VALID
+Tester intern: 1
+Einladung INSTALLED EMAIL
+Build 42 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 41 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 40 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 39 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 38 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 37 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 36 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 28 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Build 26 verschlüsselung False {'autoNotifyEnabled': True, 'internalBuildState': 'IN_BETA_TESTING', 'externalBuildState': 'READY_FOR_BETA_SUBMISSION'}
+Gruppen [('Intern', True)]
+Version 1.0.0 nutzt Build 42
+Fehler: 0
