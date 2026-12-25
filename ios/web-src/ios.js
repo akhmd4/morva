@@ -3,6 +3,7 @@
   'use strict';
   var I = window.__MORVA_IOS__ || { token: '', message: '' }, API = 'https://script.google.com/', KEY = 'morva_ai_ok';
   function post(o) { try { window.webkit.messageHandlers.morva.postMessage(o); } catch (e) {} }
+  var LINK = 'https://akhmd4.github.io/morva/app/?a=' + (/hafez$/.test(I.bundle || '') ? 'h' : 't') + '&l=' + (document.documentElement.lang || 'fa').slice(0, 2);
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   window.MorvaIOS = { hap: function (i, k) { post({ t: 'hap', i: +i || 0.5, k: k || 'medium' }); }, retry: function () { post({ t: 'retry' }); }, message: I.message, data: data, date: date, file: function (b, n) { post({ t: 'file', b: b, n: n }); } };
@@ -25,7 +26,7 @@
   };
   /* نشان باطل شده: یک بار نشان تازه بگیر؛ پرچم نمی‌گذارد دور بیفتد */
   function renew() { try { if (sessionStorage.getItem('renew')) return; sessionStorage.setItem('renew', '1'); } catch (e) { return; } post({ t: 'reset' }); }
-  function share() { var r = document.getElementById('reading'), s = r ? r.innerText.trim() : ''; post({ t: 'share', s: 'فال مُروا\n\n' + s.slice(0, 6000) + '\n\nبرای سرگرمی و تأمل شخصی.' }); }
+  function share() { var r = document.getElementById('reading'), s = r ? r.innerText.trim() : ''; post({ t: 'share', s: 'فال مُروا\n\n' + s.slice(0, 6000) + '\n\nبرای سرگرمی و تأمل شخصی.' + '\n' + LINK }); }
 
   /* ── App Store: گوشی خرید می‌کند، سرور رسید امضاشده را می‌سنجد، بعد خرید بسته می‌شود. رسیدِ ناتمام هر بار دوباره فرستاده می‌شود. ── */
   var PR = {}, asked = 0, loadCb = [], buyCb = null, busy = {}, pre = I.bundle ? I.bundle + '.' : '';
@@ -37,12 +38,17 @@
       if (buyCb && (r.ok || !n)) { var f = buyCb; buyCb = null; f(r.ok ? 'ok' : 'err', r); }
     }).catch(function () { busy[id] = 0; if (n > 0) return setTimeout(function () { send(rec, id, n - 1); }, 2500); if (buyCb) { var f = buyCb; buyCb = null; f('err'); } });
   }
+  /* یادآوریِ خودخواسته: اعلان محلیِ گوشی. متن را همین‌جا می‌دهیم تا به زبان کاربر باشد؛ چیزی به سرور نمی‌رود. */
+  var remCb = null, NOTE = { body: 'کارت امروزت منتظر است. یک نفس، یک بُر، یک کارت.', week: 0, days: [] };
+  function remind(h, ok, bad) { remCb = [h, ok, bad]; post({ t: 'remind', h: h, body: NOTE.body, week: NOTE.week, days: h ? NOTE.days : [] }); }
+  window.MorvaIOS._remind = function (r) { var c = remCb; remCb = null; if (r) set('morva_rem', String(c ? c[0] : 0)); if (c) r ? c[1]() : c[2]({ msg: 'اعلان‌ها بسته است. در تنظیمات گوشی برای مُروا روشنش کن.' }); };
   window.MorvaIOS._store = function (m) {
     if (m.op === 'products') { m.list.forEach(function (x) { PR[x.id] = x; }); loaded(); }
     if (m.op === 'tx') send(m.jws ? { jws: m.jws } : { data: m.data, sig: m.sig }, m.id, buyCb ? 3 : 0);
     if (m.op === 'bought' && buyCb) { var f = buyCb; buyCb = null; f(m.st); }
   };
   window.MorvaIOS.store = {
+    remind: I.remind ? remind : null, rem: function () { return I.remind ? +get('morva_rem') || 0 : 0; },
     price: function (k) { return PR[pre + k] ? PR[pre + k].price : '…'; }, val: function (k) { return PR[pre + k] ? PR[pre + k].value : 0; },
     load: function (packs, f) { if (asked === 2 && Object.keys(PR).length) return f(); loadCb.push(f); if (asked === 1) return; asked = 1; var ids = []; Object.keys(packs).forEach(function (i) { packs[i].forEach(function (x) { ids.push(pre + x[2]); }); }); post({ t: 'store', op: 'load', ids: ids }); setTimeout(function () { if (asked === 1) { loaded(); asked = 0; } }, 7000); },
     buy: function (k, tag, f) { if (!PR[pre + k]) { asked = 0; return f('price'); } buyCb = f; post({ t: 'store', op: 'buy', p: pre + k, a: tag }); }
@@ -68,7 +74,7 @@
   }
   function wipe() {
     sheet('همه چیز پاک شود؟', ['همهٔ فال‌ها از سرور و همهٔ تنظیم‌ها از این گوشی پاک می‌شود. برگشت ندارد. فال‌هایی که خریده‌ای و هنوز باز نکرده‌ای می‌ماند.'], [['نه، نگه دار', function () {}], ['بله، پاک کن', function () {
-      real(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { ios: I.token }, req: { action: 'erase' } }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; try { localStorage.clear(); } catch (e) {} post({ t: 'retry' }); }).catch(function () { sheet('پاک نشد', ['به سرور نرسیدم. چیزی پاک نشده است.'], [['باشه', function () {}]]); });
+      real(window.MORVA_API + '?api=1', { method: 'POST', body: JSON.stringify({ auth: { ios: I.token }, req: { action: 'erase' } }) }).then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; if (I.remind) post({ t: 'remind', h: 0 }); try { localStorage.clear(); } catch (e) {} post({ t: 'retry' }); }).catch(function () { sheet('پاک نشد', ['به سرور نرسیدم. چیزی پاک نشده است.'], [['باشه', function () {}]]); });
     }]]);
   }
   document.addEventListener('DOMContentLoaded', function () {

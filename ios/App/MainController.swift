@@ -2,6 +2,7 @@ import AVFoundation
 import CoreMotion
 import StoreKit
 import UIKit
+import UserNotifications
 import WebKit
 
 final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
@@ -68,7 +69,7 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
         spinner.startAnimating()
         Task { @MainActor in
             let s = await Session.ensure()
-            let d = try! JSONSerialization.data(withJSONObject: ["token": s.token, "message": s.message, "bundle": Bundle.main.bundleIdentifier ?? ""])
+            let d = try! JSONSerialization.data(withJSONObject: ["token": s.token, "message": s.message, "bundle": Bundle.main.bundleIdentifier ?? "", "remind": true])
             let u = web.configuration.userContentController
             u.removeAllUserScripts()
             u.addUserScript(WKUserScript(source: "window.__MORVA_IOS__=" + String(data: d, encoding: .utf8)! + ";", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -94,12 +95,37 @@ final class MainController: UIViewController, WKNavigationDelegate, WKUIDelegate
             a.popoverPresentationController?.sourceView = view
             a.completionWithItemsHandler = { [weak self] _, done, _, _ in if done { self?.askRating() } }
             present(a, animated: true)
+        case "remind": remind(b)
         case "awake": UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false
         case "store": store.handle(b)
         case "retry": open()
         case "reset": Session.clear(); open()
         case "log": NSLog("MORVA-JS %@", String(describing: b["s"] ?? ""))
         default: break
+        }
+    }
+
+    /// یادآوری فقط به خواست کاربر: اعلان محلیِ همین گوشی. h=0 همه را پاک می‌کند؛ week=0 هر روز، وگرنه همان روز هفته.
+    private func remind(_ b: [String: Any]) {
+        let c = UNUserNotificationCenter.current(), h = b["h"] as? Int ?? 0
+        func answer(_ ok: Bool) { DispatchQueue.main.async { self.web.evaluateJavaScript("window.MorvaIOS&&MorvaIOS._remind(\(ok))") } }
+        c.removeAllPendingNotificationRequests()
+        guard (6...22).contains(h), let body = b["body"] as? String, !body.isEmpty else { answer(true); return }
+        c.requestAuthorization(options: [.alert, .sound]) { ok, _ in
+            guard ok else { answer(false); return }
+            func add(_ id: String, _ text: String, _ d: DateComponents, _ again: Bool) {
+                let n = UNMutableNotificationContent()
+                n.body = String(text.prefix(160)); n.sound = .default
+                c.add(UNNotificationRequest(identifier: id, content: n, trigger: UNCalendarNotificationTrigger(dateMatching: d, repeats: again)))
+            }
+            var d = DateComponents(hour: h, minute: 0)
+            if let w = b["week"] as? Int, (1...7).contains(w) { d.weekday = w }
+            add("morva", body, d, true)
+            for (i, x) in ((b["days"] as? [[String]]) ?? []).prefix(8).enumerated() where x.count == 2 {
+                let p = x[0].split(separator: "-").compactMap { Int($0) }
+                if p.count == 3 { var g = DateComponents(year: p[0], month: p[1], day: p[2], hour: h, minute: 0); g.calendar = Calendar(identifier: .gregorian); add("morva-\(i)", x[1], g, false) }
+            }
+            answer(true)
         }
     }
 

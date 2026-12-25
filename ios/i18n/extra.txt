@@ -13,3 +13,6 @@
 کارتِ رویی را برمی‌دارم…|Taking the top card …|Ich nehme die oberste Karte …|Je prends la carte du dessus …
 همان بُر را دوباره بفرست|Send the same shuffle again|Dieselbe Mischung noch einmal senden|Renvoyer le même mélange
 دسته را بُر بزن|Shuffle the deck|Karten mischen|Mélanger les cartes
+کارت امروزت منتظر است. یک نفس، یک بُر، یک کارت.|Your card for today is waiting. One breath, one cut, one card.|Deine Tageskarte wartet. Ein Atemzug, einmal abheben, eine Karte.|Ta carte du jour t'attend. Un souffle, une coupe, une carte.
+اعلان‌ها بسته است. در تنظیمات گوشی برای مُروا روشنش کن.|Notifications are off. You can switch them on for Morva in your phone's settings.|Mitteilungen sind aus. Du kannst sie in den Einstellungen für Morva einschalten.|Les notifications sont coupées. Tu peux les activer pour Morva dans les réglages.
+تو هم فالت را بگیر|Draw your own|Zieh deine eigene|Tire la tienne

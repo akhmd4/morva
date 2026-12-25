@@ -11,8 +11,8 @@ var MorvaSheet = (function () {
   function goldFill(c, h) { var g = c.createLinearGradient(0, 0, W, h); [[0, '#e9d3a0'], [.5, '#c49d55'], [1, '#dcbd7c']].forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; }
   /** d = {kind:'tarot'|'hafez', sub, date, id, cards:[{id,fa,pos,rev}], poem, sections:[[عنوان,متن]], note} */
   function make(d) {
-    var hz = d.kind === 'hafez', fonts = document.fonts && document.fonts.load ? Promise.all(['400 30', '700 30', '800 30'].map(function (f) { return document.fonts.load(f + FF, 'فال مُروا').catch(function () {}); }).concat(document.fonts.load('400 30px MorvaTitle', 'فال').catch(function () {}))) : Promise.resolve();
-    return fonts.then(function () { return Promise.all([img(hz ? 'art/t-hfz.webp' : 'art/t-fal.webp'), img(hz ? 'art/seal-h.webp' : 'art/seal.webp'), hz ? img('art/hafez.webp') : img('art/band.webp')].concat((d.cards || []).map(function (k) { return img('cards/' + ('0' + k.id).slice(-2) + '.webp'); }))); }).then(function (im) { return (hz ? img('art/band-h.webp') : Promise.resolve(im[2])).then(function (e) { d._en = e; return im; }); }).then(function (im) {
+    var qr = null, hz = d.kind === 'hafez', fonts = document.fonts && document.fonts.load ? Promise.all(['400 30', '700 30', '800 30'].map(function (f) { return document.fonts.load(f + FF, 'فال مُروا').catch(function () {}); }).concat(document.fonts.load('400 30px MorvaTitle', 'فال').catch(function () {}))) : Promise.resolve();
+    return fonts.then(function () { return Promise.all([img(hz ? 'art/t-hfz.webp' : 'art/t-fal.webp'), img(hz ? 'art/seal-h.webp' : 'art/seal.webp'), hz ? img('art/hafez.webp') : img('art/band.webp')].concat((d.cards || []).map(function (k) { return img('cards/' + ('0' + k.id).slice(-2) + '.webp'); }))); }).then(function (im) { return (hz ? img('art/band-h.webp') : Promise.resolve(im[2])).then(function (e) { d._en = e; return im; }); }).then(function (im) { return (window.MorvaIOS ? img(hz ? 'art/qr-h.webp' : 'art/qr-t.webp') : Promise.resolve(null)).then(function (q) { qr = q; return im; }); }).then(function (im) {
       var cv = document.createElement('canvas'), c = cv.getContext('2d'), y = 0, ops = []; cv.width = W; cv.height = 10; c.direction = 'rtl';
       function text(t, size, wt, col, lh, al, gap) { var fo = wt ? wt + ' ' + size + FF : '400 ' + size + 'px MorvaTitle,Vazirmatn'; c.font = fo; wrap(c, t, W - 2 * P - (al === 'c' ? 40 : 0)).forEach(function (l) { y += lh; ops.push([l, fo, col, al, y - lh * .3]); }); y += gap || 0; }
       var HEAD = 430; y = HEAD + 40;
@@ -20,7 +20,7 @@ var MorvaSheet = (function () {
       if (hz && im[2]) { top = y; y += 470; }
       if (d.poem) { text(d.poem, 34, 700, INK, 66, 'c', 26); }
       (d.sections || []).forEach(function (s) { if (!s[1]) return; y += 14; text(s[0], 40, 0, GOLD, 64, 'r', 4); text(s[1], 31, 400, INK, 58, 'r', 18); });
-      y += 20; var seal = y; y += 330; text(d.note || '', 24, 700, SOFT, 42, 'c', 4); text(LAW, 23, 400, SOFT, 40, 'c', 18); text(OWN, 21, 400, GOLD, 37, 'c', 4); if (d.credit) text(d.credit, 20, 400, SOFT, 38, 'c', 0); y += 96;
+      y += 20; var seal = y; y += 330; text(d.note || '', 24, 700, SOFT, 42, 'c', 4); text(LAW, 23, 400, SOFT, 40, 'c', 18); text(OWN, 21, 400, GOLD, 37, 'c', 4); if (d.credit) text(d.credit, 20, 400, SOFT, 38, 'c', 0); var qy = 0; if (qr) { qy = y + 26; y += 214; text('تو هم فالت را بگیر', 26, 700, INK, 44, 'c', 0); } y += 96;
       var H = Math.ceil(y), k = Math.min(1, Math.sqrt(15.5e6 / (W * H))); cv.width = Math.floor(W * k); cv.height = Math.floor(H * k); c = cv.getContext('2d'); c.scale(k, k); c.direction = 'rtl';
       c.fillStyle = (hz ? '#04211f' : '#081040'); c.fillRect(0, 0, W, H); var pg = c.createLinearGradient(0, HEAD, 0, H); pg.addColorStop(0, '#fbf4e2'); pg.addColorStop(1, '#f1e5c8'); c.fillStyle = pg; box(c, 44, HEAD - 40, W - 88, H - HEAD - 4, 26); c.fill();
       var rg = c.createRadialGradient(W / 2, 150, 20, W / 2, 180, 620); rg.addColorStop(0, '#24409c'); rg.addColorStop(1, (hz ? '#04211f' : '#081040')); c.fillStyle = rg; box(c, 44, 44, W - 88, HEAD - 60, 26); c.fill(); var en = d._en; if (en) { c.save(); c.clip(); var eh = HEAD - 60, ew = eh * en.width / en.height; c.drawImage(en, W / 2 - ew / 2, 44, ew, eh); c.restore(); }
@@ -32,6 +32,7 @@ var MorvaSheet = (function () {
         c.fillStyle = GOLD; c.font = '700 22' + FF; c.fillText(o.pos || '', x + cw / 2, yy + ch + 40, cw + 34); c.fillStyle = INK; c.font = '400 31px MorvaTitle,Vazirmatn'; c.fillText(o.fa + (o.rev ? ' (وارونه)' : ''), x + cw / 2, yy + ch + 78, cw + 34); });
       if (hz && im[2]) { var bh = 430, bw = bh * im[2].width / im[2].height; c.save(); c.shadowColor = 'rgba(20,20,60,.45)'; c.shadowBlur = 30; c.shadowOffsetY = 12; c.drawImage(im[2], (W - bw) / 2, top, bw, bh); c.restore(); }
       ops.forEach(function (o) { c.font = o[1]; c.fillStyle = o[2]; c.textAlign = o[3] === 'c' ? 'center' : 'right'; c.fillText(o[0], o[3] === 'c' ? W / 2 : W - P, o[4]); });
+      if (qr) c.drawImage(qr, (W - 184) / 2, qy, 184, 184);
       if (im[1]) c.drawImage(im[1], (W - 290) / 2, seal, 290, 290); if (d.id) { c.textAlign = 'center'; c.fillStyle = SOFT; c.font = '400 20' + FF; c.direction = 'ltr'; c.fillText('MORVA · ' + String(d.id).slice(0, 8).toUpperCase(), W / 2, H - 74); }
       return cv.toDataURL('image/jpeg', .9);
     });

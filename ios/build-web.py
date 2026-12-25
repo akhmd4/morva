@@ -13,7 +13,7 @@ for f in JS: shutil.copy(src / f, out / f)
 for f in ['apple-touch-icon.png']: shutil.copy(src / f, out / f)
 for d in ['cards', 'voice', 'art', 'hz']:
     if d not in {'tarot': ['hz'], 'hafez': ['cards']}.get(ed, []): shutil.copytree(src / d, out / d)
-for p in {'tarot': 'hafez hafez-x hafez-x-n hafez-s gem-hafez gem-hafez-n logo-hafez seal-h emerald-bg emerald t-hfz band-h lining'.split(), 'hafez': 'back back-x back-x-n back-s gem-tarot gem-tarot-n logo-tarot seal lapis-bg lapis t-fal band'.split()}.get(ed, []): (out / 'art' / (p + '.webp')).unlink()
+for p in {'tarot': 'hafez hafez-x hafez-x-n hafez-s gem-hafez gem-hafez-n logo-hafez seal-h emerald-bg emerald t-hfz band-h lining qr-h'.split(), 'hafez': 'back back-x back-x-n back-s gem-tarot gem-tarot-n logo-tarot seal lapis-bg lapis t-fal band qr-t'.split()}.get(ed, []): (out / 'art' / (p + '.webp')).unlink()
 if ed == 'hafez':
     for f in (out / 'voice').glob('*.mp3'):
         if f.stem[2:] not in 'hello sit trust back cup how drift earth light open'.split(): f.unlink()
@@ -40,6 +40,18 @@ if ed == 'hafez':                                            # آیفون: صد�
                  ("'پس از هدیه‌ها: فال کامل تاروت ' + cost('main') + '، فال کوتاه تاروت ' + cost('tarot') + (AP ? '' : '، حافظ ' + star(V.prices.hafez)) + (AP ? '، هفت تفسیر فال امروز ' : '، تفسیر فال امروز ') + cost('daily') + '. خودِ کارت امروز رایگان است. اشتراک و برداشت خودکار نداریم.'", "'پس از هدیه‌ها: یک غزل ' + cost('hafez') + '، پنج غزل ' + cost('hafez', 1) + '. اشتراک و برداشت خودکار نداریم.'"),
                  ("'پرسش و کارت‌هایت فقط با اجازهٔ", "'نیت و غزلت فقط با اجازهٔ"), ("'سه فالِ اولت هدیه است. پیشنهاد مُروا: یکی‌اش را حتماً برای فال کامل تاروت بردار.' : !V.main_used ? 'یکی را برای فال کامل تاروت نگه دار؛ کامل‌ترین فالِ اینجاست.' : AP ? 'برای فال کوتاه تاروت یا فال امروز.'", "'سه غزلِ اولت هدیه است.' : AP ? 'هر وقت نیتی داشتی، یکی را باز کن.'"),
                  ("return !AP || i !== 'hafez';", "return i === 'hafez';"), ("cost('tarot') : star(Math", "cost('hafez') : star(Math")]: s = rep(s, a, b)
+    s = rep(s, "item === 'daily' ? 'فردا کارتِ تازه‌ای داری. کِی صدایت کنم؟' : 'هر روز یک کارت کوچک هم داری. کِی صدایت کنم؟'", "'شب جمعه، شب یلدا و نوروز یادت بیندازم؟'")
+    s = rep(s, '[7, 8, 9, 21].forEach', '[19, 21].forEach'); s = rep(s, "h === 21 ? '۹ شب' : FA(h) + ' صبح'", "h === 21 ? 'ساعت ۹ شب' : 'ساعت ۷ شب'")
+    s = rep(s, 'باشد؛ هر روز همان ساعت.', 'باشد؛ شب‌های جمعه، یلدا و نوروز.'); s = rep(s, "'یادآوری ساعت ' + FA(V.rem) + ' را خاموش کن'", "'یادآوری شب جمعه را خاموش کن'")
+    j = (out / 'ios.js').read_text('utf8')
+    j = rep(j, "NOTE = { body: 'کارت امروزت منتظر است. یک نفس، یک بُر، یک کارت.', week: 0, days: [] };", '''NOTE = { body: 'نیتی در دل داری؟ دیوان باز است.', week: 5, days: feast() };
+  /* یلدا و نوروزِ سال‌های پیش رو از تقویم خود گوشی (week 5 = پنج‌شنبه، شب جمعه) */
+  function feast() {
+    var o = [], f = new Intl.DateTimeFormat('en-US-u-ca-persian', { month: 'numeric', day: 'numeric' }), d = new Date(), i, m, p = function (n) { return ('0' + n).slice(-2); }; d.setHours(12, 0, 0, 0);
+    for (i = 0; i < 1100; i++, d.setDate(d.getDate() + 1)) { m = {}; f.formatToParts(d).forEach(function (x) { m[x.type] = +x.value; }); if (m.month === 9 && m.day === 30 || m.month === 1 && m.day === 1) o.push([d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()), m.month === 9 ? 'شب یلداست. نیت کن و دیوان را باز کن.' : 'نوروزت مبارک. فال سال نو منتظر توست.']); }
+    return o;
+  }''')
+    (out / 'ios.js').write_text(j, 'utf8')
     for a, b in {'#27429c': '#0d6a4c', '#0f1d50': '#06382a', '#060d26': '#031a13', '#070e29': '#04231a', 'rgba(22,38,92,': 'rgba(8,62,46,'}.items(): assert a in s, a; s = s.replace(a, b)
     (out / 'shop4.js').write_text(s, 'utf8')
     i = rep(i, 'main: V4 ? openRitual : null', 'main: null', i.count('main: V4 ? openRitual : null'))
