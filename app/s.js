@@ -1,0 +1,1 @@
+function morva(id,f){var s=document.createElement('script'),n='mv'+id;window[n]=function(r){f(!!(r&&r.resultCount))};s.onerror=function(){f(false)};s.src='https://itunes.apple.com/lookup?country=us&id='+id+'&callback='+n;document.head.appendChild(s)}

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morva</title><link rel="stylesheet" href="s.css"><script src="s.js"></script><script>
+(function(){var q=new URLSearchParams(location.search),h=q.get('a')==='h',l=q.get('l'),A=['fa','de','fr','en'],id=h?6852049706:6851740866,go=function(u){location.replace(u)};
+if(A.indexOf(l)<0){l='en';(navigator.languages||[navigator.language||'en']).some(function(x){x=String(x).slice(0,2);if(A.indexOf(x)>=0){l=x;return true}})}
+var page=h?'hafez.html':l==='en'?'tarot.html':'tarot-'+l+'.html';
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent))return go(page);
+var t=setTimeout(function(){go(page)},2500);morva(id,function(ok){clearTimeout(t);go(ok?'https://apps.apple.com/app/id'+id:page)})})();
+</script></head><body class="t"><div class="x" style="padding-top:30vh"><p><a href="hafez.html">فال حافظ</a></p><p><a href="tarot-fa.html">فال تاروت</a></p><p><a href="tarot.html">Tarot Morva</a></p></div></body></html>
