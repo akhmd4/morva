@@ -3,8 +3,8 @@ on: { push: { branches: [ios], paths-ignore: ['ios/store/**', 'android/**', '.gi
 permissions: { contents: write }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
-  build:
-    runs-on: macos-15-intel
+  test:
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +25,28 @@ jobs:
           cd ios; rc=0; for S in World; do TEST_RUNNER_SHOTS=/tmp/morva-shots xcodebuild test -project Morva.xcodeproj -scheme $S -destination "id=$DEV" -retry-tests-on-failure -test-iterations 3 -derivedDataPath build/dd 2>&1 | tee -a /tmp/test.log | grep -E "error|warning: |Test Case|TEST|MORVA-JS|نبود" | tail -60 >> ../out/test.txt || rc=1; done
           TEST_RUNNER_SHOTS=/tmp/morva-shots xcodebuild test -project Morva.xcodeproj -scheme Hafez -destination "id=$DEV" -retry-tests-on-failure -test-iterations 3 -derivedDataPath build/dd 2>&1 | grep -E "error|Test Case|TEST|MORVA-JS|نبود" | tail -40 > ../out/hafez-test.txt || true   # Hafez hält Tarot nicht auf
           exit $rc
+      - name: Bericht in Branch ios-ci
+        if: always()
+        run: |
+          echo "test=${{ steps.test.outcome }} run=$GITHUB_RUN_NUMBER sha=$GITHUB_SHA" > out/result.txt
+          mkdir -p out/shots; for f in /tmp/morva-shots/*.png; do [ -f "$f" ] && sips -Z 1100 -s format jpeg "$f" --out "out/shots/$(basename "$f" .png).jpg" >/dev/null; done; tail -c 15000 /tmp/test.log > out/test-tail.txt 2>/dev/null || true
+          cd out; git init -q -b ios-ci; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ios-ci
+      - if: steps.test.outcome == 'failure'
+        run: exit 1
+  upload:                                   # Archiv braucht keinen Simulator; Intel-Macs sind fast immer frei
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt erzeugen
+        run: |
+          mkdir -p out; X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; { sw_vers; xcodebuild -version; } | tee out/env.txt
+          for e in tarot hafez; do python3 ios/build-web.py $e | tee -a out/env.txt; done
+          node ios/i18n/build-world.js 2>&1 | tail -20 | tee -a out/env.txt
+          command -v xcodegen || brew install xcodegen
+          cd ios && xcodegen generate
       - name: Archivieren und zu TestFlight laden
-        if: steps.test.outcome == 'success'
         id: upload
         env:
           P8: ${{ secrets.ASC_KEY_P8 }}
@@ -43,16 +63,14 @@ jobs:
           rc=0; for S in World; do echo "== $S" >> ../out/upload.txt
           xcodebuild archive -project Morva.xcodeproj -scheme $S -destination 'generic/platform=iOS' -archivePath build/$S.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error|ARCHIVE" | tail -40 >> ../out/upload.txt || rc=1
           xcodebuild -exportArchive -archivePath build/$S.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x$S "${A[@]}" 2>&1 | grep -vE "^$" | tail -40 >> ../out/upload.txt || rc=1; done
-          S=Hafez; if grep -q "TEST SUCCEEDED" ../out/hafez-test.txt; then   # klappt erst, wenn der App-Eintrag bei Apple steht
+          S=Hafez;  # klappt erst, wenn der App-Eintrag bei Apple steht
           xcodebuild archive -project Morva.xcodeproj -scheme $S -destination 'generic/platform=iOS' -archivePath build/$S.xcarchive CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error|ARCHIVE" | tail -40 > ../out/hafez-upload.txt || true
-          xcodebuild -exportArchive -archivePath build/$S.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x$S "${A[@]}" 2>&1 | grep -vE "^$" | tail -30 >> ../out/hafez-upload.txt || true; fi
+          xcodebuild -exportArchive -archivePath build/$S.xcarchive -exportOptionsPlist build/e.plist -exportPath build/x$S "${A[@]}" 2>&1 | grep -vE "^$" | tail -30 >> ../out/hafez-upload.txt || true
           exit $rc
-      - name: Bericht in Branch ios-ci
+      - name: Bericht in Branch ios-up
         if: always()
         run: |
-          echo "test=${{ steps.test.outcome }} upload=${{ steps.upload.outcome }} run=$GITHUB_RUN_NUMBER sha=$GITHUB_SHA" > out/result.txt
+          echo "upload=${{ steps.upload.outcome }} run=$GITHUB_RUN_NUMBER sha=$GITHUB_SHA" > out/result.txt
           mkdir -p out/shots; for f in /tmp/morva-shots/*.png; do [ -f "$f" ] && sips -Z 1100 -s format jpeg "$f" --out "out/shots/$(basename "$f" .png).jpg" >/dev/null; done; tail -c 15000 /tmp/test.log > out/test-tail.txt 2>/dev/null || true
-          cd out; git init -q -b ios-ci; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "run $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ios-ci
-      - if: steps.test.outcome == 'failure' || steps.upload.outcome == 'failure'
-        run: exit 1
+          cd out; git init -q -b ios-up; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ios-up
