@@ -3,9 +3,9 @@ on: { push: { branches: [ios], paths-ignore: ['ios/store/**', 'android/**', '.gi
 permissions: { contents: write }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
-  test:
-    runs-on: macos-15
-    timeout-minutes: 60
+  test:                                     # Apple-Silicon-Runner sind bei GitHub gerade ausgelastet
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Projekt erzeugen

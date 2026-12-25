@@ -148,6 +148,7 @@ for k, chf in PRICE.items():
     if not call('GET', f'/v2/inAppPurchases/{i}/inAppPurchaseAvailability', soft=True):
         new('/v1/inAppPurchaseAvailabilities', 'inAppPurchaseAvailabilities', {'availableInNewTerritories': True}, inAppPurchase=rel('inAppPurchases', i), availableTerritories={'data': [{'type': 'territories', 'id': t} for t in sell]})
     pic = f"{PIC}/{k.rstrip('0123456789')}.jpg"; shot = call('GET', f'/v2/inAppPurchases/{i}/appStoreReviewScreenshot', soft=True)
+    if shot and shot.get('data') and shot['data']['attributes'].get('fileName') != mark(pic): call('DELETE', '/v1/inAppPurchaseAppStoreReviewScreenshots/' + shot['data']['id']); shot = None
     if not (shot and shot.get('data')): upload('/v1/inAppPurchaseAppStoreReviewScreenshots', 'inAppPurchaseAppStoreReviewScreenshots', pic, {'inAppPurchaseV2': rel('inAppPurchases', i)})
     def price(i):
         j = call('GET', f'/v1/inAppPurchasePriceSchedules/{i}/manualPrices?include=inAppPurchasePricePoint,territory', soft=True) or {}
