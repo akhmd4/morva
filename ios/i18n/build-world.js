@@ -187,4 +187,7 @@ if (missing.size) { console.error([...missing].join('\n')); process.exit(1); }
 /* بازماندهٔ فارسی: فقط در فرهنگ lang.*.js مجاز است */
 let bad = 0; fs.readdirSync(out).filter(f => /\.(html|js|css)$/.test(f) && !/^lang\.|\.fa\.(html|js|css)$/.test(f)).forEach(f => { fs.readFileSync(path.join(out, f), 'utf8').split('\n').forEach((x, i) => { const m = /.{0,60}[\u0600-\u06ff].{0,60}/.exec(x.replace('>فارسی<', '')); if (m) { bad++; console.error(f + ':' + (i + 1) + ' ' + m[0]); } }); });
 if (bad) process.exit(1);
+if (TG) fs.readdirSync(out).filter(f => /\.html$/.test(f)).forEach(f => {            // نسخه از روی محتوا: گوشی هرگز صفحهٔ نو را با کد کهنه باز نمی‌کند
+  const p = path.join(out, f), H = require('crypto'); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/(<script src=")([\w.]+\.js)(\?v=\d+)?"/g, (m, a, n) => a + n + '?v=' + H.createHash('sha1').update(fs.readFileSync(path.join(out, n))).digest('hex').slice(0, 8) + '"'));
+});
 console.log('world:', fs.readdirSync(out).length, 'entries');
